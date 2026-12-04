@@ -18,7 +18,7 @@ async function mutate(ctx,anchor,fn,status){
 }
 export function favoriteButton(ctx,methodId){
  const existing=alive(ctx.data.favorites).filter(r=>r.methodId===methodId);
- const b=btn(existing.length?'Verwijder favoriet':'Voeg toe aan favorieten',async()=>{b.disabled=true;await mutate(ctx,b,d=>{if(existing.length){let n=d;for(const r of alive(d.favorites).filter(v=>v.methodId===methodId))n=remove(n,'favorites',r.id,Date.now());return n;}if(alive(d.favorites).some(r=>r.methodId===methodId))return d;return insert(d,'favorites',{methodId},idtime());});if(b.isConnected)b.disabled=false;});
+ const b=btn(existing.length?'Verwijder favoriet':'Voeg toe aan favorieten',async()=>{const marker=b.closest('.ux-active-calculator')?.parentElement?.querySelector('[data-ux-route=calculate]');if(marker?.dataset.dirty==='true'&&!ctx.confirm('De favoriet wijzigen? Niet-bewaarde invoer kan daarbij verdwijnen.'))return;b.disabled=true;await mutate(ctx,b,d=>{if(existing.length){let n=d;for(const r of alive(d.favorites).filter(v=>v.methodId===methodId))n=remove(n,'favorites',r.id,Date.now());return n;}if(alive(d.favorites).some(r=>r.methodId===methodId))return d;return insert(d,'favorites',{methodId},idtime());});if(b.isConnected)b.disabled=false;});
  return b;
 }
 export function templatePicker(ctx,methodId,load){
@@ -43,7 +43,7 @@ export function savePanel(ctx,result,raw,display,origin=null){
 export function renderWorkspace(root,ctx,{openMethod}={}){
  const d=ctx.data,projects=alive(d.projects),calculations=alive(d.calculations),templates=alive(d.templates);
  root.append(h('h1',{},'Werkruimte'),note('Historische resultaten blijven ongewijzigd. Bewerking gebeurt als nieuwe snapshot. Verwijderingen zijn blijvend in de synchronisatiegeschiedenis; oudere back-ups herstellen deze records niet.'),note('Domeinopslag: '+bytes(Object.fromEntries(Object.entries(d).filter(([k])=>k!=='__pwaSync')))+' / '+LIMITS.payloadBytes+' bytes (voorlopig budget).'));
- const nav=h('div',{class:'ux-actions','aria-label':'Onderdelen werkruimte'},...[["Projecten","workspace-projects"],["Berekeningen","workspace-calculations"],["Templates en favorieten","workspace-templates"],["Vergelijken","workspace-compare"]].map(([label,id])=>btn(label,()=>{const el=root.querySelector('#'+id);if(el){el.scrollIntoView({block:'start'});const heading=el.querySelector('h2');heading.tabIndex=-1;heading.focus();}})));root.append(nav);
+ const nav=h('div',{class:'ux-actions','aria-label':'Onderdelen werkruimte'},...[["Projecten","workspace-projects"],["Berekeningen","workspace-calculations"],["Templates en favorieten","workspace-templates"],["Vergelijken","workspace-compare"]].map(([label,id])=>btn(label,()=>{const el=root.querySelector('#'+id);if(el){el.scrollIntoView({block:'start'});const heading=el.querySelector('h2');heading.tabIndex=-1;heading.focus();}})));if(projects.length||calculations.length||templates.length||alive(d.favorites).length)root.append(nav);
  const name=input(LIMITS.label),notes=textarea(),status=h('p',{role:'status'});
  const projectPanel=h('section',{class:'toolbox-panel stack'},h('h2',{},'Projecten'),field('Nieuw project',name),field('Projectomschrijving',notes));
  projectPanel.append(btn('Maak project',()=>mutate(ctx,projectPanel,x=>insert(x,'projects',{label:name.value.trim(),notes:notes.value},idtime()),status)),status);
@@ -72,11 +72,12 @@ export function renderWorkspace(root,ctx,{openMethod}={}){
   }
   if(!items.children.length)items.append(note('Geen berekeningen gevonden.'));
  }
- list.append(field('Filter project',filter),field('Zoek opgeslagen berekeningen',query),items);filter.addEventListener('change',show);query.addEventListener('input',show);show();list.id='workspace-calculations';root.append(list);
- const templatePanel=h('section',{class:'toolbox-panel stack'},h('h2',{},'Templates en favorieten'),note('Laad een template in de bijbehorende calculator. Aannames moeten opnieuw worden bevestigd.'));
+ if(calculations.length){list.append(field('Filter project',filter),field('Zoek opgeslagen berekeningen',query),items);filter.addEventListener('change',show);query.addEventListener('input',show);show();}else list.append(note('Nog geen berekeningen bewaard. Open een calculator om een snapshot te bewaren.'));list.id='workspace-calculations';root.append(list);
+ const templatePanel=h('section',{class:'toolbox-panel stack'},h('h2',{},'Templates en favorieten'));if(templates.length)templatePanel.append(note('Laad een template in de bijbehorende calculator. Aannames moeten opnieuw worden bevestigd.'));
  for(const t of templates){const s=calculations.find(r=>r.id===t.snapshotId),row=h('div',{class:'stack'},note(t.label+' · '+(s?.snapshot.methodTitle??'Bron verwijderd')));row.append(btn('Verwijder template',()=>mutate(ctx,row,x=>remove(x,'templates',t.id,Date.now()))));templatePanel.append(row);}
  const favs=[...new Set(alive(d.favorites).map(r=>r.methodId))];for(const id of favs){const row=h('div',{class:'stack'},note(METHODS.find(m=>m.id===id)?.title??id));if(openMethod&&METHODS.some(m=>m.id===id&&m.status==='accepted'))row.append(btn('Open berekening',()=>openMethod(id)));row.append(favoriteButton(ctx,id));templatePanel.append(row);}
  if(!templates.length&&!favs.length)templatePanel.append(note('Nog geen templates of favorieten.'));templatePanel.id='workspace-templates';root.append(templatePanel);
+ if(calculations.length<2){root.append(h('section',{id:'workspace-compare',class:'toolbox-panel stack'},h('h2',{},'Scenariovergelijking'),note('Bewaar minimaal twee vergelijkbare berekeningen om scenario’s te vergelijken.')));return;}
  const rows=calculations.map(r=>[r.id,r.label+' · '+r.snapshot.methodTitle]),a=sel([['','Kies A'],...rows]),b=sel([['','Kies B'],...rows]),res=h('div',{class:'stack','aria-live':'polite'}),panel=h('section',{class:'toolbox-panel stack'},h('h2',{},'Scenariovergelijking'),note('Vergelijk alleen dezelfde methode, uitvoerbasis en invoerstructuur. Resultaten worden niet herberekend.'),field('Scenario A',a),field('Scenario B',b));
  const svg=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e;};
  function compare(){

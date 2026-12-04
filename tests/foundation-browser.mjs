@@ -244,6 +244,7 @@ try{
   await search.fill('onbekende zoekterm');await page.getByText('Geen berekeningen gevonden.').waitFor();
   await page.getByRole('button',{name:'Wis zoekopdracht'}).click();assert.equal(await page.locator('[data-category-id]').count(),7);
   await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
+  assert.equal(await page.getByLabel('Filter project',{exact:true}).count(),0,'no filter without records');assert.equal(await page.getByRole('button',{name:'Vergelijk scenario’s',exact:true}).count(),0,'no impossible comparison');
   await page.locator('.app-nav-btn[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
   const unitRef=page.locator('details').filter({has:page.getByText('Eenheden omrekenen · unit-conversion',{exact:true})});await unitRef.getByText('Eenheden omrekenen · unit-conversion',{exact:true}).click();assert.ok((await unitRef.getByRole('link',{name:'SI',exact:true}).getAttribute('href')).startsWith('https://www.bipm.org/'));
   for(const width of [320,390,820,1280]){
@@ -267,7 +268,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.9.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.9.2')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
@@ -382,6 +383,7 @@ try{
   await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.length===2});
   const data=await getData(),savedB=data.calculations.find(r=>r.label==='Scenario B');assert.equal(savedB.revisionParentId,savedA.id);assert.deepEqual(data.calculations.find(r=>r.id===savedA.id),savedA);
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  await page.getByLabel('Filter project',{exact:true}).selectOption(projectId);assert.equal(await page.locator('[data-record-id]').count(),2);await page.getByLabel('Zoek opgeslagen berekeningen').fill('Scenario A');assert.equal(await page.locator('[data-record-id]').count(),1);await page.getByLabel('Zoek opgeslagen berekeningen').fill('');await page.getByLabel('Filter project',{exact:true}).selectOption('all');
   await page.getByLabel('Scenario A',{exact:true}).selectOption(savedA.id);await page.getByLabel('Scenario B',{exact:true}).selectOption(savedB.id);
   await page.getByRole('button',{name:'Vergelijk scenario’s',exact:true}).click();
   await page.getByText('value: A 2 · B 3 · Δ 1',{exact:true}).waitFor();
@@ -398,7 +400,8 @@ try{
   console.log('PASS: offline workspace project, immutable revision, template, scenario, JSON/CSV export and encrypted re-open');
   // Additional paths: multiple-row calculation template, favorite, and statistical snapshot.
   await openMethod('unit-conversion');
-  await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();
+  await up.getByLabel('Invoerwaarde').fill('13');page.once('dialog',d=>d.dismiss());await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();assert.equal(await up.getByLabel('Invoerwaarde').inputValue(),'13');
+  page.once('dialog',d=>d.accept());await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();
   await up.getByRole('button',{name:'Verwijder favoriet',exact:true}).waitFor();
   await page.locator('.app-nav-btn[data-screen=start]').click();
   await page.locator('.ux-start-extra [data-method-id=unit-conversion]').click();assert.equal(await page.locator('[data-ux-method-select]').inputValue(),'direct');
