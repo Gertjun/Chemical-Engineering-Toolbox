@@ -35,3 +35,5 @@ Fase 7 geaccepteerd op ee825afc159038fc1b7152e00c6b9cf308aced27; acht statistiek
 Exacte runtime v0.8.2 bbc1d919516cca928350c4bbeb67b14550f8bdcb onafhankelijk groen (47341234654); WP8.1/8.2 en technisch bewijs WP8.3 geaccepteerd. 90/100 formeel. Alleen documentatie: correctie CI-verwijzing README, testdraaiboek, bewijsregistratie en releasechecklist. Geen wijziging runtime, schema, app/cacheversie, tests, CI of Core; geen fysieke test of preview uitgevoerd. Private repo en Pages uit bij controle. Geen productiegegevens, publicatie of instellingenwijzigingen.
 
 ET-D12: resterende geplande fysieke testproeven niet uitvoeren, bevindingen bij eigen gebruik vastleggen. P8-08A Chrome pre-update 7/7 PASS behouden; overige proeven niet uitgevoerd. Exacte runtime v0.8.2 en CI 47341234654 ongewijzigd. Alleen documentatie; geen merge, publicatie, instellingenwijziging, verwijdering of fase 9.
+
+Releasevoorbereiding: v0.8.2 runtime onveranderd; release-allowlist, packager, twee verpakkingsregressies en uitsluitend handmatige Pages-workflow toegevoegd; geen publicatie of instellingenwijziging. ET-D13 voorstel. CI vereist.

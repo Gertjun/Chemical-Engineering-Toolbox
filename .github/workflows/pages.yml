@@ -1,0 +1,62 @@
+name: Publish Toolbox (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: 'Exact approved main commit SHA'
+        required: true
+        type: string
+      confirmation:
+        description: 'Type PUBLICEREN-0.8.2 only after explicit owner approval'
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: toolbox-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Verify explicit release gate
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          test "$CONFIRMATION" = "PUBLICEREN-0.8.2"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - name: Verify exact commit and package allowlist
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node tools/pin.mjs verify
+          node tools/precache.mjs --manifest core-manifest.json --service-worker sw.js
+          node --experimental-default-type=module --test tests/*.test.js
+          node tools/package-pages.mjs "$RUNNER_TEMP/toolbox-site"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: ${{ runner.temp }}/toolbox-site
+          retention-days: 1
+  deploy:
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish explicitly authorized artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

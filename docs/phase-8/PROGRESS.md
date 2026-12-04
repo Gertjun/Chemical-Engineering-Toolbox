@@ -17,3 +17,6 @@ Zie WORKSPACE.md. Geen productiegegevens, merge, release, publicatie of instelli
 
 ## ET-D11 / ET-D12 – fysieke teststatus
 ET-D11 geaccepteerd; opdrachtgever meldt private preview actief en private testrepo aangemaakt. [Windows Chrome P8-08A](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7413223759) op v0.8.1 7/7 PASS, pre-update bewijs, browserbuild niet geregistreerd. [ET-D12](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7413257958): opdrachtgever stopt resterende geplande praktijktests en meldt problemen bij eigen gebruik. Geen volledige P8-01–08 acceptatie; overige controles NT/uitgesteld. WP8.3 fysieke deel niet aangetoond en WP8.4 releasebeoordeling open. 90/100 volledig afgerond en formeel. Exacte kandidaat en technisch bewijs onveranderd; release met restbeperking afzonderlijk accepteren en publicatie apart autoriseren.
+
+## Integrale releasevoorbereiding
+CI 47346521467 groen op documentatiehead f91c00e2f0cf07ae05894a29b97f2daae2e0197b; exacte runtime bbc1d919516cca928350c4bbeb67b14550f8bdcb ongewijzigd. ET-D13 voorstel voor basisrelease v0.8.2. 71-bestanden-allowlist met exacte Git blobs, packager, regressies en handmatige main-only Pages-workflow voorbereid. Finale CI en opdrachtgeveracceptatie vereist; geen fysieke PASS toegevoegd. 90/100 formeel. Geen fase 9.

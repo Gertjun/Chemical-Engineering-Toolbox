@@ -24,3 +24,6 @@ GitHub Pages bron: https://docs.github.com/en/pages/getting-started-with-github-
 
 ## Actualisatie ET-D12 (opdrachtgeverbesluit)
 Vervangt de geplande uitvoering van de resterende fysieke testronde, niet de onderliggende kwaliteitscriteria. Private preview door opdrachtgever gestart; P8-08A Windows Chrome op v0.8.1 7/7 PASS, daadwerkelijke update en overige platformproeven niet uitgevoerd. Zie [ET-D12](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7413257958). Overige P8-proeven blijven NT/uitgesteld; native iOS/Edge/standalone, QR/sync, fysieke quota en update zijn niet integraal aangetoond. Gebruik in de praktijk en afzonderlijke bevindingen/issues met regressies in plaats van geplande testronde. WP8.4: beoordeel distributierechten, restbeperkingen en vraag expliciete fase-8/releaseacceptatie met niet-uitgevoerde proeven. Geen automatische releasegoedkeuring of publicatietoestemming. 90/100 formeel tot die beslissing; geen productiegegevens of instellingen gewijzigd.
+
+## Eindbeoordeling
+Zie [RELEASE-FINAL.md](RELEASE-FINAL.md): ET-D13 voorstel, exact v0.8.2, releasepackager en handmatige workflow voorbereid. Releaseacceptatie inclusief ET-D12 niet-uitgevoerde proeven, rechten en afzonderlijke autorisatie blijven vereist. Geen publicatie of instellingenwijziging.
