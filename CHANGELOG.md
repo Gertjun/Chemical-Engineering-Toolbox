@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 — UX ontwikkelkandidaat
+- Lege werkruimte zonder zinloze filter- en vergelijkingsbediening; vergelijking verschijnt bij minimaal twee snapshots. Favorietmutatie bij tijdelijke invoer vraagt bevestiging.
+- Extra filter-, bevestigings- en prestatieregressie; geen aanpassing wetenschappelijke, security- of prestatiecriteria.
+
 ## 0.9.1 — UX ontwikkelkandidaat
 - Vijf methodegerichte schema's naast de bestaande technische diagrammen; referentielinks van eenheden correct ontsloten; expliciete contrastgrenzen voor modulekaarten; lazy historie zonder detached detailrender.
 - Vergelijkende UX-test, thema-/keyboardcheck en echte upgradeproef toegevoegd. Geen publicatie.
