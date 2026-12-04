@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.0 — fase 1 ontwikkelkandidaat (niet gepubliceerd)
+- Toolbox-identiteit, lege app-specifieke kluis, Core v1.8.0, merge-herstel, categoriezoeker en vier appschermen plus Core-instellingen. Geen rekenmethoden, stofdata of productiegegevens. Geërfde templateversies hieronder zijn historie, geen Toolbox-releases. Onafhankelijke CI vereist.
+
 ## 1.6.1 — ontwikkelkandidaat (niet gepubliceerd)
 - Officiële Core 1.6.0, domeinmodule voor de demo, thema's, grafiekvergroting en synchronisatiedetails.
 - Demo-validator weigert vreemde domeingegevens zonder items; ondersteunde lege legacyvormen en onbekende velden bij geldige items behouden. Versleutelde regressies voor herstel en synchronisatie toegevoegd (CI #38 groen). Service worker weigert ook aanvragen buiten eigen app-pad vóór cachelookup.

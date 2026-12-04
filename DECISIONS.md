@@ -50,3 +50,5 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 
 ## Chemical Engineering Toolbox – 4 december 2026
 De geërfde besluiten blijven als historie behouden. App-specifieke voorstellen ET-D01–ET-D10 zijn geregistreerd in [fase-0 ontwerpbesluiten](docs/phase-0/DECISIONS.md); nog niet geaccepteerd. Geen runtime- of Corewijzigingen in deze fase.
+
+ET-D01–ET-D10 formeel geaccepteerd op a2167d6d17226b658fafffd0d1d1d582a456021f; zie acceptatiecommentaar PR #1. Geen wijzigingen aan de criteria.

@@ -1,0 +1,24 @@
+// Catalogusfundament. Geen methoden, formules, propertydata of rekenuitvoering in fase 1.
+export const CATEGORIES = Object.freeze([
+  ['units','Eenheden en conversies','Massa, druk, temperatuur en contextuele conversies'],
+  ['balances','Massa- en energiebalansen','Componenten, mengen, reacties en warmte'],
+  ['flow','Stromingsleer en leidingwerk','Stroming, drukverlies en pompen'],
+  ['heat','Warmteoverdracht','Warmtewisselaars, isolatie en opwarmtijd'],
+  ['thermo','Thermodynamica en stofeigenschappen','Gassen, fasegedrag en eigenschappen'],
+  ['equipment','Procesapparatuur','Tanks, capaciteit, mengen en scheiden'],
+  ['statistics','Procesdata en statistiek','Regressie, meetonzekerheid en SPC'],
+].map(([id,title,description]) => Object.freeze({id,title,description,status:'planned'})));
+export const METHODS = Object.freeze([]);
+export function listAvailableMethods() {
+  return METHODS.filter(method => method.status === 'accepted');
+}
+export function findAvailableMethod(id) {
+  return listAvailableMethods().find(method => method.id === id) ?? null;
+}
+export function searchCategories(query = '') {
+  const tokens = String(query).normalize('NFC').toLocaleLowerCase('nl-NL').trim().split(/\s+/).filter(Boolean);
+  return CATEGORIES.filter(category => {
+    const haystack = (category.id+' '+category.title+' '+category.description).toLocaleLowerCase('nl-NL');
+    return tokens.every(token => haystack.includes(token));
+  });
+}

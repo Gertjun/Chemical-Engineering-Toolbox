@@ -1,16 +1,12 @@
 # Chemical Engineering Toolbox
 
-Frameworkloze, offline-first PWA voor chemische technologie en procesengineering. Status 4 december 2026: fase 0 ontwerpvoorstel; **geen vrijgegeven engineeringmethoden**. De runtime is nog de geërfde demo (1.6.1/Core 1.6.0), met generieke app-identiteit; niet gebruiken of synchroniseren. Core v1.8.0 is officieel beschikbaar; pin en unieke app-identiteit pas in fase 1.
+Frameworkloze offline-first technische werkruimte voor chemische technologie. Ontwikkelkandidaat 0.1.0, Core v1.8.0. Geen vrijgegeven rekenmethoden, geen productiegebruik. Fase 0 formeel geaccepteerd op a2167d6d17226b658fafffd0d1d1d582a456021f; fase 1 in technische validatie.
 
-## Ontwerp en programma
-- [Nulmeting](docs/phase-0/BASELINE.md)
-- [Modulecatalogus en prioriteiten](docs/phase-0/MODULES.md)
-- [Eenheden en architectuur](docs/phase-0/ARCHITECTURE.md)
-- [UX en illustraties](docs/phase-0/UI.md)
-- [Bronbeleid](docs/phase-0/SOURCES.md) en [validatie](docs/phase-0/VALIDATION.md)
-- [Risico's](docs/phase-0/RISKS.md), [ontwerpbesluiten](docs/phase-0/DECISIONS.md), [voortgang](docs/phase-0/PROGRESS.md)
-- [Roadmap](ROADMAP.md)
+## Documentatie
+- [Fase 0 ontwerp en architectuur](docs/phase-0/ARCHITECTURE.md), [modulecatalogus](docs/phase-0/MODULES.md), [validatiebeleid](docs/phase-0/VALIDATION.md), [acceptatie](docs/phase-0/PROGRESS.md)
+- [Fase 1 fundament en status](docs/phase-1/PROGRESS.md)
+- [Roadmap](ROADMAP.md), [besluiten](DECISIONS.md), [risico's](docs/phase-0/RISKS.md)
 
-Uitgangs-CI [47219966862](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47219966862) groen op e01c5e2377e1242733ad58a8d892a564b5b7ad14; geen bewijs voor nieuwe rekenmethoden. Geen runtimewijziging. Ontwerp ter beoordeling, formeel 0%. Geen merge/publicatie zonder toestemming. Geen toegang tot SyncData of echte data in ontwikkeling. Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of definitieve installatievrijgave.
+App-identiteit `chemical-engineering-toolbox`, eigen SyncData-pad. Gebruik geen templategegevens. Geen SyncData benaderd. Core lokaal gepind, geen runtime CDN. CI: exacte kandidaat, pin/precache, domein/register, synthetische kluis/sync, Chromium offline. Geen native praktijkacceptatie of wetenschappelijke methodevalidatie.
 
-Werkafspraken: CLAUDE.md en DECISIONS.md. Historische templatebasis: [oorspronkelijke README](https://github.com/Gertjun/Chemical-Engineering-Toolbox/blob/e01c5e2377e1242733ad58a8d892a564b5b7ad14/README.md); geërfde ontwikkelstandaard en Core-contracten onder docs/.
+Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of definitieve installatievrijgave. Geen merge, release of repository-instellingen zonder expliciete toestemming.
