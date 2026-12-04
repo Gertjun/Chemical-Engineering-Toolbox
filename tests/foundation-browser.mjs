@@ -65,7 +65,12 @@ try{
   await page.locator('[data-unit-error]').waitFor();assert.equal(await page.locator('[data-unit-result]').count(),0);
   await page.getByRole('checkbox',{name:/Zelfde gassamenstelling/}).check();
   await page.locator('[data-unit-result]').filter({hasText:'18 m³'}).waitFor();
+  for(const width of [320,390,820,1280]){
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'gas calculator overflow '+width);
+  }
   await page.getByLabel('Conversietype').selectOption('direct');
+  await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
   await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
@@ -93,7 +98,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.2.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.2.2')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -104,6 +109,14 @@ try{
   await page.getByLabel('Naar',{exact:true}).selectOption('g');
   await page.getByLabel('Invoerwaarde').fill('2');
   await page.locator('[data-unit-result]').filter({hasText:'2000 g'}).waitFor();
+  await page.locator('#btn-lock').click();
+  await page.locator('#form-unlock [name=password]').fill(pw);
+  await page.locator('#form-unlock [type=submit]').click();
+  await page.locator('#screen-app').waitFor();
+  if(await page.getByRole('button',{name:'Bekijk rekenmodules'}).count())await page.getByRole('button',{name:'Bekijk rekenmodules'}).click();
+  await page.getByLabel('Invoerwaarde').waitFor();
+  assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
+  assert.equal(await page.locator('[data-unit-result]').count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

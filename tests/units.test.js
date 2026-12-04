@@ -75,3 +75,49 @@ test('extreme magnitudes fail closed; sparse dimension vectors refused',()=>{
  close(convert(1e-200,'kg','g'),1e-197);
  close(convert(1e200,'g','kg'),1e197);
 });
+
+
+// Independent static expected values for input 1 in every registered unit.
+// SI prefixes and definitions: BIPM SI Brochure 9th ed. v4.01; customary
+// definitions and rounded checks: NIST SP811 B.8/B.9. Derived customary
+// values independently calculated using decimal arithmetic and fixed definitions.
+// This table deliberately does not import any production factors or metadata.
+const expectedSI={
+ kg:1,g:0.001,mg:0.000001,t:1000,lbm:0.45359237,
+ m3:1,L:0.001,mL:0.000001,ft3:0.028316846592,galUS:0.003785411784,galUK:0.00454609,
+ kgm3:1,kgL:1000,gcm3:1000,lbft3:16.01846337396014,
+ m:1,cm:0.01,mm:0.001,ft:0.3048,in:0.0254,m2:1,cm2:0.0001,ft2:0.09290304,
+ s:1,min:60,h:3600,d:86400,N:1,lbf:4.4482216152605,Nm:1,
+ Paa:1,kPaa:1000,bara:100000,mbara:100,psia:6894.757293168361,atma:101325,
+ Pag:1,kPag:1000,barg:100000,mbarg:100,psig:6894.757293168361,
+ Pad:1,kPad:1000,bard:100000,mbard:100,psid:6894.757293168361,
+ K:1,C:274.15,F:255.92777777777778,R:0.5555555555555556,
+ dK:1,dC:1,dF:0.5555555555555556,
+ J:1,kJ:1000,MJ:1000000,kWh:3600000,BTUit:1055.05585262,BTUth:1054.350264488889,
+ W:1,kW:1000,MW:1000000,BTUith:0.2930710701722222,
+ kgs:1,kgh:0.0002777777777777778,th:0.2777777777777778,lbh:0.00012599788055555556,
+ m3s:1,m3h:0.0002777777777777778,Lmin:0.000016666666666666667,Ls:0.001,
+ gpmUS:0.0000630901964,gpmUK:0.00007576816666666667,
+ Pas:1,mPas:0.001,cP:0.001,P:0.1,m2s:1,mm2s:0.000001,cSt:0.000001,
+ kgm3c:1,gL:1,mgL:0.001,ugL:0.000001,molm3:1,molL:1000,mmolL:1,
+ w:1,pctw:0.01,ppmw:0.000001,x:1,pctx:0.01,ppmx:0.000001,v:1,pctv:0.01,ppmv:0.000001,
+ mol:1,kmol:1000,mmol:0.001,lbmol:453.59237,kgmol:1,gmol:0.001,kgkmol:0.001,
+ m3mol:1,Lmol:0.001,m3kmol:0.001,mols:1,kmolh:0.2777777777777778,
+ Jmol:1,kJmol:1000,kJkmol:1,Jkg:1,kJkg:1000,JkgK:1,kJkgK:1000,
+ Wm2K:1,kWm2K:1000,BTUithft2F:5.678263341113485
+};
+test('every unit has an independent static reference value, no missing or orphan entries',()=>{
+ assert.deepEqual(UNITS.map(u=>u.id).sort(),Object.keys(expectedSI).sort());
+ for(const [id,expected] of Object.entries(expectedSI)){
+  close(toSI(1,id,{referencePressurePa:101325}),expected);
+  close(fromSI(expected,id,{referencePressurePa:101325}),1,1e-12,1e-12);
+ }
+ console.log('Independent static unit references: '+Object.keys(expectedSI).length+'/'+UNITS.length);
+});
+test('composition endpoints must describe the same physical mixture',()=>{
+ rejects(()=>convertContext(100,'pctw','pctx',0.5));
+ rejects(()=>convertContext(50,'pctw','pctx',2));
+ rejects(()=>convertContext(100,'pctx','pctw',2));
+ close(convertContext(100,'pctw','pctx',1),100);
+ close(convertContext(0,'pctw','pctx',2),0);
+});

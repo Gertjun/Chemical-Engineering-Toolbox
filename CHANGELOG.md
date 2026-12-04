@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 — fase 2 eindkandidaat
+- Onafhankelijke statische referentie voor elk unit-ID, fysieke samenstellingsgrenzen, extra responsive gas- en lockregressies.
+
 ## 0.2.1 — fase 2 kandidaat
 - Expliciete toegankelijke veldlabels, numerieke subnormaalgrens, extra regressie; eerste CI 26/26 Node, browserlabel faalde; eind-CI vereist.
 

@@ -19,7 +19,9 @@ export function convertContext(value,from,to,parameter){
  if(!row)fail('semantic','Geen ondersteunde contextuele omzetting.');
  positive(parameter,row[3]);const si=toSI(value,from);
  const result=(row[0]===a.kind?row[5]:row[6])(si,parameter);
- validateValue(b.kind,result);return fromSI(result,to);
+ validateValue(b.kind,result);
+ if(row[2]==='molarMassRatio'&&((si===1)!==(result===1)))fail('domain','Een zuivere component moet op beide fractiebases 1 zijn. Controleer de molmassa’s.');
+ return fromSI(result,to);
 }
 function state(s){if(!s||typeof s!=='object')fail('context','Gascondities ontbreken.');
  positive(s.pressurePa,'Absolute druk');positive(s.temperatureK,'Absolute temperatuur');positive(s.compressibility,'Z');
