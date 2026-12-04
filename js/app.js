@@ -1,6 +1,7 @@
 import { h } from './core/dom.js';
 import { initialData, migrate, merge, SCHEMA, getMutationTimestamp } from './domain/workspace.js';
-import { searchCategories, listAvailableMethods } from './engineering/registry.js';
+import { CATEGORIES, findAvailableMethod, listAvailableMethods } from './engineering/registry.js';
+import { renderCatalogue, renderStart, glyph } from './ui/catalogue.js';
 import { APP } from './config.js';
 import { renderUnits } from './ui/units.js';
 import { renderBalances } from './ui/balances.js';
@@ -27,19 +28,46 @@ const screens = [
 ];
 const section = (title, ...children) => h('section',{class:'toolbox-panel'},h('h2',{},title),...children);
 const text = value => h('p',{},value);
-function catalogue(root,withSearch) {
-  const list=h('div',{class:'toolbox-grid','aria-live':'polite'});
-  const render=query=>{
-    const rows=searchCategories(query);
-    list.replaceChildren(...(rows.length?rows.map(c=>section(c.title,text(c.description),
-      h('p',{class:'toolbox-status'},c.status==='accepted'?'Technisch geaccepteerd':c.status==='implemented'?'Technische kandidaat · nog niet vrijgegeven':'Gepland · nog niet vrijgegeven'))):[text('Geen categorieën gevonden.')]));
-  };
-  if(withSearch){
-    const search=h('input',{type:'search',placeholder:'Zoek op categorie of term',onInput:e=>render(e.target.value)});
-    root.append(h('label',{class:'field'},h('span',{},'Zoek rekenmodules'),search));
+const renderers={units:renderUnits,balances:renderBalances,flow:renderFlow,heat:renderHeat,thermo:renderThermo,equipment:renderEquipment,statistics:renderStatistics};
+const unitModes={direct:'unit-conversion',context:'context-conversion',gas:'gas-volume-conversion'};
+// One-shot intent contains only public registry identifiers. Cleared synchronously.
+let pending=null;
+const button=(label,action,cls='btn')=>h('button',{type:'button',class:cls,onClick:action},label);
+function focusHeading(root){const el=root.querySelector('h1');if(el){el.tabIndex=-1;el.focus();}}
+function route(root,ctx,category=null,method=null){
+ pending={category,method};
+ try{if(ctx.screen==='calculate')app.render(root,ctx);else ctx.go('calculate');}
+ finally{pending=null;}
+ focusHeading(root);
+}
+function confirmLeave(ctx,marker){return marker?.dataset.dirty!=='true'||ctx.confirm('Niet-bewaarde invoer wissen en een andere berekening openen?');}
+function renderCalculate(root,ctx,previous){
+ const intent=pending??previous??{},m=findAvailableMethod(intent.method),c=CATEGORIES.find(c=>c.id===(m?.category??intent.category));
+ const marker=h('div',{hidden:true,'data-ux-route':'calculate',dataset:{category:c?.id??'',method:m?.id??'',dirty:'false'}});
+ root.append(marker);
+ const go=(category,method)=>{if(confirmLeave(ctx,marker))route(root,ctx,category,method);};
+ if(!m){
+  root.append(h('h1',{},c?.title??'Rekenen'));
+  if(c)root.append(button('‹ Alle rekenmodules',()=>go(null,null),'btn btn-ghost'));
+  renderCatalogue(root,{category:c?.id??null,openCategory:id=>go(id,null),openMethod:id=>go(null,id)});
+  return;
+ }
+ root.append(h('h1',{},c.title),h('div',{class:'ux-actions'},button('‹ '+c.title,()=>go(c.id,null),'btn btn-ghost'),button('Alle rekenmodules',()=>go(null,null),'btn btn-ghost')),
+ h('div',{class:'ux-calculator-intro'},glyph(c.id),h('p',{},c.description+'. Schematische herkenningsillustratie, niet op schaal. Niet-bewaarde invoer kan bij navigatie, synchronisatie of opslaan verdwijnen.')));
+ const host=h('div',{class:'ux-active-calculator'});root.append(host);
+ renderers[c.id](host,ctx,m.id);
+ host.addEventListener('input',e=>{if(!e.target.matches('[data-ux-method-select]'))marker.dataset.dirty='true';});
+ host.addEventListener('click',e=>{if(e.target.closest('button')?.textContent==='Laad invoer uit template')marker.dataset.dirty='true';});
+ host.addEventListener('change',e=>{
+  if(!e.target.matches('[data-ux-method-select]')){marker.dataset.dirty='true';return;}
+  const next=c.id==='units'?unitModes[e.target.value]:e.target.value;
+  const selected=findAvailableMethod(next);
+  if(!selected||selected.category!==c.id||!confirmLeave(ctx,marker)){
+   e.target.value=c.id==='units'?Object.keys(unitModes).find(k=>unitModes[k]===marker.dataset.method):marker.dataset.method;
+   e.stopImmediatePropagation();return;
   }
-  render('');
-  root.append(list);
+  marker.dataset.method=next;marker.dataset.dirty='false';
+ },true);
 }
 export const app = {
   screens, schemaVersion:SCHEMA, initialData,migrate,merge,getMutationTimestamp,
@@ -56,30 +84,24 @@ export const app = {
       text('Deze weergavevoorkeur wordt alleen op dit apparaat bewaard.'));
   },
   render(root,ctx) {
+    // Core clears root on lock. Keep only a public route on a live DOM child,
+    // never user input or record IDs in global state or browser storage.
+    const old=root.querySelector('[data-ux-route="calculate"]');
+    const previous=old?{category:old.dataset.category,method:old.dataset.method}:null;
     root.replaceChildren();
-    if(ctx.screen==='calculate'){
-      root.append(h('h1',{},'Rekenen'),text('Alle 69 rekenvarianten zijn technisch geaccepteerd. Alleen expliciet bewaarde berekeningen worden opgeslagen.'));
-      renderUnits(root,ctx);
-      renderBalances(root,ctx);
-      renderFlow(root,ctx);
-      renderHeat(root,ctx);
-      renderThermo(root,ctx);
-      renderEquipment(root,ctx);
-      renderStatistics(root,ctx);
-      catalogue(root,true);
-    }else if(ctx.screen==='workspace'){
-      renderWorkspace(root,ctx);
+    if(ctx.screen==='calculate')renderCalculate(root,ctx,previous);
+    else if(ctx.screen==='workspace'){
+      renderWorkspace(root,ctx,{openMethod:id=>route(root,ctx,null,id)});
     }else if(ctx.screen==='references'){
       root.append(h('h1',{},'Referenties'),section('Wetenschappelijke vrijgave',
-        text('Elke methode krijgt een bron, geldigheidsgebied, onafhankelijke referentietests en versie.'),
         text('Er zijn '+listAvailableMethods().length+' vrijgegeven methoden.')),
         section('Beperkingen',text('Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of installatievrijgave.')));
+      for(const c of CATEGORIES){
+       const methods=listAvailableMethods().filter(m=>m.category===c.id);
+       root.append(section(c.title,...methods.map(m=>h('details',{},h('summary',{},m.title+' · '+m.id),text('Technisch geaccepteerd · versie '+m.version),text(m.assumptions),text(m.formula),...m.sourceRefs.map(s=>h('p',{},h('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title))),button('Open berekening',()=>route(root,ctx,null,m.id))))));
+      }
     }else{
-      root.append(h('h1',{},'Chemical Engineering Toolbox'),
-        section('Technisch fundament',text('Fase 8 · werkruimte. Bewaar berekeningen expliciet, raadpleeg historie en vergelijk scenario’s.'),
-          h('button',{class:'btn btn-primary',type:'button',onClick:()=>ctx.go('calculate')},'Bekijk rekenmodules')),
-        h('h2',{},'Categorieën'));
-      catalogue(root,false);
+      renderStart(root,ctx,{catalogue:()=>route(root,ctx),category:id=>route(root,ctx,id),method:id=>route(root,ctx,null,id),workspace:()=>{ctx.go('workspace');focusHeading(root);},record:id=>{ctx.go('workspace');const target=Array.from(root.querySelectorAll('[data-record-id]')).find(el=>el.dataset.recordId===id);if(target){target.querySelector('details[data-snapshot-detail]').open=true;const heading=target.querySelector('h3');heading.tabIndex=-1;heading.focus();}else ctx.toast('Berekening niet meer beschikbaar.','error');}});
     }
   }
 };

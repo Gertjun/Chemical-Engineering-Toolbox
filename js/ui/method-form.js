@@ -6,18 +6,18 @@ import {parseNumber,UnitError} from '../engineering/units/quantities.js';
 const select=items=>h('select',{},items.map(([id,label])=>h('option',{value:id},label)));
 const field=(label,control)=>{control.setAttribute('aria-label',label);return h('label',{class:'field'},h('span',{},label),control);};
 const format=(v,digits)=>typeof v==='number'?new Intl.NumberFormat('nl-NL',{useGrouping:false,maximumSignificantDigits:digits,notation:v!==0&&(Math.abs(v)<1e-4||Math.abs(v)>=1e7)?'scientific':'standard'}).format(v):v;
-export function renderMethodForm(root,{methods,execute,prefix,title,group,button,ctx}){
+export function renderMethodForm(root,{methods,execute,prefix,title,group,button,ctx,methodId}){
  const pick=select(methods.map(m=>[m.id,m.title]));
+ pick.dataset.uxMethodSelect='true';if(methods.some(m=>m.id===methodId))pick.value=methodId;
  const digits=select([['3','3'],['4','4'],['6','6'],['9','9']]);digits.value='4';
  const decimal=select([[',','Komma (NL)'],['.','Punt (EN)']]);
  const details=h('div',{class:'stack'}),result=h('div',{class:'toolbox-panel','aria-live':'polite'});
- const shell=h('section',{class:'toolbox-panel stack','aria-label':title},h('h2',{},title),
- h('p',{class:'toolbox-status'},methods.every(m=>m.status==='accepted')?'Technisch geaccepteerd':'Technische kandidaat · nog niet formeel vrijgegeven'),
- field(group+'methode',pick),h('div',{class:'field-row'},field(group+' decimaalnotatie',decimal),field(group+' significante cijfers',digits)),details,result);
+ const shell=h('section',{class:'toolbox-panel stack ux-calculator','aria-label':title},h('h2',{},title),
+ field(group+'methode',pick),h('div',{class:'field-row'},field(group+' decimaalnotatie',decimal),field(group+' significante cijfers',digits)),h('div',{class:'ux-calculator-columns'},details,result));
  root.append(shell);
  let method,read,setters;
  let templateOrigin=null;
- const clear=()=>result.replaceChildren();
+ const clear=()=>result.replaceChildren(h('h3',{},'Resultaat'),h('p',{class:'muted'},'Vul de invoer in en bereken.'));
  function setup(){
   method=methods.find(m=>m.id===pick.value);
   const dependent=[];

@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '0.8.2';
+const VERSION = '0.9.0';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -24,6 +24,7 @@ const PRECACHE = [
   './js/domain/workspace.js',
   './js/domain/snapshots.js',
   './js/ui/workspace.js',
+  './js/ui/catalogue.js',
   './js/engineering/registry.js',
   './js/engineering/units/quantities.js',
   './js/engineering/units/registry.js',

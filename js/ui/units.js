@@ -11,14 +11,14 @@ const num=()=>h('input',{type:'text',inputmode:'decimal',autocomplete:'off',spel
 const unitOptions=k=>unitsFor(k).map(u=>[u.id,u.symbol]);
 function options(el,rows){el.replaceChildren(...rows.map(([id,label])=>option(id,label)));}
 function format(v,decimal,digits){return new Intl.NumberFormat(decimal===','?'nl-NL':'en-US',{useGrouping:false,maximumSignificantDigits:digits,notation: v!==0&&(Math.abs(v)<1e-4||Math.abs(v)>=1e7)?'scientific':'standard'}).format(v);}
-export function renderUnits(root,ctx){
+export function renderUnits(root,ctx,methodId){
  const mode=select([['direct','Directe eenheden'],['context','Met stofgegevens'],['gas','Gasvolume / gasvolumestroom']]);
+ mode.dataset.uxMethodSelect='true';mode.value=({'unit-conversion':'direct','context-conversion':'context','gas-volume-conversion':'gas'})[methodId]??'direct';
  const decimal=select([[',','Komma (NL)'],['.','Punt (EN)']]);
  const digits=select([['3','3'],['4','4'],['6','6'],['9','9']]);digits.value='4';
  const body=h('div',{class:'stack'}),result=h('div',{class:'toolbox-panel','aria-live':'polite'});
- const shell=h('section',{class:'toolbox-panel stack'},h('h2',{},'Eenhedencalculator'),
-  h('p',{class:'toolbox-status'},'Technisch geaccepteerd · fase 2'),
-  field('Conversietype',mode),h('div',{class:'field-row'},field('Decimaalnotatie',decimal),field('Max. significante cijfers',digits)),body,result,
+ const shell=h('section',{class:'toolbox-panel stack ux-calculator','aria-label':'Eenhedencalculator'},h('h2',{},'Eenhedencalculator'),
+  field('Conversietype',mode),h('div',{class:'field-row'},field('Decimaalnotatie',decimal),field('Max. significante cijfers',digits)),h('div',{class:'ux-calculator-columns'},body,result),
   h('details',{},h('summary',{},'Bronnen en beperkingen'),
    h('p',{},'Register '+VERSION+'. SI als interne basis. Afronding is alleen presentatie, geen opgave van meetonzekerheid. Geen automatische opslag.'),
    h('p',{},'Bronnen: BIPM SI Brochure; NIST SP 811; NIST gasflow en compressibiliteit; IUPAC definities.'),
