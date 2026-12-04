@@ -60,6 +60,7 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
     const img=h('img',{alt:''}),caption=h('figcaption',{});hxFigure={img,caption};
     details.insertBefore(h('figure',{class:'balance-diagram'},img,caption),fields);
   }
+  if(method.id==='E01-horizontal')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/e01-tank-level.svg',alt:'Horizontale cilinder met vloeistofsegment: h vanaf de bodem, D interne diameter, L rechte lengte.'}),h('figcaption',{},'Vlakke uiteinden; niveau vanaf de bodem. Geen gekalibreerde tanktabel.')),fields);
   const getters=method.fields.map(f=>[f.id,make(f,fields,'',true)]);
   refresh();read=()=>Object.fromEntries(getters.filter(([id,g])=>!g.visible||g.visible()).map(([id,g])=>[id,g()]));
   details.append(h('button',{type:'button',class:'btn btn-primary',onClick:calculate},button),

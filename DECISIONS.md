@@ -58,3 +58,5 @@ Fase 2 formeel geaccepteerd op 4521f55eabe023c8c089599e9e0bd6c7557cac96; methode
 Fase 3 formeel geaccepteerd op c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb. Fase 4 F01–F06 volgens FLOW.md; overgang expliciet onbepaald, geen NPSHr of pompselectie. F07/F08 uitgesteld conform roadmap.
 
 Fase 4 formeel geaccepteerd op 2a5a27cac7ef70796612497bbce9bcad8317ba6d. Fase 5 H01–H06 volgens HEAT.md; lokale temperatuurpinch geweigerd, expliciete oppervlaktebasis en Biot-poort. H07 blijft fase 9.
+
+Fase 5 formeel geaccepteerd op 87882186c9c424587da51a274ad45cdf8d2ab258. Fase 6 basisscope conform METHODS.md; T04 gebruikerswaarden, T07 beperkte ideaal-luchtbasis en E06 uitsluitend inverses, geen veiligheidskritische dimensionering. Uitgebreide modellen fase 9.

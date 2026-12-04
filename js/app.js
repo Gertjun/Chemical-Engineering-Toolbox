@@ -6,6 +6,8 @@ import { renderUnits } from './ui/units.js';
 import { renderBalances } from './ui/balances.js';
 import { renderFlow } from './ui/flow.js';
 import { renderHeat } from './ui/heat.js';
+import { renderThermo } from './ui/thermo.js';
+import { renderEquipment } from './ui/equipment.js';
 const themes = Object.freeze([['','Systeem'],['light','Licht'],['dark','Donker'],['black','Zwart'],['navy','Nachtblauw'],['soft','Zacht'],['contrast','Hoog contrast']]);
 const themeKey = APP.storagePrefix + ':theme';
 let theme = '';
@@ -54,11 +56,13 @@ export const app = {
   render(root,ctx) {
     root.replaceChildren();
     if(ctx.screen==='calculate'){
-      root.append(h('h1',{},'Rekenen'),text('Eenheden, balansen en stroming technisch geaccepteerd; warmteoverdracht is technische kandidaat.'));
+      root.append(h('h1',{},'Rekenen'),text('Eenheden, balansen, stroming en warmteoverdracht technisch geaccepteerd; thermodynamica en apparatuur zijn technische kandidaten.'));
       renderUnits(root);
       renderBalances(root);
       renderFlow(root);
       renderHeat(root);
+      renderThermo(root);
+      renderEquipment(root);
       catalogue(root,true);
     }else if(ctx.screen==='workspace'){
       root.append(h('h1',{},'Werkruimte'),section('Opgeslagen berekeningen',
@@ -71,7 +75,7 @@ export const app = {
         section('Beperkingen',text('Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of installatievrijgave.')));
     }else{
       root.append(h('h1',{},'Chemical Engineering Toolbox'),
-        section('Technisch fundament',text('Fase 5 · warmteoverdracht. De warmtecalculator is beschikbaar als technische kandidaat.'),
+        section('Technisch fundament',text('Fase 6 · thermodynamica en procesapparatuur. De nieuwe calculators zijn beschikbaar als technische kandidaat.'),
           h('button',{class:'btn btn-primary',type:'button',onClick:()=>ctx.go('calculate')},'Bekijk rekenmodules')),
         h('h2',{},'Categorieën'));
       catalogue(root,false);

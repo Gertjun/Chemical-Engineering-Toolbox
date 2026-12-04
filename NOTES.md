@@ -21,3 +21,6 @@ Fase 3 geaccepteerd op c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb; 15 balansvarian
 
 ## Fase 5
 Fase 4 geaccepteerd op 2a5a27cac7ef70796612497bbce9bcad8317ba6d; tien stromingsvarianten accepted. H01–H06 kandidaat; zie docs/phase-5/PROGRESS.md. Behoud integratiebranch zonder merge. Geen Core- of schemawijziging.
+
+## Fase 6
+Fase 5 geaccepteerd op 87882186c9c424587da51a274ad45cdf8d2ab258; 15 warmtevarianten accepted. T01/T03/T04/T07 en E01–06/X01–02 kandidaat. Geen Core- of schemawijziging; geen merge/publicatie.

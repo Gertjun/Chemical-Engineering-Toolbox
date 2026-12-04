@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '0.5.1';
+const VERSION = '0.6.0';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -39,6 +39,13 @@ const PRECACHE = [
   './js/engineering/modules/heat/calculations.js',
   './js/engineering/modules/heat/methods.js',
   './js/ui/heat.js',
+  './js/engineering/modules/thermo/calculations.js',
+  './js/engineering/modules/thermo/methods.js',
+  './js/engineering/modules/equipment/calculations.js',
+  './js/engineering/modules/equipment/methods.js',
+  './js/ui/thermo.js',
+  './js/ui/equipment.js',
+  './assets/diagrams/e01-tank-level.svg',
   './assets/diagrams/h02-counterflow.svg',
   './assets/diagrams/h02-parallel.svg',
   './assets/diagrams/f06-npsh.svg',

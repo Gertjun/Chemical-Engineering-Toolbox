@@ -168,12 +168,35 @@ try{
   await confirmHeat();await hc.click();await page.locator('[data-heat-output=duty]').filter({hasText:'56,47 kW'}).waitFor();await page.locator('[data-heat-output=hotOut]').filter({hasText:'70,38 °C'}).waitFor();
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'heat overflow '+width);}
   await page.setViewportSize({width:320,height:640});
+  const tm=page.getByLabel('Thermomethode'),tc=page.getByRole('button',{name:'Bereken thermodynamica',exact:true});
+  const tp=page.getByRole('region',{name:'Thermodynamicacalculator'}),tf=async(label,value)=>tp.getByLabel(label,{exact:true}).fill(value);
+  const tconfirm=()=>tp.getByRole('checkbox',{name:'Bevestig de vermelde thermodynamische aannames.'}).check();
+  await tm.selectOption('T01');
+  await tp.getByLabel('Absolute druk',{exact:true}).waitFor({state:'hidden'});
+  for(const [label,value] of [['Gasvolume','1'],['Stofhoeveelheid','1'],['Temperatuur','26,85']])await tf(label,value);
+  await tconfirm();await tc.click();await page.locator('[data-thermo-output=pressure]').filter({hasText:'2,494 kPa (abs)'}).waitFor();
+  await tm.selectOption('T03');
+  for(const [label,value] of [['Stofidentiteit (naam/CAS)','Water 7732-18-5'],['Bron, versie en geldigheid','NIST SRD69 Bridgeman Aldrich 1964'],['Antoine A','5,40221'],['Antoine B','1838,675'],['Antoine C','-31,737'],['Minimumtemperatuur bronbereik','-0,15'],['Maximumtemperatuur bronbereik','29,85'],['Temperatuur','20']])await tf(label,value);
+  await tconfirm();await tc.click();await page.locator('[data-thermo-output=pressure]').filter({hasText:'2,337 kPa (abs)'}).waitFor();
+  await tf('Temperatuur','50');await tc.click();await page.locator('[data-thermo-error]').waitFor();assert.equal(await page.locator('[data-thermo-output]').count(),0);
+  const em=page.getByLabel('Apparatuurmethode'),ec=page.getByRole('button',{name:'Bereken apparatuur',exact:true});
+  const ep=page.getByRole('region',{name:'Apparatuurcalculator'}),ef=async(label,value)=>ep.getByLabel(label,{exact:true}).fill(value);
+  const econfirm=()=>ep.getByRole('checkbox',{name:'Bevestig de vermelde apparatuuraannames.'}).check();
+  await em.selectOption('E01-horizontal');
+  assert.equal(await ep.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
+  for(const [label,value] of [['Binnendiameter','2'],['Cilinderlengte','4'],['Vloeistofniveau','1']])await ef(label,value);
+  await econfirm();await ec.click();await page.locator('[data-equipment-output=volume]').filter({hasText:'6,283 m³'}).waitFor();
+  await ep.getByLabel('Bereken',{exact:true}).selectOption('level');
+  await ef('Vloeistofvolume','6,283185307179586');await ec.click();await page.locator('[data-equipment-output=level]').filter({hasText:'1 m'}).waitFor();
+  await ef('Vloeistofvolume','13');await ec.click();await page.locator('[data-equipment-error]').waitFor();assert.equal(await page.locator('[data-equipment-output]').count(),0);
+  for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'equipment overflow '+width);}
+  await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
   await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
   await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 28 vrijgegeven methoden.').waitFor();
+  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 43 vrijgegeven methoden.').waitFor();
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
@@ -195,7 +218,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.5.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.6.0')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -234,6 +257,15 @@ try{
   await confirmHeat();await hc.click();await page.locator('[data-heat-output=time]').filter({hasText:'277,3 s'}).waitFor();
   await fillHeat('Doeltemperatuur','20');await hc.click();await page.locator('[data-heat-error]').waitFor();
   await fillHeat('Doeltemperatuur','50');await fillHeat('Warmtegeleidingscoëfficiënt k (W/(m·K))','0,01');await hc.click();await page.locator('[data-heat-error]').waitFor();
+  await page.getByLabel('Thermomethode').selectOption('T07');
+  for(const [label,value] of [['Temperatuur','20'],['Absolute druk','101,325'],['Verzadigingsdruk water bij temperatuur','2,3388'],['Relatieve vochtigheid (%)','50'],['Bron, versie en geldigheid','Synthetische referentie 20 °C']])await tf(label,value);
+  await tconfirm();await tc.click();await page.locator('[data-thermo-output=humidity]').filter({hasText:'7,262 g water/kg droge lucht'}).waitFor();
+  await tf('Relatieve vochtigheid (%)','101');await tc.click();await page.locator('[data-thermo-error]').waitFor();
+  await page.getByLabel('Apparatuurmethode').selectOption('E01-horizontal');assert.equal(await ep.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
+  await page.getByLabel('Apparatuurmethode').selectOption('E06-filter');
+  for(const [label,value] of [['Dynamische viscositeit','1'],['Positief drukverschil','100'],['Specifieke koekweerstand (m/kg)','10000000000'],['Droge koekmassa per filtraatvolume (kg/m³)','10'],['Mediumweerstand (1/m)','10000000000'],['Bron en geldigheid parameters','Synthetische fixture'],['Filtraatvolume','2'],['Beschikbare filtratietijd','600']])await ef(label,value);
+  await ep.getByLabel('Eenheid Beschikbare filtratietijd',{exact:true}).selectOption('s');
+  await econfirm();await ec.click();await page.locator('[data-equipment-output=area]').filter({hasText:'2 m²'}).waitFor();
   await page.locator('#btn-lock').click();
   await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();
@@ -242,7 +274,7 @@ try{
   await page.getByLabel('Invoerwaarde').waitFor();
   assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
   assert.equal(await page.locator('[data-unit-result]').count(),0);
-  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);
+  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);assert.equal(await page.locator('[data-thermo-output]').count(),0);assert.equal(await page.locator('[data-equipment-output]').count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

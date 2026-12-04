@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.0 — fase 6 kandidaat (niet gepubliceerd)
+- Ideale gaswet, Antoine, gebruikersstofwaarden, vochtige lucht; tankniveau, capaciteit, mengen, filtratie, bezinking, eenvoudige inverse dimensionering, hydrostatica, energie en dimensieloze getallen. 18 varianten; fase 5 accepted. Geen stofdatabank, Core/schemawijziging.
+
 ## 0.5.1 — fase 5 eindkandidaat
 - Gelijk- en tegenstroomschema schakelen mee; NTU-rating versus LMTD, aanvullende onafhankelijke referenties en offline browserproeven. Rekenfuncties ongewijzigd.
 

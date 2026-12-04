@@ -15,7 +15,7 @@ const src={
  HX:{title:'DOE-HDBK-1012/2-92, heat exchangers',url:'https://engineeringlibrary.org/reference/heat-exchangers-heat-transfer-doe-handbook'},
  ASH:{title:'ASHRAE Fundamentals 2025 SI ch.4, thermal resistance; Eq.12–13, 44–50, Table 10',url:'https://handbook.ashrae.org/handbooks/F25/SI/f25_ch04/f25_ch04_si.aspx'}
 };
-const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'heat',version:c.VERSION,status:'implemented',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields:[...fields,check],outputs,calculate,validationReportId:'phase-5-heat'});
+const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'heat',version:c.VERSION,status:'accepted',acceptedCommit:'87882186c9c424587da51a274ad45cdf8d2ab258',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields:[...fields,check],outputs,calculate,validationReportId:'phase-5-heat'});
 const t=(id,label)=>n(id,label,'temperatureAbsolute',['C','K','F']);
 const temps=[t('t1','Temperatuur zijde 1'),t('t2','Temperatuur zijde 2')];
 const area=n('area','Warmteoverdrachtsoppervlak','area',['m2','cm2','ft2']);
