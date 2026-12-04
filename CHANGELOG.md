@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 — UX ontwikkelkandidaat (niet gepubliceerd)
+- Taakgericht startscherm, aanklikbare modules, zoeken op geaccepteerde methode en directe navigatie.
+- Eén calculator tegelijk; thema-afhankelijke moduleillustraties, responsieve invoer/resultaatindeling.
+- Favorieten, recente snapshots, werkruimte-navigatie en uitklapbare historische details; geen wijziging rekenkern, schema of Core.
+- Nieuwe kandidaatverpakking 72 exacte runtimebestanden; geen deployment.
+
+
 ## 0.8.2 — werkruimte technische kandidaat
 - Scenariovergelijking controleert ook opgeslagen unitdefinities; extra browserregressies voor multirow templates, favorieten, statistische snapshots, CSV-export en verwijderen.
 

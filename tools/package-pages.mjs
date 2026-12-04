@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {parsePrecache} from './precache.mjs';
 export const gitBlob=buffer=>createHash('sha1').update('blob '+buffer.length+'\0').update(buffer).digest('hex');
 export function validateManifest(m){
- if(m.version!=='0.8.2'||m.runtimeCommit!=='bbc1d919516cca928350c4bbeb67b14550f8bdcb'||!Array.isArray(m.files)||m.files.length!==71)throw Error('Onverwachte runtimekandidaat.');
+ if(m.version!=='0.9.0'||m.runtimeCommit!=='555a4926d53d664d196575996d5cdb5edfe615d4'||!Array.isArray(m.files)||m.files.length!==72)throw Error('Onverwachte runtimekandidaat.');
  const paths=m.files.map(f=>{
   if(!/^(?:index\.html|sw\.js|manifest\.webmanifest|core-manifest\.json|pwa-core\.lock\.json|(?:css|js|icons|assets\/diagrams)\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\.(?:js|css|svg|png))$/.test(f.path)||!(/^[a-f0-9]{40}$/).test(f.blob))throw Error('Onveilig runtimepad of blob-ID: '+f.path);
   return f.path;
@@ -23,7 +23,7 @@ export async function collect(root,m){
   data.set(path,bytes);
  }
  const precache=parsePrecache(data.get('sw.js').toString('utf8')).map(p=>p.replace(/^\.\//,''));
- if(precache.length!==70||[...precache,'sw.js'].sort().join('\n')!==[...paths].sort().join('\n'))throw Error('Precache en release-allowlist verschillen.');
+ if(precache.length!==71||[...precache,'sw.js'].sort().join('\n')!==[...paths].sort().join('\n'))throw Error('Precache en release-allowlist verschillen.');
  return data;
 }
 export async function packagePages(root,out,manifest){
@@ -43,9 +43,9 @@ export async function packagePages(root,out,manifest){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{
   if(process.argv.length!==3)throw Error('Gebruik: node tools/package-pages.mjs <nieuwe-map-buiten-checkout>');
-  const m=JSON.parse(await readFile(new URL('../release/runtime-0.8.2.json',import.meta.url),'utf8'));
+  const m=JSON.parse(await readFile(new URL('../release/runtime-0.9.0.json',import.meta.url),'utf8'));
   const hashes=await packagePages(process.cwd(),process.argv[2],m);
-  console.log('PAGES PACKAGE OK: '+hashes.length+'/71 exacte runtimebestanden; '+m.runtimeCommit);
+  console.log('PAGES PACKAGE OK: '+hashes.length+'/72 exacte runtimebestanden; '+m.runtimeCommit);
   console.log(hashes.join('\n'));
  }catch(e){console.error('PAGES PACKAGE FOUT: '+e.message);process.exitCode=1;}
 }

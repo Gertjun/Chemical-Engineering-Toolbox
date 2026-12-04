@@ -13,5 +13,5 @@ Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke complia
 
 [Live applicatie](https://gertjun.github.io/Chemical-Engineering-Toolbox/). Main/tag 9688264ba21b0af82a8d0689fb88a1050bbd0c79, CI 47348641305, deployment 47349554018, live smoke 4/4 gerapporteerd. Directe onafhankelijke live-bytevergelijking niet uitgevoerd.
 
-## Fase 8.5 — ontwerpvoorstel ET-D14
-[UX-audit](docs/phase-8-5/AUDIT.md), [ontwerp](docs/phase-8-5/DESIGN.md), [plan/criteria](docs/phase-8-5/PLAN.md), [illustraties](docs/phase-8-5/illustrations/README.md), [voortgang](docs/phase-8-5/PROGRESS.md). Geen runtimewijziging; ontwerpacceptatie vereist; fase 9 niet gestart.
+## Fase 8.5 — ET-D14 geaccepteerd
+[UX-audit](docs/phase-8-5/AUDIT.md), [ontwerp](docs/phase-8-5/DESIGN.md), [plan/criteria](docs/phase-8-5/PLAN.md), [illustraties](docs/phase-8-5/illustrations/README.md), [voortgang](docs/phase-8-5/PROGRESS.md). ET-D14 en WP8.5.1 geaccepteerd (PR #2 commentaar 7414672318). Nieuwe baseline 115 eenheden, 96/115 formeel (83,5%). Ontwikkelkandidaat 0.9.0: taakgericht Start, exacte methodezoekfunctie, één calculator, compacte werkruimte en moduleglyphs. Eerste technische CI vereist. Vergelijkende prestaties, upgrade en fysieke UX-proeven nog open. Gepubliceerde versie blijft 0.8.2; fase 9 niet gestart.
