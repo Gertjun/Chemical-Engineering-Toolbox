@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 — fase 3 eindkandidaat
+- B01 berekent per component onbekende uitstroom of accumulatie; B07 eigen offline stroomschema; extra browserproeven B05/B09 en regressie.
+
 ## 0.3.0 — fase 3 kandidaat (niet gepubliceerd)
 - B01–B09, centrale SI-normalisatie en validatie van 15 balansvarianten, expliciete diagnose en brondossier; geen opgeslagen berekeningen of stofdata. Fase-2-methoden technisch geaccepteerd.
 

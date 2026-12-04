@@ -87,7 +87,7 @@ test('method descriptor coverage and SI adapter: every variant, invalid no norma
  const base={mass:u(100,'kg'),initial:u(30,'pctw'),target:u(10,'pctw')};
  const perf={feed:u(100,'mol'),outlet:u(40,'mol'),desired:u(20,'mol'),undesired:u(10,'mol'),desiredFactor:2,undesiredFactor:2};
  const cases=[
- ['B01',{mode:'steady',components:[{name:'A',input:u(3600,'kgh'),output:u(1,'kgs'),generation:u(0,'kgs'),consumption:u(0,'kgs')}]},'massResidual',0],
+ ['B01',{mode:'steady',solve:'check',components:[{name:'A',input:u(3600,'kgh'),output:u(1,'kgs'),generation:u(0,'kgs'),consumption:u(0,'kgs')}]},'massResidual',0],
  ['B02-mix-mass',{streams:[{mass:u(100,'kg'),fraction:u(10,'pctw')},{mass:u(.1,'t'),fraction:u(.3,'w')}]},'fraction',.2],
  ['B02-mix-massFlow',{streams:[{mass:u(3600,'kgh'),fraction:u(10,'pctw')},{mass:u(1,'kgs'),fraction:u(30,'pctw')}]},'total',2],
  ['B02-dilute-mass',base,'added',200],
@@ -111,4 +111,16 @@ test('method descriptor coverage and SI adapter: every variant, invalid no norma
  assert.equal(executeBalance('B08-sensible',{mass:u(2,'kg'),cp:u(4,'kJkgK'),deltaT:u(18,'F'),confirmed:true}).status,'invalid');
  assert.equal(executeBalance('unknown',{}).status,'unavailable');
  assert.deepEqual(displayValue(-4,{unit:'mol'}),{value:-4,symbol:'mol'});
+});
+
+test('B01 solve one unknown per component, no hidden input accepted',()=>{
+ const a=b.componentBalance({mode:'steady',solve:'outlet',components:[{name:'A',input:10,generation:0,consumption:3},{name:'B',input:0,generation:3,consumption:0}]});
+ assert.equal(a.status,'valid');assert.deepEqual(a.values.components.map(x=>x.output),[7,3]);assert.equal(a.values.massResidual,0);
+ const t=b.componentBalance({mode:'transient',solve:'accumulation',components:[{name:'A',input:3,output:5,generation:0,consumption:0}]});
+ assert.equal(t.values.components[0].accumulation,-2);assert.equal(t.status,'valid');
+ bad(()=>b.componentBalance({mode:'steady',solve:'accumulation',components:[row('A',1,1,0,0)]}));
+ bad(()=>b.componentBalance({mode:'steady',solve:'outlet',components:[{name:'A',input:1,generation:0,consumption:2}]}));
+ bad(()=>b.componentBalance({mode:'steady',solve:'outlet',components:[row('A',1,1,0,0)]}));
+ const api=executeBalance('B01',{mode:'steady',solve:'outlet',components:[{name:'A',input:u(3600,'kgh'),generation:u(0,'kgs'),consumption:u(0,'kgs')}]});
+ assert.equal(api.status,'valid');assert.equal(api.valuesSI.components[0].output,1);
 });

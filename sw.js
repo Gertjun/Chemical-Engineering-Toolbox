@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -31,6 +31,7 @@ const PRECACHE = [
   './js/engineering/modules/balances/calculations.js',
   './js/engineering/modules/balances/methods.js',
   './js/ui/balances.js',
+  './assets/diagrams/b07-recycle.svg',
   './icons/toolbox.svg',
   './js/core/shell.js',
   './js/core/vault.js',

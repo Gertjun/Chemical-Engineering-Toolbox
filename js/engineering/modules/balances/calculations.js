@@ -15,11 +15,15 @@ function rows(data,min=1){if(!Array.isArray(data)||data.length<min||data.length>
 function named(data,min=1){rows(data,min);const ids=new Set();for(const r of data){if(typeof r.name!=='string'||!r.name.trim()||r.name.length>60||ids.has(r.name.trim()))fail('rows','Gebruik unieke, niet-lege componentnamen.');ids.add(r.name.trim());}return data;}
 const result=(values,warnings=[])=>({status:warnings.length?'warning':'valid',values,warnings});
 function ensureResidual(residual,scale){if(!near(residual,0,scale))fail('residual','Numerieke balans sluit niet binnen tolerantie.');}
-export function componentBalance({mode,components}){
+export function componentBalance({mode,components,solve='check'}){
  if(!['steady','transient'].includes(mode))fail('basis','Kies stationair of niet-stationair.');
+ if(!['check','outlet','accumulation'].includes(solve)||mode==='steady'&&solve==='accumulation')fail('basis','Ongeldige balansoplossing; accumulatie berekenen vereist niet-stationaire modus.');
  const items=named(components).map(r=>{
-  const input=nonneg(r.input),output=nonneg(r.output),generation=nonneg(r.generation),consumption=nonneg(r.consumption);
-  const accumulation=mode==='steady'?0:finite(r.accumulation);
+  const input=nonneg(r.input),generation=nonneg(r.generation),consumption=nonneg(r.consumption);
+  let output=solve==='outlet'?null:nonneg(r.output);
+  let accumulation=mode==='steady'?0:solve==='accumulation'?null:finite(r.accumulation);
+  if(solve==='outlet'){if(r.output!==undefined)fail('basis','Uitstroom is de onbekende; geen gemeten waarde invoeren.');output=nonneg(sum([input,generation,-consumption,-accumulation]));}
+  if(solve==='accumulation'){if(r.accumulation!==undefined)fail('basis','Accumulatie is de onbekende; geen gemeten waarde invoeren.');accumulation=sum([input,-output,generation,-consumption]);}
   if(mode==='steady'&&r.accumulation!==undefined&&r.accumulation!==0)fail('basis','Stationair: accumulatie moet nul zijn.');
   const residual=sum([input,-output,generation,-consumption,-accumulation]);
   const scale=Math.max(input,output,generation,consumption,Math.abs(accumulation));

@@ -93,7 +93,25 @@ try{
   await page.getByLabel('Accumulatie rij 1',{exact:true}).waitFor();
   await page.getByLabel('Balansmodus').selectOption('steady');
   await page.getByLabel('Accumulatie rij 1',{exact:true}).waitFor({state:'hidden'});
+  await page.getByLabel('Balansdoel').selectOption('outlet');
+  await page.getByLabel('Uit rij 1',{exact:true}).waitFor({state:'hidden'});
+  await page.getByLabel('Component rij 1',{exact:true}).fill('A');
+  for(const [label,v] of [['In rij 1','10'],['Generatie rij 1','0'],['Consumptie rij 1','0']])await page.getByLabel(label,{exact:true}).fill(v);
+  await calculate.click();await page.getByText('Uit: 10 kg/s',{exact:true}).waitFor();
+  await method.selectOption('B05');
+  await page.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
+  await page.getByLabel('Fractie maximale reactieomzetting (%)',{exact:true}).fill('50');
+  for(const [i,name,formula,coefficient,feed] of [[1,'A','H2','-2','6'],[2,'B','O2','-1','2'],[3,'C','H2O','2','0']]){
+    await page.getByLabel('Naam rij '+i,{exact:true}).fill(name);
+    await page.getByLabel('Formule rij '+i,{exact:true}).fill(formula);
+    await page.getByLabel('Stoichiometrie (− reactant, + product, 0 inert) rij '+i,{exact:true}).fill(coefficient);
+    await page.getByLabel('Beginhoeveelheid rij '+i,{exact:true}).fill(feed);
+  }
+  await calculate.click();await page.locator('[data-balance-output=extent]').filter({hasText:'1 mol'}).waitFor();
+  await page.getByLabel('Stoichiometrie (− reactant, + product, 0 inert) rij 3',{exact:true}).fill('1');
+  await calculate.click();await page.locator('[data-balance-error]').waitFor();assert.equal(await page.locator('[data-balance-output]').count(),0);
   await method.selectOption('B07');
+  assert.equal(await page.locator('.balance-diagram img').evaluate(async img=>{await img.decode();return img.naturalWidth}),800);
   for(const [label,v] of [['Verse componentstroom','100'],['Bypassfractie verse feed (%)','0'],['Reactieconversie per passage (%)','50'],['Terugwinning ongereageerde component (%)','100'],['Purgefractie teruggewonnen component (%)','0']])await page.getByLabel(label,{exact:true}).fill(v);
   await calculate.click();await page.locator('[data-balance-output=inlet]').filter({hasText:'200 mol/s'}).waitFor();
   await page.getByLabel('Reactieconversie per passage (%)',{exact:true}).fill('0');await calculate.click();await page.locator('[data-balance-error]').waitFor();assert.equal(await page.locator('[data-balance-output]').count(),0);
@@ -125,7 +143,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.3.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.3.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -144,6 +162,12 @@ try{
   await calculate.click();await page.locator('[data-balance-error]').waitFor();
   await page.getByRole('checkbox',{name:/Bevestig toepasselijke cp/}).check();
   await calculate.click();await page.locator('[data-balance-output=heat]').filter({hasText:'-80 kJ'}).waitFor();
+  await page.getByLabel('Balansmethode').selectOption('B09-batch');
+  await page.getByLabel('Proceswarmte (signed)',{exact:true}).fill('-3600');
+  await page.getByLabel('Tijdsduur',{exact:true}).fill('60');
+  await page.getByLabel('Thermische overdrachtsfractie (%)',{exact:true}).fill('80');
+  await calculate.click();await page.locator('[data-balance-output=duty]').filter({hasText:'-1 kW'}).waitFor();
+  await page.locator('[data-balance-output=thermalCapacity]').filter({hasText:'1,25 kW'}).waitFor();
   await page.locator('#btn-lock').click();
   await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();
