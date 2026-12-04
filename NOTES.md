@@ -37,3 +37,6 @@ Exacte runtime v0.8.2 bbc1d919516cca928350c4bbeb67b14550f8bdcb onafhankelijk gro
 ET-D12: resterende geplande fysieke testproeven niet uitvoeren, bevindingen bij eigen gebruik vastleggen. P8-08A Chrome pre-update 7/7 PASS behouden; overige proeven niet uitgevoerd. Exacte runtime v0.8.2 en CI 47341234654 ongewijzigd. Alleen documentatie; geen merge, publicatie, instellingenwijziging, verwijdering of fase 9.
 
 Releasevoorbereiding: v0.8.2 runtime onveranderd; release-allowlist, packager, twee verpakkingsregressies en uitsluitend handmatige Pages-workflow toegevoegd; geen publicatie of instellingenwijziging. ET-D13 voorstel. CI vereist.
+
+## WP5b — documentatievoorbereiding
+Afzonderlijke governancebranch vanaf gepubliceerde main 9688264ba21b0af82a8d0689fb88a1050bbd0c79; AGENTS/CLAUDE, historische Template-bronnen en release-status verduidelijkt. Geen runtime-, fase-, versie-, pin- of CI-wijziging; main en v0.8.2-tag ongemoeid. Geen test-PASS of acceptatie afgeleid.
