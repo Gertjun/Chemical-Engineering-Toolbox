@@ -2,7 +2,7 @@ import {h} from '../core/dom.js';
 import {KINDS,parseNumber,UnitError,VERSION} from '../engineering/units/quantities.js';
 import {unitsFor,getUnit,convert,toSI,SOURCES} from '../engineering/units/registry.js';
 import {CONTEXT_PAIRS,convertContext,convertGas} from '../engineering/units/context.js';
-const field=(label,control)=>h('label',{class:'field'},h('span',{},label),control);
+const field=(label,control)=>{control.setAttribute('aria-label',label);return h('label',{class:'field'},h('span',{},label),control);};
 const option=(id,label)=>h('option',{value:id},label);
 const select=(options)=>h('select',{},options.map(([id,label])=>option(id,label)));
 const num=()=>h('input',{type:'text',inputmode:'decimal',autocomplete:'off',spellcheck:'false'});
@@ -56,7 +56,7 @@ export function renderUnits(root){
    kind=select(choices);parameter=num();
    const parameterLabel=h('span',{});extra.append(h('label',{class:'field'},parameterLabel,parameter),h('p',{},'Gebruik stofgegevens voor dezelfde toestand en samenstelling. Geen ingebouwde stofdata.'));
    const pair=()=>CONTEXT_PAIRS[Number(kind.value.split(':')[0])];
-   function update(){const p=pair(),rev=kind.value.endsWith(':r');unitRows(rev?p.to:p.from,rev?p.from:p.to);parameterLabel.textContent=p.label;parameter.value='';recalc();}
+   function update(){const p=pair(),rev=kind.value.endsWith(':r');unitRows(rev?p.to:p.from,rev?p.from:p.to);parameterLabel.textContent=p.label;parameter.setAttribute('aria-label',p.label);parameter.value='';recalc();}
    kind.addEventListener('change',update);
    body.append(field('Omzetting',kind));
    recalc=()=>display(()=>convertContext(read(value),from.value,to.value,read(parameter)),()=>pair().formula,()=>getUnit(to.value).symbol,()=>pair().label+' door gebruiker ingevoerd.');

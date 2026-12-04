@@ -7,3 +7,5 @@ Basis 0f8fbc6d152f1798473be3ac2110cea95cb4a248, fase 1 formeel geaccepteerd in P
 | 2.3 | 4 | pressure reference; density/molar mass; explicit gas conditions, no defaults |
 | 2.4 | 2 | independent fixtures, boundaries, integration/browser/offline |
 Zie UNITS.md en tests/units.test.js. Geen gegevensopslag. CI op exacte kandidaat nog vereist. Geen wetenschappelijke acceptatieclaim vooraf. Geen merge, publicatie of instellingenwijziging.
+
+Eerste kandidaat 0.2.0 op 477d4f5e4f6e08a65b1834ef51ee30fd15b1bb8d: [CI 47319801106](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47319801106) 26/26 Node, pin/precache groen; browser rood bij exact toegankelijk label Grootheid. Correctie: expliciete aria-labels voor alle velden en dynamische contextparameter; extra extreme-waarde tests. Volledige CI vereist op 0.2.1, geen eerdere browser-PASS claim.

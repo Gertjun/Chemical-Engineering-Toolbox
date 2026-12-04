@@ -23,11 +23,11 @@ export const KINDS=Object.freeze({
 });
 export class UnitError extends Error {constructor(code,message){super(message);this.name='UnitError';this.code=code;}}
 export function fail(code,message){throw new UnitError(code,message);}
-export function finite(value){if(typeof value!=='number'||!Number.isFinite(value))fail('nonfinite','Vul een eindig getal in.');return value;}
+export function finite(value){if(typeof value!=='number'||!Number.isFinite(value))fail('nonfinite','Vul een eindig getal in.');if(value!==0&&Math.abs(value)<2.2250738585072014e-308)fail('underflow','Getal buiten betrouwbaar numeriek bereik.');return value;}
 export function checked(value,nonzero=false){finite(value);if(nonzero&&value===0)fail('underflow','Getal buiten numeriek bereik.');return value===0?0:value;}
 export function validateValue(kindId,value){const k=Object.hasOwn(KINDS,kindId)?KINDS[kindId]:null;if(!k)fail('kind','Onbekend grootheidstype.');finite(value);
  if((k.domain==='positive'&&value<=0)||(k.domain==='nonnegative'&&value<0)||(k.domain==='fraction'&&(value<0||value>1)))fail('domain','Waarde buiten het geldigheidsgebied van '+k.label+'.');return value;}
-export function dimension(v){if(!Array.isArray(v)||v.length!==7||!v.every(Number.isSafeInteger))fail('dimension','Ongeldige dimensievector.');return Object.freeze([...v]);}
+export function dimension(v){if(!Array.isArray(v)||v.length!==7||!Array.from(v).every(Number.isSafeInteger))fail('dimension','Ongeldige dimensievector.');return Object.freeze([...v]);}
 export function dimensionEqual(a,b){a=dimension(a);b=dimension(b);return a.every((v,i)=>v===b[i]);}
 export function combineDimensions(a,b,divide=false){a=dimension(a);b=dimension(b);return dimension(a.map((x,i)=>x+(divide?-b[i]:b[i])));}
 export function rootDimension(a,n){a=dimension(a);if(!Number.isSafeInteger(n)||n<1||a.some(x=>x%n))fail('dimension','Wortel geeft geen gehele dimensie-exponenten.');return dimension(a.map(x=>x/n));}

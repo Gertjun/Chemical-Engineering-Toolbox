@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 — fase 2 kandidaat
+- Expliciete toegankelijke veldlabels, numerieke subnormaalgrens, extra regressie; eerste CI 26/26 Node, browserlabel faalde; eind-CI vereist.
+
 ## 0.2.0 — fase 2 kandidaat (niet gepubliceerd)
 - Centrale SI-dimensies, eenhedenregister en contextuele conversies inclusief absolute/relatieve druk en gasvolumes; voorlopige calculator, bronregister en referentietests. Geen opslag van berekeningen. Methodestatus implemented tot formele acceptatie.
 

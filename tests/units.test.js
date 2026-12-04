@@ -69,3 +69,9 @@ test('gas reference conditions, real Z ratio, mass invariance and invalid states
  for(const bad of [{...a,pressurePa:0},{...a,temperatureK:0},{...a,compressibility:0},{...a,compressibility:undefined},{...a,moistureBasis:'wet'}])rejects(()=>convertGas(1,'m3','m3',bad,b,true));
  rejects(()=>convertGas(1,'m3','m3h',a,b,true));rejects(()=>convertGas(1,'m3','m3',a,b,false));rejects(()=>convertGas(1,'m3','m3',null,b,true));
 });
+
+test('extreme magnitudes fail closed; sparse dimension vectors refused',()=>{
+ rejects(()=>parseNumber('1e-310',','));rejects(()=>convert(1e-307,'mg','kg'));rejects(()=>convert(1e308,'MJ','J'));rejects(()=>combineDimensions(Array(7),KINDS.mass.dimension));
+ close(convert(1e-200,'kg','g'),1e-197);
+ close(convert(1e200,'g','kg'),1e197);
+});
