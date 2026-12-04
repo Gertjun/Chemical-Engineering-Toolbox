@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.0 — fase 4 kandidaat (niet gepubliceerd)
+- F01–F06 met 10 varianten, Darcy/Colebrook, leidingtraject, diameter, pompvermogen en NPSHa; gemeenschappelijke form/adapter; fase 3 methodestatus accepted. F07/F08 blijven fase 9.
+
 ## 0.3.1 — fase 3 eindkandidaat
 - B01 berekent per component onbekende uitstroom of accumulatie; B07 eigen offline stroomschema; extra browserproeven B05/B09 en regressie.
 

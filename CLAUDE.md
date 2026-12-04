@@ -14,7 +14,7 @@ Deze afspraken gelden voor Cryptotracker, Vaste Lasten, Energieverbruik, Games B
 
 - Communiceer in het Nederlands en leg technische wijzigingen begrijpelijk uit.
 - Bij ontwerpvragen: eerst voorstel, dan bouwen na akkoord.
-- Maak voor elke afgebakende wijziging een eigen feature-/fix-branch vanaf actuele `main`.
+- Maak voor elke afgebakende wijziging een eigen feature-/fix-branch vanaf actuele `main`. Voor dit nog ongepubliceerde ontwikkelprogramma is de bestaande integratiebranch feature/phase-0-design met concept-PR #1 de basis; behoud de geaccepteerde commits zonder merge.
 - Push nooit rechtstreeks naar `main`; maak kleine commits en open een PR.
 - Test relevante code vóór het pushen en controleer de CI op de exacte laatste PR-commit.
 - Een groene CI is noodzakelijk, maar vervangt geen browser-, iPhone-, offline- of multi-device-acceptatie.
@@ -33,7 +33,7 @@ Deze afspraken gelden voor Cryptotracker, Vaste Lasten, Energieverbruik, Games B
 
 ## PWA-Core en PWA-Template
 
-- `Gertjun/PWA-Core` is de centrale bron voor generieke kerncode. Controleer bij iedere wijziging de actuele officiële pin in pwa-core.lock.json; fase-3-kandidaat gebruikt Core v1.6.0.
+- `Gertjun/PWA-Core` is de centrale bron voor generieke kerncode. Controleer bij iedere wijziging de actuele officiële pin in pwa-core.lock.json; de Toolbox gebruikt de officiële geaccepteerde pin v1.8.0; controleer lockbestand.
 - `Gertjun/PWA-Template` blijft de officiële startbasis voor nieuwe apps. Het is niet langer de centrale ontwikkelplaats voor generieke core-wijzigingen.
 - Core-bestanden worden in ontvangende apps lokaal opgenomen en vanaf de eigen origin geladen; geen runtime-download van PWA-Core of CDN.
 - Een formele releasepin bestaat uit `core-manifest.json` en `pwa-core.lock.json`, inclusief versie, tag, volledige commit-SHA en manifestchecksum. Als pinbestanden ontbreken, meld dat als integratiegat.

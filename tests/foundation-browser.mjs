@@ -79,7 +79,7 @@ try{
   await page.getByLabel('Massafractie rij 2',{exact:true}).fill('30');
   await calculate.click();
   await page.locator('[data-balance-output=fraction]').filter({hasText:'20 % (m/m)'}).waitFor();
-  await page.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
+  await page.getByRole('region',{name:'Balanscalculator'}).getByRole('button',{name:'Rij toevoegen',exact:true}).click();
   assert.equal(await page.locator('[data-balance-output]').count(),0);
   await calculate.click();await page.locator('[data-balance-error]').waitFor();
   await page.getByRole('button',{name:'Verwijder rij 3',exact:true}).click();
@@ -99,7 +99,7 @@ try{
   for(const [label,v] of [['In rij 1','10'],['Generatie rij 1','0'],['Consumptie rij 1','0']])await page.getByLabel(label,{exact:true}).fill(v);
   await calculate.click();const outletRows=page.getByText('Uit: 10 kg/s',{exact:true});assert.equal(await outletRows.count(),2);for(const node of await outletRows.all())assert.ok(await node.isVisible());
   await method.selectOption('B05');
-  await page.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
+  await page.getByRole('region',{name:'Balanscalculator'}).getByRole('button',{name:'Rij toevoegen',exact:true}).click();
   await page.getByLabel('Fractie maximale reactieomzetting (%)',{exact:true}).fill('50');
   for(const [i,name,formula,coefficient,feed] of [[1,'A','H2','-2','6'],[2,'B','O2','-1','2'],[3,'C','H2O','2','0']]){
     await page.getByLabel('Naam rij '+i,{exact:true}).fill(name);
@@ -116,12 +116,26 @@ try{
   await calculate.click();await page.locator('[data-balance-output=inlet]').filter({hasText:'200 mol/s'}).waitFor();
   await page.getByLabel('Reactieconversie per passage (%)',{exact:true}).fill('0');await calculate.click();await page.locator('[data-balance-error]').waitFor();assert.equal(await page.locator('[data-balance-output]').count(),0);
   await page.setViewportSize({width:320,height:640});
+  const fm=page.getByLabel('Stromingsmethode'),fc=page.getByRole('button',{name:'Bereken stroming',exact:true});
+  const flowPanel=page.getByRole('region',{name:'Stromingscalculator'});
+  const fillFlow=async(label,value)=>flowPanel.getByLabel(label,{exact:true}).fill(value);
+  await fm.selectOption('F02');
+  await fillFlow('Reynoldsgetal','30000');await fillFlow('Relatieve ruwheid ε/D','0,009');
+  await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
+  await fc.click();await page.locator('[data-flow-output=f]').filter({hasText:'0,03863'}).waitFor();
+  await fillFlow('Reynoldsgetal','3000');await fc.click();await page.locator('[data-flow-error]').waitFor();assert.equal(await page.locator('[data-flow-output]').count(),0);
+  await fm.selectOption('F03');
+  for(const [label,value] of [['Volumestroom','0,2827433388230814'],['Binnendiameter','100'],['Vloeistofdichtheid','1000'],['Dynamische viscositeit','10'],['Leidinglengte','10'],['Absolute ruwheid','0'],['Lokale verliescoëfficiënt K (Darcy dynamische druk)','0'],['K-bron en geldigheid (bij K=0: n.v.t.)','n.v.t.']])await fillFlow(label,value);
+  await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
+  await fc.click();await page.locator('[data-flow-output=loss]').filter({hasText:'0,0032 kPa (verschil)'}).waitFor();
+  for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'flow overflow '+width);}
+  await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
   await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
   await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 3 vrijgegeven methoden.').waitFor();
+  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 18 vrijgegeven methoden.').waitFor();
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
@@ -143,7 +157,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.3.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.4.0')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -168,6 +182,11 @@ try{
   await page.getByLabel('Thermische overdrachtsfractie (%)',{exact:true}).fill('80');
   await calculate.click();await page.locator('[data-balance-output=duty]').filter({hasText:'-1 kW'}).waitFor();
   await page.locator('[data-balance-output=thermalCapacity]').filter({hasText:'1,25 kW'}).waitFor();
+  await page.getByLabel('Stromingsmethode').selectOption('F06-tank');
+  for(const [label,value] of [['Vloeistofdichtheid','1000'],['Absolute tankoppervlakdruk','1,01325'],['Absolute dampdruk','0,02'],['Hoogteverschil (m, signed)','2'],['Verlieshoogte (m)','1']])await fillFlow(label,value);
+  await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
+  await fc.click();await page.locator('[data-flow-output=npsha]').filter({hasText:'11,13 m'}).waitFor();
+  await fillFlow('Absolute tankoppervlakdruk','0,01');await fc.click();await page.locator('[data-flow-error]').waitFor();
   await page.locator('#btn-lock').click();
   await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();
@@ -176,7 +195,7 @@ try{
   await page.getByLabel('Invoerwaarde').waitFor();
   assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
   assert.equal(await page.locator('[data-unit-result]').count(),0);
-  assert.equal(await page.locator('[data-balance-output]').count(),0);
+  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

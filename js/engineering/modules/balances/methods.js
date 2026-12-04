@@ -1,6 +1,5 @@
 import * as calc from './calculations.js';
-import {toSI,fromSI,getUnit} from '../../units/registry.js';
-import {fail,UnitError,finite} from '../../units/quantities.js';
+import {executeMethod,displayValue} from '../../method-adapter.js';
 const n=(id,label,kind,units)=>({id,label,type:'number',kind,units});
 const raw=(id,label)=>({id,label,type:'number'});
 const txt=(id,label)=>({id,label,type:'text'});
@@ -24,7 +23,7 @@ const src={
 };
 const out=(id,label,unit)=>({id,label,unit});
 const group=(id,label,columns)=>({id,label,columns});
-const def=(id,title,sourceRefs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'balances',version:calc.VERSION,status:'implemented',sourceRefs:sourceRefs.map(key=>({id:key,title:src[key][0],url:src[key][1]})),formula,assumptions,fields,outputs,calculate,validationReportId:'phase-3-balances'});
+const def=(id,title,sourceRefs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'balances',version:calc.VERSION,status:'accepted',acceptedCommit:'c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb',sourceRefs:sourceRefs.map(key=>({id:key,title:src[key][0],url:src[key][1]})),formula,assumptions,fields,outputs,calculate,validationReportId:'phase-3-balances'});
 const entries=[
 def('B01','Massa- en componentbalans',['MB','MBD','MIX'],'r = in − uit + generatie − consumptie − accumulatie','Alle componenten in kg/s; stationair of gemeten accumulatiesnelheid. Controleer gemeten stromen of bereken per component de onbekende uitstroom/accumulatie. Geen algemene stelseloplosser.',[
  choice('mode','Balansmodus',[['steady','Stationair'],['transient','Niet-stationair']]),
@@ -65,45 +64,5 @@ def('B09-flow','Verwarmings-/koelvermogen (continu)',['HEAT','EFF'],'P = ṁ Δh
 ];
 function freeze(value){if(value&&typeof value==='object'){for(const v of Object.values(value))freeze(v);Object.freeze(value);}return value;}
 export const BALANCE_METHODS=freeze(entries);
-function normalize(fields,raw,root=raw){
- if(!raw||typeof raw!=='object')fail('input','Invoer ontbreekt.');
- const result={};
- for(const f of fields){
-  if(f.when&&root[f.when[0]]!==f.when[1]||f.unless&&root[f.unless[0]]===f.unless[1])continue;
-  const v=raw[f.id];
-  if(f.type==='rows'){
-   if(!Array.isArray(v)||v.length<f.min||v.length>f.max)fail('rows','Ongeldig aantal rijen.');
-   result[f.id]=Array.from(v,r=>normalize(f.fields,r,root));
-  }else if(f.type==='number'){
-   if(f.units){
-    if(!v||!f.units.includes(v.unit)||getUnit(v.unit).kind!==f.kind)fail('unit','Ongeldige eenheid: '+f.label);
-    result[f.id]=toSI(v.value,v.unit);
-   }else{finite(v);result[f.id]=finite(v*(f.factor??1));if(v!==0&&result[f.id]===0)fail('underflow','Getal buiten numeriek bereik.');}
-  }else if(f.type==='choice'){
-   if(!f.options.some(([key])=>key===v))fail('input','Kies '+f.label);
-   result[f.id]=v;
-  }else if(f.type==='text'){
-   if(typeof v!=='string'||!v.trim())fail('input','Vul '+f.label+' in.');
-   result[f.id]=v.trim();
-  }else if(f.type==='check'){if(typeof v!=='boolean')fail('input','Bevestiging ontbreekt.');result[f.id]=v;}
- }
- return result;
-}
-function verify(v){if(typeof v==='number')finite(v);else if(Array.isArray(v))v.forEach(verify);else if(v&&typeof v==='object')Object.values(v).forEach(verify);}
-export function executeBalance(id,raw){
- const method=BALANCE_METHODS.find(m=>m.id===id);
- if(!method)return {status:'unavailable',diagnostics:[{code:'method',message:'Onbekende methode.'}]};
- try{const inputsSI=normalize(method.fields,raw);const r=method.calculate(inputsSI);verify(r.values);
- return {status:r.status,methodId:id,methodVersion:method.version,unitRegistryVersion:'1.0.0',inputsSI,valuesSI:r.values,diagnostics:r.warnings.map(message=>({code:'balance-warning',message})),references:method.sourceRefs};
- }catch(e){if(!(e instanceof UnitError))throw e;return {status:'invalid',methodId:id,methodVersion:method.version,diagnostics:[{code:e.code,message:e.message}]};}
-}
-export function displayValue(value,output){
- if(value===null)return {value:'Niet gedefinieerd',symbol:''};
- if(typeof value==='boolean')return {value:value?'Ja':'Nee',symbol:''};
- if(Array.isArray(value))return {value:value.join(', '),symbol:''};
- if(typeof value!=='number')return {value:String(value),symbol:''};
- // Signed component changes/accumulation and residuals have physical signed semantics.
- const u=output.unit?getUnit(output.unit):null;
- if(u&&['mass','amount'].includes(u.kind)&&value<0)return {value:value/u.scaleToSI,symbol:u.symbol};
- return {value:u?fromSI(value,u.id):value*(output.factor??1),symbol:u?.symbol??output.suffix??''};
-}
+export const executeBalance=(id,raw)=>executeMethod(BALANCE_METHODS,id,raw);
+export {displayValue};
