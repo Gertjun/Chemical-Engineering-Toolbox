@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title description">
+<title id="title">NPSHa vanaf een tankoppervlak</title><desc id="description">Een tank met absolute gasdruk boven de vloeistof, vloeistofniveau op hoogte z boven de NPSH-datum van de pomp. Een zuigleiding met verlieshoogte verbindt de tank met de pomp. De dampdruk hoort bij de vloeistoftemperatuur.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#174867"/></marker></defs>
+<rect width="720" height="360" rx="14" fill="#f3f7fa"/>
+<rect x="65" y="48" width="236" height="214" rx="9" stroke="#174867" stroke-width="2.5" fill="#fff"/>
+<path d="M67 124H299V251Q299 260 290 260H76Q67 260 67 251Z" fill="#a8d7e8"/>
+<path d="M65 124H301" stroke="#174867" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M301 218H400V279H542" fill="none" stroke="#174867" stroke-width="19" stroke-linejoin="round"/>
+<path d="M301 218H400V279H542" fill="none" stroke="#a8d7e8" stroke-width="13" stroke-linejoin="round"/>
+<circle cx="577" cy="279" r="36" fill="#e1edf5" stroke="#174867" stroke-width="2.5"/>
+<path d="M576 254L599 279L576 304Z" fill="#174867"/>
+<path d="M577 243V199H655" fill="none" stroke="#174867" stroke-width="14" stroke-linejoin="round"/>
+<path d="M577 243V199H655" fill="none" stroke="#a8d7e8" stroke-width="8" stroke-linejoin="round"/>
+<path d="M32 279H665M32 124H65" stroke="#64748b" stroke-dasharray="5 5" fill="none"/>
+<path d="M39 130V273" stroke="#174867" stroke-width="1.8" marker-start="url(#a)" marker-end="url(#a)"/>
+<path d="M450 279H508" stroke="#174867" stroke-width="2" marker-end="url(#a)"/>
+<g font-family="system-ui,sans-serif" fill="#132f43" font-size="16"><text x="183" y="86" text-anchor="middle" font-weight="700">Absolute druk p</text><text x="183" y="109" text-anchor="middle">Tankoppervlak</text><text x="183" y="166" text-anchor="middle">Vloeistof ρ, pᵥ(T)</text><text x="15" y="204">z</text><text x="420" y="241">Zuigverlies hₗ</text><text x="577" y="335" text-anchor="middle">Pomp</text><text x="66" y="303">NPSH-datum</text><text x="17" y="25" font-size="14">Schematisch · z = niveau minus datum · geen NPSHr of cavitatievrijgave</text></g>
+</svg>

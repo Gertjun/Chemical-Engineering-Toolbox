@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1 — fase 4 eindkandidaat
+- NPSHa-schema, nauwkeuriger bronverwijzingen en aanvullende browserregressies F04/F05 en offline SVG; rekenfuncties ongewijzigd.
+
 ## 0.4.0 — fase 4 kandidaat (niet gepubliceerd)
 - F01–F06 met 10 varianten, Darcy/Colebrook, leidingtraject, diameter, pompvermogen en NPSHa; gemeenschappelijke form/adapter; fase 3 methodestatus accepted. F07/F08 blijven fase 9.
 

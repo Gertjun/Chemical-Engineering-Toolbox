@@ -7,3 +7,5 @@ Basis c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb, [fase-3-acceptatie](https://gith
 | 4.3 | 2 | F06: tank/flens NPSHa; geen fabrikantclaim |
 | 4.4 | 2 | onafhankelijke gepubliceerde punten, vaste-punt referentie, grens/monotoniciteit, SI-adapter, CI/Chromium offline |
 Zie FLOW.md. 10 varianten status implemented, 18 eerder accepted. Geen stofdata, F07/F08 buiten scope. Gemeenschappelijke method-adapter en UI-form extractie zonder wijziging van geaccepteerde balansrekenfuncties. CI op exacte kandidaat nog vereist. Geen merge, publicatie of instellingenwijziging.
+
+Kandidaat 0.4.0 op af76b9a11e0ff5ed39aa415db527c47c861f8185: [CI 47325118885](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47325118885) success, 49/49 Node, 56/56 Colebrook grid, 118/118 eenheidsreferenties, 21/21 Core, 51 precache entries, Chromium groen. 0.4.1 voegt exacte bronverwijzingen, eigen NPSHa-schema en browserproeven F04/F05 toe; geen wijziging van rekenfuncties. Finale CI vereist.

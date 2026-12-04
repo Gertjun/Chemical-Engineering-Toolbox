@@ -130,6 +130,20 @@ try{
   await fc.click();await page.locator('[data-flow-output=loss]').filter({hasText:'0,0032 kPa (verschil)'}).waitFor();
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'flow overflow '+width);}
   await page.setViewportSize({width:320,height:640});
+  await fm.selectOption('F04-series');
+  for(const [label,value] of [['Volumestroom','0,2827433388230814'],['Vloeistofdichtheid','1000'],['Dynamische viscositeit','10']])await fillFlow(label,value);
+  await flowPanel.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
+  for(const i of [1,2])for(const [label,value] of [['Binnendiameter','100'],['Leidinglengte','5'],['Absolute ruwheid','0'],['Lokale verliescoëfficiënt K (Darcy dynamische druk)','0'],['K-bron en geldigheid (bij K=0: n.v.t.)','n.v.t.'],['Hoogteverschil (m, signed)','0']])await fillFlow(label+' rij '+i,value);
+  await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
+  await fc.click();await page.locator('[data-flow-output=loss]').filter({hasText:'0,0032 kPa (verschil)'}).waitFor();
+  await fm.selectOption('F04-loss');
+  for(const [label,value] of [['Volumestroom','0,2827433388230814'],['Vloeistofdichtheid','1000'],['Dynamische viscositeit','10'],['Leidinglengte','10'],['Absolute ruwheid','0'],['Gewenst recht leidingverlies','0,0032'],['Minimum binnendiameter','50'],['Maximum binnendiameter','200']])await fillFlow(label,value);
+  await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
+  await fc.click();await page.locator('[data-flow-output=d]').filter({hasText:'100 mm'}).waitFor();
+  await fm.selectOption('F05-power');
+  for(const [label,value] of [['Volumestroom','36'],['Vloeistofdichtheid','1000'],['Totale opvoerhoogte (m)','10'],['Pomprendement (%)','80']])await fillFlow(label,value);
+  await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
+  await fc.click();await page.locator('[data-flow-output=shaft]').filter({hasText:'1,226 kW'}).waitFor();
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
   await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
@@ -157,7 +171,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.4.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.4.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -183,6 +197,7 @@ try{
   await calculate.click();await page.locator('[data-balance-output=duty]').filter({hasText:'-1 kW'}).waitFor();
   await page.locator('[data-balance-output=thermalCapacity]').filter({hasText:'1,25 kW'}).waitFor();
   await page.getByLabel('Stromingsmethode').selectOption('F06-tank');
+  assert.equal(await flowPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
   for(const [label,value] of [['Vloeistofdichtheid','1000'],['Absolute tankoppervlakdruk','1,01325'],['Absolute dampdruk','0,02'],['Hoogteverschil (m, signed)','2'],['Verlieshoogte (m)','1']])await fillFlow(label,value);
   await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
   await fc.click();await page.locator('[data-flow-output=npsha]').filter({hasText:'11,13 m'}).waitFor();

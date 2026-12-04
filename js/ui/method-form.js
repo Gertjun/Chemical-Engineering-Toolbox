@@ -54,6 +54,7 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
   function refresh(){for(const d of dependent)d.wrap.hidden=!!(d.when&&controls.get(d.when[0])?.value!==d.when[1]||d.unless&&controls.get(d.unless[0])?.value===d.unless[1]);}
   const fields=h('div',{class:'stack'});details.replaceChildren(h('p',{},method.assumptions),fields);
   if(method.id==='B07')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/b07-recycle.svg',alt:'Verse feed splitst in bypass en reactorfeed. Ongereageerde component gaat na de reactor naar scheider; teruggewonnen deel splitst in purge en recycle naar de reactorinlaat. De rest verlaat samen met bypass het systeem.'}),h('figcaption',{},'Schema voor één gevolgde component. Pijlen tonen stroomrichting, niet de grootte.')),fields);
+  if(method.id==='F06-tank')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/f06-npsh.svg',alt:'Tank met absolute druk boven de vloeistof. Hoogte z is niveau minus pomp-NPSH-datum. De zuigleiding heeft een verlieshoogte; dampdruk hoort bij de vloeistoftemperatuur.'}),h('figcaption',{},'Schematische hoogte- en drukreferenties. Geen beoordeling van de vereiste NPSH.')),fields);
   const getters=method.fields.map(f=>[f.id,make(f,fields,'',true)]);
   refresh();read=()=>Object.fromEntries(getters.filter(([id,g])=>!g.visible||g.visible()).map(([id,g])=>[id,g()]));
   details.append(h('button',{type:'button',class:'btn btn-primary',onClick:calculate},button),
