@@ -6,3 +6,5 @@ Basis 2a5a27cac7ef70796612497bbce9bcad8317ba6d, [fase-4-acceptatie](https://gith
 | 5.2 | 5 | H03–06: overall U vlak/radiaal, NTU parallel/counter, isolatie, constant vermogen/lumped tijd en temperatuur |
 | 5.3 | 2 | onafhankelijke analytische en publicatiereferenties, NTU decimal grid, grenzen, SI adapter, echte offline Chromium |
 Zie HEAT.md. 15 varianten status implemented, 28 eerder accepted. H07 fase 9. Geen stofdata, automatische h-correlaties, faseovergang of apparatuurvrijgave. Geen echte data. CI op exacte kandidaat nog vereist. Geen merge, publicatie of instellingenwijziging.
+
+Kandidaat 0.5.0 op 336aac5759e681485390cad7748849973d0c3b11: [CI 47327020881](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47327020881) success, 58/58 Node, 72/72 NTU grid, 56/56 Colebrook, 118/118 eenheden, 21/21 Core, 56 precache entries, Chromium groen. 0.5.1 voegt configuratie-afhankelijk schema, NTU/LMTD kruiscontrole, extra browser rating/diagram en heating/cooling regressies toe; rekenfuncties ongewijzigd. Finale CI vereist.

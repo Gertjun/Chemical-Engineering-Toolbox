@@ -20,6 +20,7 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
   method=methods.find(m=>m.id===pick.value);
   const dependent=[];
   const controls=new Map();
+  let hxFigure=null;
   function make(f,parent,suffix='',top=false){
    const label=f.label+suffix;
    if(f.type==='rows'){
@@ -51,13 +52,13 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
    const getter=()=>{if(f.type==='check')return control.checked;if(f.type==='number'){const v=parseNumber(control.value,decimal.value);return unit?{value:v,unit:unit.value}:v;}return control.value;};
    getter.visible=()=>!wrap.hidden;return getter;
   }
-  function refresh(){for(const d of dependent)d.wrap.hidden=!!(d.when&&controls.get(d.when[0])?.value!==d.when[1]||d.unless&&controls.get(d.unless[0])?.value===d.unless[1]);}
+  function refresh(){for(const d of dependent)d.wrap.hidden=!!(d.when&&controls.get(d.when[0])?.value!==d.when[1]||d.unless&&controls.get(d.unless[0])?.value===d.unless[1]);if(hxFigure){const parallel=controls.get('configuration')?.value==='parallel';const src=parallel?'assets/diagrams/h02-parallel.svg':'assets/diagrams/h02-counterflow.svg';if(hxFigure.img.getAttribute('src')!==src)hxFigure.img.setAttribute('src',src);hxFigure.img.alt=parallel?'Gelijkstroom: links warme inlaat minus koude inlaat, rechts warme uitlaat minus koude uitlaat.':'Tegenstroom: links warme inlaat minus koude uitlaat, rechts warme uitlaat minus koude inlaat.';hxFigure.caption.textContent=parallel?'Gelijkstroombasis: beide stromen in dezelfde richting.':'Tegenstroombasis; ook gebruikt als referentie voor een ingevoerde correctiefactor.';}}
   const fields=h('div',{class:'stack'});details.replaceChildren(h('p',{},method.assumptions),fields);
   if(method.id==='B07')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/b07-recycle.svg',alt:'Verse feed splitst in bypass en reactorfeed. Ongereageerde component gaat na de reactor naar scheider; teruggewonnen deel splitst in purge en recycle naar de reactorinlaat. De rest verlaat samen met bypass het systeem.'}),h('figcaption',{},'Schema voor één gevolgde component. Pijlen tonen stroomrichting, niet de grootte.')),fields);
   if(method.id==='F06-tank')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/f06-npsh.svg',alt:'Tank met absolute druk boven de vloeistof. Hoogte z is niveau minus pomp-NPSH-datum. De zuigleiding heeft een verlieshoogte; dampdruk hoort bij de vloeistoftemperatuur.'}),h('figcaption',{},'Schematische hoogte- en drukreferenties. Geen beoordeling van de vereiste NPSH.')),fields);
   if(method.id.startsWith('H02-')){
-    const figure=h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/h02-counterflow.svg',alt:'Tegenstroom: links warme inlaat minus koude uitlaat, rechts warme uitlaat minus koude inlaat; beide lokale verschillen positief.'}),h('figcaption',{},'Tegenstroombasis; bij gelijkstroom gelden andere terminale paren.'));
-    details.insertBefore(figure,fields);
+    const img=h('img',{alt:''}),caption=h('figcaption',{});hxFigure={img,caption};
+    details.insertBefore(h('figure',{class:'balance-diagram'},img,caption),fields);
   }
   const getters=method.fields.map(f=>[f.id,make(f,fields,'',true)]);
   refresh();read=()=>Object.fromEntries(getters.filter(([id,g])=>!g.visible||g.visible()).map(([id,g])=>[id,g()]));

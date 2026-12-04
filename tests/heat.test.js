@@ -135,3 +135,23 @@ test('all 15 heat variants through SI adapter, typed units and invalid result ab
  }
  const invalid=executeHeat('H01-radiation',{area:a,emissivity:1,t1:u(100,'dK'),t2,confirmed});assert.equal(invalid.status,'invalid');
 });
+
+test('H04 unequal capacities: independent decimal duty and outlet values, then LMTD closure',()=>{
+ const x={u:500,area:2,hotFlow:1,hotCp:1000,coldFlow:1,coldCp:2000,hotIn:400,coldIn:300,confirmed};
+ for(const [configuration,duty,hotOut,coldOut] of [['parallel',51791.32265677134,348.20867734322865,325.89566132838567],['counter',56473.340160641616,343.52665983935838,328.23667008032081]]){
+  const r=h.ntuRating({...x,configuration}).values;
+  close(r.duty,duty);close(r.hotOut,hotOut);close(r.coldOut,coldOut);
+  const a=h.lmtdArea({...x,configuration,hotOut:r.hotOut,coldOut:r.coldOut,duty:r.duty}).values;
+  close(a.area,2);
+  close(h.lmtdDuty({...x,configuration,hotOut:r.hotOut,coldOut:r.coldOut}).values.duty,duty);
+ }
+});
+test('heat direction symmetry, no extrapolated or unrepresentable result',()=>{
+ const a=h.radiation({area:2,emissivity:.8,t1:400,t2:300,confirmed}).values;
+ close(h.radiation({area:2,emissivity:.8,t1:300,t2:400,confirmed}).values.duty,-a.duty);
+ const hot=h.lumpedTime({...lump,initial:293.15,ambient:353.15,target:323.15}).values;
+ close(hot.time,277.25887222397813);close(hot.heat,240000);
+ close(h.lumpedTemperature({...lump,initial:293.15,ambient:353.15,time:hot.time}).values.temperature,323.15);
+ bad(()=>h.conduction({area:1e308,thickness:.1,k:2,t1:400,t2:300,confirmed}));
+ bad(()=>h.lumpedTemperature({...lump,time:-1}));
+});

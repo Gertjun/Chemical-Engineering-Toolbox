@@ -152,7 +152,7 @@ try{
   assert.equal(await heatPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
   for(const [label,value] of [['Warme inlaat','80'],['Warme uitlaat','60'],['Koude inlaat','40'],['Koude uitlaat','60'],['Overall U','100'],['Warmteoverdrachtsoppervlak','2']])await fillHeat(label,value);
   await confirmHeat();await hc.click();await page.locator('[data-heat-output=duty]').filter({hasText:'4 kW'}).waitFor();
-  await heatPanel.getByLabel('Stromingsconfiguratie').selectOption('parallel');await hc.click();await page.locator('[data-heat-error]').waitFor();assert.equal(await page.locator('[data-heat-output]').count(),0);
+  await heatPanel.getByLabel('Stromingsconfiguratie').selectOption('parallel');assert.equal(await heatPanel.locator('figure img').getAttribute('src'),'assets/diagrams/h02-parallel.svg');assert.equal(await heatPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);await hc.click();await page.locator('[data-heat-error]').waitFor();assert.equal(await page.locator('[data-heat-output]').count(),0);
   await hm.selectOption('H03-flat');
   for(const [label,value] of [['Warmteoverdrachtsoppervlak','2'],['Binnenfilm h','100'],['Buitenfilm h','50'],['Vervuilingsweerstand binnen (m²·K/W)','0,001'],['Vervuilingsweerstand buiten (m²·K/W)','0,002'],['Laagdikte rij 1','100'],['Warmtegeleidingscoëfficiënt k (W/(m·K)) rij 1','2'],['Temperatuur zijde 1','120'],['Temperatuur zijde 2','20']])await fillHeat(label,value);
   await confirmHeat();await hc.click();await page.locator('[data-heat-output=ui]').filter({hasText:'12,05 W/(m²·K)'}).waitFor();
@@ -163,6 +163,9 @@ try{
   await hm.selectOption('H04-effectiveness');
   await fillHeat('NTU','1');await fillHeat('Cr (0–1)','1');await confirmHeat();await hc.click();
   await page.locator('[data-heat-output=effectiveness]').filter({hasText:'50 %'}).waitFor();
+  await hm.selectOption('H04-rating');
+  for(const [label,value] of [['Overall U','500'],['Warmteoverdrachtsoppervlak','2'],['Warme massastroom','1'],['Warme cp','1'],['Koude massastroom','1'],['Koude cp','2'],['Warme inlaat','126,85'],['Koude inlaat','26,85']])await fillHeat(label,value);
+  await confirmHeat();await hc.click();await page.locator('[data-heat-output=duty]').filter({hasText:'56,47 kW'}).waitFor();await page.locator('[data-heat-output=hotOut]').filter({hasText:'70,38 °C'}).waitFor();
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'heat overflow '+width);}
   await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
@@ -192,7 +195,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.5.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.5.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -223,6 +226,9 @@ try{
   await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
   await fc.click();await page.locator('[data-flow-output=npsha]').filter({hasText:'11,13 m'}).waitFor();
   await fillFlow('Absolute tankoppervlakdruk','0,01');await fc.click();await page.locator('[data-flow-error]').waitFor();
+  await page.getByLabel('Warmtemethode').selectOption('H02-duty');
+  assert.equal(await heatPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
+  await heatPanel.getByLabel('Stromingsconfiguratie').selectOption('parallel');assert.equal(await heatPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
   await page.getByLabel('Warmtemethode').selectOption('H06-time');
   for(const [label,value] of [['Massa lichaam','2'],['Soortelijke warmte','4'],['Warmteoverdrachtsoppervlak','2'],['Oppervlaktefilm h','10'],['Lichaamsvolume','0,002'],['Warmtegeleidingscoëfficiënt k (W/(m·K))','2'],['Begintemperatuur','80'],['Omgevingstemperatuur','20'],['Doeltemperatuur','50']])await fillHeat(label,value);
   await confirmHeat();await hc.click();await page.locator('[data-heat-output=time]').filter({hasText:'277,3 s'}).waitFor();

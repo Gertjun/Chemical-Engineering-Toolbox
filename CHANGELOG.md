@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 — fase 5 eindkandidaat
+- Gelijk- en tegenstroomschema schakelen mee; NTU-rating versus LMTD, aanvullende onafhankelijke referenties en offline browserproeven. Rekenfuncties ongewijzigd.
+
 ## 0.5.0 — fase 5 kandidaat (niet gepubliceerd)
 - H01–H06 (15 varianten): geleiding, convectie, straling, LMTD, overall U, NTU, isolatie en batch/lumped tijden. Eigen tegenstroomschema, onafhankelijke referenties. Fase 4 methodestatus accepted; geen Core/schemawijziging.
 
