@@ -2,6 +2,7 @@ import { h } from './core/dom.js';
 import { initialData, migrate, merge, SCHEMA, getMutationTimestamp } from './domain/workspace.js';
 import { searchCategories, listAvailableMethods } from './engineering/registry.js';
 import { APP } from './config.js';
+import { renderUnits } from './ui/units.js';
 const themes = Object.freeze([['','Systeem'],['light','Licht'],['dark','Donker'],['black','Zwart'],['navy','Nachtblauw'],['soft','Zacht'],['contrast','Hoog contrast']]);
 const themeKey = APP.storagePrefix + ':theme';
 let theme = '';
@@ -24,7 +25,7 @@ function catalogue(root,withSearch) {
   const render=query=>{
     const rows=searchCategories(query);
     list.replaceChildren(...(rows.length?rows.map(c=>section(c.title,text(c.description),
-      h('p',{class:'toolbox-status'},'Gepland · nog niet vrijgegeven'))):[text('Geen categorieën gevonden.')]));
+      h('p',{class:'toolbox-status'},c.id==='units'?'Technische kandidaat · nog niet vrijgegeven':'Gepland · nog niet vrijgegeven'))):[text('Geen categorieën gevonden.')]));
   };
   if(withSearch){
     const search=h('input',{type:'search',placeholder:'Zoek op categorie of term',onInput:e=>render(e.target.value)});
@@ -50,12 +51,13 @@ export const app = {
   render(root,ctx) {
     root.replaceChildren();
     if(ctx.screen==='calculate'){
-      root.append(h('h1',{},'Rekenen'),text('Kies straks een gevalideerde rekenmethode. Er zijn nog geen vrijgegeven methoden.'));
+      root.append(h('h1',{},'Rekenen'),text('Er zijn nog geen formeel vrijgegeven methoden. Test de eenhedencalculator als technische kandidaat.'));
+      renderUnits(root);
       catalogue(root,true);
     }else if(ctx.screen==='workspace'){
       root.append(h('h1',{},'Werkruimte'),section('Opgeslagen berekeningen',
         text('Nog geen berekeningen. Projecten, scenario’s en historie volgen in fase 8.')),
-        section('Privacy',text('Tijdelijke berekeningen worden later niet automatisch opgeslagen.')));
+        section('Privacy',text('Tijdelijke berekeningen worden niet automatisch opgeslagen.')));
     }else if(ctx.screen==='references'){
       root.append(h('h1',{},'Referenties'),section('Wetenschappelijke vrijgave',
         text('Elke methode krijgt een bron, geldigheidsgebied, onafhankelijke referentietests en versie.'),
@@ -63,7 +65,7 @@ export const app = {
         section('Beperkingen',text('Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of installatievrijgave.')));
     }else{
       root.append(h('h1',{},'Chemical Engineering Toolbox'),
-        section('Technisch fundament',text('Fase 1 · ontwikkelkandidaat. Er zijn nog geen vrijgegeven berekeningen.'),
+        section('Technisch fundament',text('Fase 2 · eenheden en dimensies. De calculator is beschikbaar als technische kandidaat.'),
           h('button',{class:'btn btn-primary',type:'button',onClick:()=>ctx.go('calculate')},'Bekijk rekenmodules')),
         h('h2',{},'Categorieën'));
       catalogue(root,false);

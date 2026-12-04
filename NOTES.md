@@ -9,3 +9,6 @@ Ontwerpbranch feature/phase-0-design met inventarisatie, architectuur, bronnen, 
 
 ## Fase 1
 Fase 0 formeel geaccepteerd. Zie docs/phase-1/PROGRESS.md voor kandidaat en open punten. Fase 1 blijft op de integratiebranch van de geaccepteerde fase 0; geen merge of publicatie.
+
+## Fase 2
+Fase 1 formeel geaccepteerd op 0f8fbc6d152f1798473be3ac2110cea95cb4a248. Zie docs/phase-2/PROGRESS.md. Core-pin en dataschema ongewijzigd; alleen tijdelijke berekeningen. Geen merge of publicatie.

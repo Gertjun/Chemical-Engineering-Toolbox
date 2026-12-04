@@ -4,7 +4,7 @@ import {CATEGORIES,METHODS,listAvailableMethods,findAvailableMethod,searchCatego
 test('registry has unique planned categories and no released methods',()=>{
   assert.equal(CATEGORIES.length,7);assert.equal(new Set(CATEGORIES.map(c=>c.id)).size,7);
   assert.ok(CATEGORIES.every(c=>c.status==='planned'&&Object.isFrozen(c)));
-  assert.deepEqual(METHODS,[]);assert.deepEqual(listAvailableMethods(),[]);
+  assert.equal(METHODS.length,3);assert.ok(METHODS.every(m=>m.status==='implemented'));assert.deepEqual(listAvailableMethods(),[]);
   assert.equal(findAvailableMethod('units'),null);
 });
 test('category search handles case, spaces and unknown queries',()=>{

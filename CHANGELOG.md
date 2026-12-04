@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0 — fase 2 kandidaat (niet gepubliceerd)
+- Centrale SI-dimensies, eenhedenregister en contextuele conversies inclusief absolute/relatieve druk en gasvolumes; voorlopige calculator, bronregister en referentietests. Geen opslag van berekeningen. Methodestatus implemented tot formele acceptatie.
+
 ## 0.1.1 — fase 1 eindkandidaat (niet gepubliceerd)
 - Unieke installatie-iconen en weergavethema's in de Core-instellingen; browsercontrole van iconendecodering en lokaal themabehoud. Geen rekenmethoden.
 

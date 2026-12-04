@@ -1,4 +1,4 @@
-// Catalogusfundament. Geen methoden, formules, propertydata of rekenuitvoering in fase 1.
+import {UNIT_METHODS} from './units/methods.js';
 export const CATEGORIES = Object.freeze([
   ['units','Eenheden en conversies','Massa, druk, temperatuur en contextuele conversies'],
   ['balances','Massa- en energiebalansen','Componenten, mengen, reacties en warmte'],
@@ -8,7 +8,7 @@ export const CATEGORIES = Object.freeze([
   ['equipment','Procesapparatuur','Tanks, capaciteit, mengen en scheiden'],
   ['statistics','Procesdata en statistiek','Regressie, meetonzekerheid en SPC'],
 ].map(([id,title,description]) => Object.freeze({id,title,description,status:'planned'})));
-export const METHODS = Object.freeze([]);
+export const METHODS = UNIT_METHODS;
 export function listAvailableMethods() {
   return METHODS.filter(method => method.status === 'accepted');
 }
