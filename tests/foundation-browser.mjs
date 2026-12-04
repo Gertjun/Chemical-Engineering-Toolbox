@@ -71,12 +71,39 @@ try{
   }
   await page.getByLabel('Conversietype').selectOption('direct');
   await page.setViewportSize({width:320,height:640});
+  const method=page.getByLabel('Balansmethode',{exact:true}),calculate=page.getByRole('button',{name:'Bereken balans',exact:true});
+  await method.selectOption('B02-mix-mass');
+  await page.getByLabel('Hoeveelheid rij 1',{exact:true}).fill('100');
+  await page.getByLabel('Hoeveelheid rij 2',{exact:true}).fill('100');
+  await page.getByLabel('Massafractie rij 1',{exact:true}).fill('10');
+  await page.getByLabel('Massafractie rij 2',{exact:true}).fill('30');
+  await calculate.click();
+  await page.locator('[data-balance-output=fraction]').filter({hasText:'20 % (m/m)'}).waitFor();
+  await page.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
+  assert.equal(await page.locator('[data-balance-output]').count(),0);
+  await calculate.click();await page.locator('[data-balance-error]').waitFor();
+  await page.getByRole('button',{name:'Verwijder rij 3',exact:true}).click();
+  await calculate.click();await page.locator('[data-balance-output=total]').filter({hasText:'200 kg'}).waitFor();
+  for(const width of [320,390,820,1280]){
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'balance overflow '+width);
+  }
+  await method.selectOption('B01');
+  await page.getByLabel('Balansmodus').selectOption('transient');
+  await page.getByLabel('Accumulatie rij 1',{exact:true}).waitFor();
+  await page.getByLabel('Balansmodus').selectOption('steady');
+  await page.getByLabel('Accumulatie rij 1',{exact:true}).waitFor({state:'hidden'});
+  await method.selectOption('B07');
+  for(const [label,v] of [['Verse componentstroom','100'],['Bypassfractie verse feed (%)','0'],['Reactieconversie per passage (%)','50'],['Terugwinning ongereageerde component (%)','100'],['Purgefractie teruggewonnen component (%)','0']])await page.getByLabel(label,{exact:true}).fill(v);
+  await calculate.click();await page.locator('[data-balance-output=inlet]').filter({hasText:'200 mol/s'}).waitFor();
+  await page.getByLabel('Reactieconversie per passage (%)',{exact:true}).fill('0');await calculate.click();await page.locator('[data-balance-error]').waitFor();assert.equal(await page.locator('[data-balance-output]').count(),0);
+  await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
   await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
   await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 0 vrijgegeven methoden.').waitFor();
+  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 3 vrijgegeven methoden.').waitFor();
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
@@ -98,7 +125,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.2.2')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.3.0')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -109,6 +136,14 @@ try{
   await page.getByLabel('Naar',{exact:true}).selectOption('g');
   await page.getByLabel('Invoerwaarde').fill('2');
   await page.locator('[data-unit-result]').filter({hasText:'2000 g'}).waitFor();
+  await page.getByLabel('Balansmethode').selectOption('B08-sensible');
+  await page.getByLabel('Massa',{exact:true}).fill('2');
+  await page.getByLabel('Soortelijke warmte cp',{exact:true}).fill('4');
+  await page.getByLabel('Eenheid Soortelijke warmte cp',{exact:true}).selectOption('kJkgK');
+  await page.getByLabel('Temperatuurverschil (eind − begin)',{exact:true}).fill('-10');
+  await calculate.click();await page.locator('[data-balance-error]').waitFor();
+  await page.getByRole('checkbox',{name:/Bevestig toepasselijke cp/}).check();
+  await calculate.click();await page.locator('[data-balance-output=heat]').filter({hasText:'-80 kJ'}).waitFor();
   await page.locator('#btn-lock').click();
   await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();
@@ -117,6 +152,7 @@ try{
   await page.getByLabel('Invoerwaarde').waitFor();
   assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
   assert.equal(await page.locator('[data-unit-result]').count(),0);
+  assert.equal(await page.locator('[data-balance-output]').count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

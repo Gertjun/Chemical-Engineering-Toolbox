@@ -12,3 +12,6 @@ Fase 0 formeel geaccepteerd. Zie docs/phase-1/PROGRESS.md voor kandidaat en open
 
 ## Fase 2
 Fase 1 formeel geaccepteerd op 0f8fbc6d152f1798473be3ac2110cea95cb4a248. Zie docs/phase-2/PROGRESS.md. Core-pin en dataschema ongewijzigd; alleen tijdelijke berekeningen. Geen merge of publicatie.
+
+## Fase 3
+Fase 2 geaccepteerd op 4521f55eabe023c8c089599e9e0bd6c7557cac96; drie methodenstatussen accepted. B01–B09 in fase 3, zie docs/phase-3/PROGRESS.md. Behoud integratiebranch zonder merge. Geen Core- of schemawijziging.

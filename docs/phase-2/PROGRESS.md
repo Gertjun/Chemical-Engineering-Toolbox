@@ -11,3 +11,6 @@ Zie UNITS.md en tests/units.test.js. Geen gegevensopslag. CI op exacte kandidaat
 Eerste kandidaat 0.2.0 op 477d4f5e4f6e08a65b1834ef51ee30fd15b1bb8d: [CI 47319801106](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47319801106) 26/26 Node, pin/precache groen; browser rood bij exact toegankelijk label Grootheid. Correctie: expliciete aria-labels voor alle velden en dynamische contextparameter; extra extreme-waarde tests. Volledige CI vereist op 0.2.1, geen eerdere browser-PASS claim.
 
 Kandidaat 0.2.1 op e57a88ba1cb5f65bb37111c18cdc11c4eb69cb6a: [CI 47320041843](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47320041843) groen, 27/27 Node, pin/precache en Chromium inclusief druk/dichtheid/gas en offlineheropening. Aanvullende onafhankelijke referentiewaarde per geregistreerde eenheid, pure-compositiongrens en gas-viewport/lock regressies in 0.2.2; finale CI vereist.
+
+## Formele acceptatie
+Opdrachtgever accepteert fase 2 op 4521f55eabe023c8c089599e9e0bd6c7557cac96, [CI 47320354904](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47320354904), 29/29 Node, 118/118 referenties, [acceptatiecommentaar](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7409605219). Fase 0–2 formeel 32%. Start fase 3 geautoriseerd; geen merge/publicatie.

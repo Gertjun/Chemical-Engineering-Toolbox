@@ -52,3 +52,5 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 De geërfde besluiten blijven als historie behouden. App-specifieke voorstellen ET-D01–ET-D10 zijn geregistreerd in [fase-0 ontwerpbesluiten](docs/phase-0/DECISIONS.md); nog niet geaccepteerd. Geen runtime- of Corewijzigingen in deze fase.
 
 ET-D01–ET-D10 formeel geaccepteerd op a2167d6d17226b658fafffd0d1d1d582a456021f; zie acceptatiecommentaar PR #1. Geen wijzigingen aan de criteria.
+
+Fase 2 formeel geaccepteerd op 4521f55eabe023c8c089599e9e0bd6c7557cac96; methodestatus accepted voor drie bestaande unit-methoden. Fase 3 uitvoeringsscope B01–B09 conform [methodedossier](docs/phase-3/BALANCES.md). Geen nieuwe criteria of algemene solverclaim.

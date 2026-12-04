@@ -3,6 +3,7 @@ import { initialData, migrate, merge, SCHEMA, getMutationTimestamp } from './dom
 import { searchCategories, listAvailableMethods } from './engineering/registry.js';
 import { APP } from './config.js';
 import { renderUnits } from './ui/units.js';
+import { renderBalances } from './ui/balances.js';
 const themes = Object.freeze([['','Systeem'],['light','Licht'],['dark','Donker'],['black','Zwart'],['navy','Nachtblauw'],['soft','Zacht'],['contrast','Hoog contrast']]);
 const themeKey = APP.storagePrefix + ':theme';
 let theme = '';
@@ -25,7 +26,7 @@ function catalogue(root,withSearch) {
   const render=query=>{
     const rows=searchCategories(query);
     list.replaceChildren(...(rows.length?rows.map(c=>section(c.title,text(c.description),
-      h('p',{class:'toolbox-status'},c.id==='units'?'Technische kandidaat · nog niet vrijgegeven':'Gepland · nog niet vrijgegeven'))):[text('Geen categorieën gevonden.')]));
+      h('p',{class:'toolbox-status'},c.status==='accepted'?'Technisch geaccepteerd':c.status==='implemented'?'Technische kandidaat · nog niet vrijgegeven':'Gepland · nog niet vrijgegeven'))):[text('Geen categorieën gevonden.')]));
   };
   if(withSearch){
     const search=h('input',{type:'search',placeholder:'Zoek op categorie of term',onInput:e=>render(e.target.value)});
@@ -51,8 +52,9 @@ export const app = {
   render(root,ctx) {
     root.replaceChildren();
     if(ctx.screen==='calculate'){
-      root.append(h('h1',{},'Rekenen'),text('Er zijn nog geen formeel vrijgegeven methoden. Test de eenhedencalculator als technische kandidaat.'));
+      root.append(h('h1',{},'Rekenen'),text('Eenheden technisch geaccepteerd; massa- en energiebalansen zijn technische kandidaten.'));
       renderUnits(root);
+      renderBalances(root);
       catalogue(root,true);
     }else if(ctx.screen==='workspace'){
       root.append(h('h1',{},'Werkruimte'),section('Opgeslagen berekeningen',
@@ -65,7 +67,7 @@ export const app = {
         section('Beperkingen',text('Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of installatievrijgave.')));
     }else{
       root.append(h('h1',{},'Chemical Engineering Toolbox'),
-        section('Technisch fundament',text('Fase 2 · eenheden en dimensies. De calculator is beschikbaar als technische kandidaat.'),
+        section('Technisch fundament',text('Fase 3 · massa- en energiebalansen. De balanscalculator is beschikbaar als technische kandidaat.'),
           h('button',{class:'btn btn-primary',type:'button',onClick:()=>ctx.go('calculate')},'Bekijk rekenmodules')),
         h('h2',{},'Categorieën'));
       catalogue(root,false);

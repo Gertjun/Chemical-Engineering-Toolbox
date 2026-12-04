@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 — fase 3 kandidaat (niet gepubliceerd)
+- B01–B09, centrale SI-normalisatie en validatie van 15 balansvarianten, expliciete diagnose en brondossier; geen opgeslagen berekeningen of stofdata. Fase-2-methoden technisch geaccepteerd.
+
 ## 0.2.2 — fase 2 eindkandidaat
 - Onafhankelijke statische referentie voor elk unit-ID, fysieke samenstellingsgrenzen, extra responsive gas- en lockregressies.
 

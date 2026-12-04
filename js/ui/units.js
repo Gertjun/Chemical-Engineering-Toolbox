@@ -15,7 +15,7 @@ export function renderUnits(root){
  const digits=select([['3','3'],['4','4'],['6','6'],['9','9']]);digits.value='4';
  const body=h('div',{class:'stack'}),result=h('div',{class:'toolbox-panel','aria-live':'polite'});
  const shell=h('section',{class:'toolbox-panel stack'},h('h2',{},'Eenhedencalculator'),
-  h('p',{class:'toolbox-status'},'Technische kandidaat · nog niet formeel vrijgegeven'),
+  h('p',{class:'toolbox-status'},'Technisch geaccepteerd · fase 2'),
   field('Conversietype',mode),h('div',{class:'field-row'},field('Decimaalnotatie',decimal),field('Max. significante cijfers',digits)),body,result,
   h('details',{},h('summary',{},'Bronnen en beperkingen'),
    h('p',{},'Register '+VERSION+'. SI als interne basis. Afronding is alleen presentatie, geen opgave van meetonzekerheid. Geen automatische opslag.'),
@@ -26,7 +26,7 @@ export function renderUnits(root){
  const read=el=>parseNumber(el.value,decimal.value);
  let recalc=()=>{};
  function display(fn,formula,unit,contextText){
-  try{const y=fn();result.replaceChildren(h('h3',{},'Resultaat (kandidaat)'),h('output',{class:'unit-result','data-unit-result':'true'},format(y,decimal.value,Number(digits.value))+' '+unit()),h('p',{},formula()),h('p',{},contextText()));}
+  try{const y=fn();result.replaceChildren(h('h3',{},'Resultaat'),h('output',{class:'unit-result','data-unit-result':'true'},format(y,decimal.value,Number(digits.value))+' '+unit()),h('p',{},formula()),h('p',{},contextText()));}
   catch(e){result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{role:'status',class:'form-error','data-unit-error':'true'},e instanceof UnitError?e.message:'Berekening niet beschikbaar.'));}
  }
  function setup(){

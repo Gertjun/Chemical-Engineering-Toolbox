@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CATEGORIES,METHODS,listAvailableMethods,findAvailableMethod,searchCategories} from '../js/engineering/registry.js';
-test('registry has unique planned categories and no released methods',()=>{
+test('registry has unique categories and only accepted phase-2 methods available',()=>{
   assert.equal(CATEGORIES.length,7);assert.equal(new Set(CATEGORIES.map(c=>c.id)).size,7);
-  assert.ok(CATEGORIES.every(c=>c.status==='planned'&&Object.isFrozen(c)));
-  assert.equal(METHODS.length,3);assert.ok(METHODS.every(m=>m.status==='implemented'));assert.deepEqual(listAvailableMethods(),[]);
+  assert.ok(CATEGORIES.every(Object.isFrozen));assert.equal(CATEGORIES.find(c=>c.id==='units').status,'accepted');assert.equal(CATEGORIES.find(c=>c.id==='balances').status,'implemented');
+  assert.equal(METHODS.length,18);assert.equal(new Set(METHODS.map(m=>m.id)).size,18);assert.equal(listAvailableMethods().length,3);assert.equal(findAvailableMethod('unit-conversion').acceptedCommit,'4521f55eabe023c8c089599e9e0bd6c7557cac96');assert.equal(findAvailableMethod('B01'),null);
   assert.equal(findAvailableMethod('units'),null);
 });
 test('category search handles case, spaces and unknown queries',()=>{
