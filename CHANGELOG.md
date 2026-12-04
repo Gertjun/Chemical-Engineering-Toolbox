@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1 — fase 1 eindkandidaat (niet gepubliceerd)
+- Unieke installatie-iconen en weergavethema's in de Core-instellingen; browsercontrole van iconendecodering en lokaal themabehoud. Geen rekenmethoden.
+
 ## 0.1.0 — fase 1 ontwikkelkandidaat (niet gepubliceerd)
 - Toolbox-identiteit, lege app-specifieke kluis, Core v1.8.0, merge-herstel, categoriezoeker en vier appschermen plus Core-instellingen. Geen rekenmethoden, stofdata of productiegegevens. Geërfde templateversies hieronder zijn historie, geen Toolbox-releases. Onafhankelijke CI vereist.
 

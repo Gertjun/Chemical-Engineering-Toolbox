@@ -42,12 +42,27 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
   }
   assert.equal(await page.evaluate(async()=>{const v=await import('./js/core/vault.js');const before=v.getData();try{await v.setData({schema:1,items:[]});return false}catch{return v.getData().appId===before.appId}}),true);
+  await page.locator('[data-screen=settings]').click();
+  await page.locator('[data-page=appearance]').click();
+  await page.getByRole('combobox',{name:'Thema'}).selectOption('black');
+  assert.equal(await page.locator('html').getAttribute('data-pwa-theme'),'black');
+  await page.locator('[data-screen=start]').click();
+  await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
+  const images=await page.evaluate(async()=>{
+    const sources=[['icons/icon-192.png',192],['icons/icon-512.png',512],['icons/icon-maskable-512.png',512],['icons/apple-touch-icon.png',180],['icons/favicon-32.png',32]];
+    return Promise.all(sources.map(async([src,size])=>{
+      const img=new Image();img.src=src;await img.decode();
+      return img.naturalWidth===size&&img.naturalHeight===size;
+    }));
+  });
+  assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.1.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.1.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-pwa-theme'),'black');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

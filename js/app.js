@@ -1,6 +1,16 @@
 import { h } from './core/dom.js';
 import { initialData, migrate, merge, SCHEMA, getMutationTimestamp } from './domain/workspace.js';
-import { CATEGORIES, searchCategories, listAvailableMethods } from './engineering/registry.js';
+import { searchCategories, listAvailableMethods } from './engineering/registry.js';
+import { APP } from './config.js';
+const themes = Object.freeze([['','Systeem'],['light','Licht'],['dark','Donker'],['black','Zwart'],['navy','Nachtblauw'],['soft','Zacht'],['contrast','Hoog contrast']]);
+const themeKey = APP.storagePrefix + ':theme';
+let theme = '';
+try { const stored = localStorage.getItem(themeKey); if (themes.some(([id])=>id===stored)) theme=stored; } catch { /* systeemvoorkeur blijft actief */ }
+function applyTheme() {
+  if(theme) document.documentElement.dataset.pwaTheme=theme;
+  else delete document.documentElement.dataset.pwaTheme;
+}
+applyTheme();
 const screens = [
   {id:'start',label:'Start',icon:'overview'},
   {id:'calculate',label:'Rekenen',icon:'swap'},
@@ -9,7 +19,7 @@ const screens = [
 ];
 const section = (title, ...children) => h('section',{class:'toolbox-panel'},h('h2',{},title),...children);
 const text = value => h('p',{},value);
-function catalogue(root,ctx,withSearch) {
+function catalogue(root,withSearch) {
   const list=h('div',{class:'toolbox-grid','aria-live':'polite'});
   const render=query=>{
     const rows=searchCategories(query);
@@ -25,11 +35,23 @@ function catalogue(root,ctx,withSearch) {
 }
 export const app = {
   screens, schemaVersion:SCHEMA, initialData,migrate,merge,getMutationTimestamp,
+  renderSettings(page,root) {
+    if(page!=='appearance')return;
+    const select=h('select',{onChange:e=>{
+      const chosen=e.target.value;
+      if(!themes.some(([id])=>id===chosen))return;
+      theme=chosen;applyTheme();
+      try{localStorage.setItem(themeKey,theme)}catch{/* sessiekeuze blijft gelden */}
+    }},themes.map(([id,label])=>h('option',{value:id},label)));
+    select.value=theme;
+    root.replaceChildren(h('label',{class:'field'},h('span',{},'Thema'),select),
+      text('Deze weergavevoorkeur wordt alleen op dit apparaat bewaard.'));
+  },
   render(root,ctx) {
     root.replaceChildren();
     if(ctx.screen==='calculate'){
       root.append(h('h1',{},'Rekenen'),text('Kies straks een gevalideerde rekenmethode. Er zijn nog geen vrijgegeven methoden.'));
-      catalogue(root,ctx,true);
+      catalogue(root,true);
     }else if(ctx.screen==='workspace'){
       root.append(h('h1',{},'Werkruimte'),section('Opgeslagen berekeningen',
         text('Nog geen berekeningen. Projecten, scenario’s en historie volgen in fase 8.')),
@@ -44,7 +66,7 @@ export const app = {
         section('Technisch fundament',text('Fase 1 · ontwikkelkandidaat. Er zijn nog geen vrijgegeven berekeningen.'),
           h('button',{class:'btn btn-primary',type:'button',onClick:()=>ctx.go('calculate')},'Bekijk rekenmodules')),
         h('h2',{},'Categorieën'));
-      catalogue(root,ctx,false);
+      catalogue(root,false);
     }
   }
 };
