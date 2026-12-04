@@ -220,7 +220,8 @@ try{
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'statistics overflow '+width);}
   await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
-  await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
+  await search.fill('statistiek');await page.locator('.toolbox-grid').getByText('Procesdata en statistiek',{exact:true}).waitFor();
+  await sp.getByRole('heading',{name:'Procesdata en statistiek',exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
   await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();

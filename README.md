@@ -7,6 +7,6 @@ Frameworkloze offline-first technische werkruimte voor chemische technologie. On
 - [Fase 1 fundament en status](docs/phase-1/PROGRESS.md)
 - [Roadmap](ROADMAP.md), [besluiten](DECISIONS.md), [risico's](docs/phase-0/RISKS.md)
 
-App-identiteit `chemical-engineering-toolbox`, eigen SyncData-pad. Gebruik geen templategegevens. Geen SyncData benaderd. Core lokaal gepind, geen runtime CDN. CI: exacte kandidaat, pin/precache, domein/register, synthetische kluis/sync, Chromium offline. Geen native praktijkacceptatie; finale fase-7-CI vereist.
+App-identiteit `chemical-engineering-toolbox`, eigen SyncData-pad. Gebruik geen templategegevens. Geen SyncData benaderd. Core lokaal gepind, geen runtime CDN. CI: exacte kandidaat, pin/precache, domein/register, synthetische kluis/sync, Chromium offline. Geen native praktijkacceptatie; eerste fase-7-CI 47337797212: 85/85 Node, browser strict-mode locator dubbel; testlocator gecorrigeerd, finale CI vereist.
 
 Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of definitieve installatievrijgave. Geen merge, release of repository-instellingen zonder expliciete toestemming.
