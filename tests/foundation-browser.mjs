@@ -245,6 +245,7 @@ try{
   await page.getByRole('button',{name:'Wis zoekopdracht'}).click();assert.equal(await page.locator('[data-category-id]').count(),7);
   await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
   await page.locator('.app-nav-btn[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
+  const unitRef=page.locator('details').filter({has:page.getByText('Eenheden omrekenen · unit-conversion',{exact:true})});await unitRef.getByText('Eenheden omrekenen · unit-conversion',{exact:true}).click();assert.ok((await unitRef.getByRole('link',{name:'SI',exact:true}).getAttribute('href')).startsWith('https://www.bipm.org/'));
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
@@ -266,7 +267,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.9.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.9.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
@@ -399,6 +400,8 @@ try{
   await openMethod('unit-conversion');
   await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();
   await up.getByRole('button',{name:'Verwijder favoriet',exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
+  await page.locator('.ux-start-extra [data-method-id=unit-conversion]').click();assert.equal(await page.locator('[data-ux-method-select]').inputValue(),'direct');
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
   await page.getByRole('heading',{name:'Templates en favorieten'}).waitFor();
   await page.getByRole('button',{name:'Verwijder favoriet',exact:true}).click();
@@ -461,7 +464,10 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'dashboard overflow '+width);
    assert.equal(await page.locator('[data-category-id]').count(),7);
   }
-  console.log('PASS: task-first dashboard, 69 exact method routes, cancellation, recent historical detail, read-only navigation and responsive start');
+  for(const [id,title] of [['unit-conversion','Omzetting via SI'],['B02-mix-mass','Mengen van ingaande stromen'],['F03','Drukverlies over een recht leidingdeel'],['T01','Ideale gaswet: één homogene gasfase'],['S01','Ligging en spreiding van waarnemingen']]){
+   await openMethod(id);await page.getByRole('img',{name:title+'; schematisch, niet op schaal',exact:true}).waitFor();
+  }
+  console.log('PASS: task-first dashboard, 69 exact method routes, cancellation, recent historical detail, read-only navigation, explanatory diagrams and responsive start');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

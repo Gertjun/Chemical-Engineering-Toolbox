@@ -73,3 +73,21 @@ export function renderStart(root,ctx,actions){
  h('section',{class:'toolbox-panel stack'},h('h2',{},'Recent bewaard'),...(recent.length?recent.map(r=>h('button',{type:'button',class:'ux-method',onClick:()=>actions.record(r.id)},h('span',{},r.label),h('small',{},r.snapshot.methodTitle+' · '+new Date(r.createdAt).toLocaleDateString('nl-NL')),h('span',{'aria-hidden':'true'},'›'))):[h('p',{},'Nog geen bewaarde berekeningen.')])),
  ));
 }
+
+// Static explanatory figures: never data plots or unvalidated method outputs.
+// All geometry is conceptual and labeled not to scale.
+const illustrations={
+ 'unit-conversion':{title:'Omzetting via SI',caption:'Dezelfde fysische grootheid wordt eerst naar SI omgerekend en daarna naar de gekozen uitvoereenheid. Drukreferenties blijven expliciet.',paths:['M13 25h75v45H13zM113 25h74v45h-74zM212 25h75v45h-75zM88 47h25m-7-5 7 5-7 5M187 47h25m-7-5 7 5-7 5'],labels:[[50,45,'Invoer'],[50,60,'x, eenheid'],[150,45,'SI'],[150,60,'basis'],[249,45,'Uitvoer'],[249,60,'y, eenheid']]},
+ 'B02-mix':{title:'Mengen van ingaande stromen',caption:'De hoeveelheid en gekozen componentfractie van iedere ingaande stroom bepalen de mengfractie. De tekening geeft geen volumeadditiviteit of stromingsverhouding aan.',paths:['M112 20h76v68h-76zM18 37h94m-10-6 10 6-10 6M18 72h94m-10-6 10 6-10 6M188 54h94m-10-6 10 6-10 6M130 38l40 32m0-32-40 32'],labels:[[57,28,'Stroom 1'],[57,62,'Stroom 2'],[150,105,'Mengsel'],[245,45,'Uit']]},
+ 'F03':{title:'Drukverlies over een recht leidingdeel',caption:'Pijl: stroomrichting. L is de leidinglengte en D de binnendiameter. Het getoonde drukverschil duidt uitsluitend op het rechte leidingdeel; lokale verliezen en opvoerhoogte horen bij de toepasselijke afzonderlijke methoden.',paths:['M20 44h260v26H20zM29 57h243m-10-5 10 5-10 5M40 44V29M260 44V29M40 8a10 10 0 1 0 0 20a10 10 0 1 0 0-20M260 8a10 10 0 1 0 0 20a10 10 0 1 0 0-20M40 18l4-4M260 18l-3 3M20 82v12M280 82v12M20 88h260M20 88l7-4m-7 4 7 4m253-4-7-4m7 4-7 4M288 44v26m-3-21 3-5 3 5m-6 16 3 5 3-5'],labels:[[60,21,'p₁'],[240,21,'p₂'],[150,40,'Q'],[150,104,'L'],[295,60,'D']]},
+ 'T01':{title:'Ideale gaswet: één homogene gasfase',caption:'p is absolute druk, V volume, n hoeveelheid stof en T absolute temperatuur. Alleen één homogene gasfase met expliciete ideaal-gasaanname; geen fasegrenscontrole.',paths:['M92 16h116v78H92zM92 16q58 18 116 0M112 37h76M112 48h76M112 59h76M112 70h76'],labels:[[150,12,'Gasfase'],[150,91,'V, n'],[63,55,'p abs'],[237,55,'T abs']]},
+ 'S01':{title:'Ligging en spreiding van waarnemingen',caption:'Schematisch idee van ligging en spreiding, zonder meetwaarden, schaal of werkelijke verdeling. De numerieke uitkomsten en eventuele datagrafiek komen uitsluitend uit jouw geldige invoer.',paths:['M22 80h256M150 14v66M52 48v10M82 34v10M113 55v10M142 32v10M172 52v10M207 34v10M250 48v10M52 90h198m-7-5 7 5-7 5M52 90l7-5m-7 5 7 5'],labels:[[150,12,'Ligging'],[150,105,'Spreiding']]}
+};
+export function methodIllustration(methodId){
+ const key=methodId?.startsWith('B02-mix-')?'B02-mix':methodId;
+ const d=illustrations[key];if(!d)return null;
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 300 110');svg.setAttribute('role','img');svg.setAttribute('aria-label',d.title+'; schematisch, niet op schaal');svg.setAttribute('class','ux-method-diagram');
+ for(const path of d.paths){const p=document.createElementNS(ns,'path');p.setAttribute('d',path);svg.append(p);}
+ for(const [x,y,label] of d.labels){const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.textContent=label;svg.append(t);}
+ return h('figure',{class:'ux-method-figure'},svg,h('figcaption',{},d.caption+' Schematisch, niet op schaal.'));
+}

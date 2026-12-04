@@ -54,3 +54,10 @@
 @container (min-width:960px){.ux-calculator-columns{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 #app-root summary{cursor:pointer;min-height:44px;padding:.5rem 0;overflow-wrap:anywhere}
 @media(max-width:500px){.ux-module-grid,.ux-start-extra,.ux-method-list{grid-template-columns:1fr}}
+
+.ux-module,.ux-method{border-color:var(--muted)}
+.ux-method-figure{margin:0;display:grid;gap:.45rem;background:var(--surface);border:1px solid var(--border);border-radius:.75rem;padding:.7rem;min-width:0}
+.ux-method-diagram{display:block;width:100%;height:auto;max-width:440px;margin-inline:auto;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ux-method-diagram text{fill:var(--text);stroke:none;font-size:10px;font-weight:600}
+.ux-method-figure figcaption{font-size:.875rem;line-height:1.45;overflow-wrap:anywhere}
+.ux-method-illustration[hidden]{display:none}
