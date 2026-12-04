@@ -1,0 +1,8 @@
+# Fase 5 – Warmteoverdracht
+Basis 2a5a27cac7ef70796612497bbce9bcad8317ba6d, [fase-4-acceptatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7410211662); formeel 54%. App/cache 0.5.0, Core v1.8.0 en kluisschema 1 ongewijzigd.
+| WP | gewicht | kandidaat en poort |
+|---|---:|---|
+| 5.1 | 3 | H01–02: vlak/cilinder geleiding, convectie, straling F=1, LMTD en oppervlak met expliciete correctie |
+| 5.2 | 5 | H03–06: overall U vlak/radiaal, NTU parallel/counter, isolatie, constant vermogen/lumped tijd en temperatuur |
+| 5.3 | 2 | onafhankelijke analytische en publicatiereferenties, NTU decimal grid, grenzen, SI adapter, echte offline Chromium |
+Zie HEAT.md. 15 varianten status implemented, 28 eerder accepted. H07 fase 9. Geen stofdata, automatische h-correlaties, faseovergang of apparatuurvrijgave. Geen echte data. CI op exacte kandidaat nog vereist. Geen merge, publicatie of instellingenwijziging.

@@ -27,7 +27,7 @@ const src={
  HI:{title:'Hydraulic Institute, Pump Principles',url:'https://datatool.pumps.org/pump-fundamentals/pump-principles.html'},
  SI:{title:'BIPM SI Brochure',url:'https://www.bipm.org/en/si-brochure-9'}
 };
-const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'flow',version:c.VERSION,status:'implemented',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields,outputs,calculate,validationReportId:'phase-4-flow'});
+const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'flow',version:c.VERSION,status:'accepted',acceptedCommit:'2a5a27cac7ef70796612497bbce9bcad8317ba6d',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields,outputs,calculate,validationReportId:'phase-4-flow'});
 const vout=[out('area','Doorsnede','m2'),out('v','Gemiddelde snelheid',null,'m/s'),out('re','Reynoldsgetal'),out('regime','Stromingsregime'),out('massFlow','Massastroom','kgs')];
 const fout=[out('f','Darcy-wrijvingsfactor'),out('regime','Stromingsregime'),out('residual','Colebrook-rest'),out('iterations','Iteraties')];
 const lossout=[...vout,out('f','Darcy-wrijvingsfactor'),out('rr','Relatieve ruwheid'),out('straight','Recht leidingverlies','kPad'),out('local','Lokaal verlies','kPad'),out('loss','Totaal verlies','kPad'),out('headLoss','Verlieshoogte',null,'m'),out('residual','Colebrook-rest'),out('iterations','Iteraties')];

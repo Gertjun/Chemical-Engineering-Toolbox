@@ -56,3 +56,5 @@ ET-D01–ET-D10 formeel geaccepteerd op a2167d6d17226b658fafffd0d1d1d582a456021f
 Fase 2 formeel geaccepteerd op 4521f55eabe023c8c089599e9e0bd6c7557cac96; methodestatus accepted voor drie bestaande unit-methoden. Fase 3 uitvoeringsscope B01–B09 conform [methodedossier](docs/phase-3/BALANCES.md). Geen nieuwe criteria of algemene solverclaim.
 
 Fase 3 formeel geaccepteerd op c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb. Fase 4 F01–F06 volgens FLOW.md; overgang expliciet onbepaald, geen NPSHr of pompselectie. F07/F08 uitgesteld conform roadmap.
+
+Fase 4 formeel geaccepteerd op 2a5a27cac7ef70796612497bbce9bcad8317ba6d. Fase 5 H01–H06 volgens HEAT.md; lokale temperatuurpinch geweigerd, expliciete oppervlaktebasis en Biot-poort. H07 blijft fase 9.

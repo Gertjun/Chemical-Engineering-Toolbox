@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0 — fase 5 kandidaat (niet gepubliceerd)
+- H01–H06 (15 varianten): geleiding, convectie, straling, LMTD, overall U, NTU, isolatie en batch/lumped tijden. Eigen tegenstroomschema, onafhankelijke referenties. Fase 4 methodestatus accepted; geen Core/schemawijziging.
+
 ## 0.4.1 — fase 4 eindkandidaat
 - NPSHa-schema, nauwkeuriger bronverwijzingen en aanvullende browserregressies F04/F05 en offline SVG; rekenfuncties ongewijzigd.
 
