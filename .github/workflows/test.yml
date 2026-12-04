@@ -29,6 +29,7 @@ jobs:
           find js -name '*.js' -print0 | xargs -0 -n 1 node --experimental-default-type=module --check
           node --check tests/foundation-browser.mjs
           node --check tests/ux-browser.mjs
+          node --check tests/phase9-f08-browser.mjs
       - name: Valideer officiële Core-release en precache
         run: |
           node tools/pin.mjs verify
@@ -44,3 +45,6 @@ jobs:
 
       - name: Vergelijk UX-prestaties, thema's en echte upgrade
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/ux-browser.mjs
+
+      - name: Toets F08 kandidaat in geïsoleerde browserfixture
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/phase9-f08-browser.mjs
