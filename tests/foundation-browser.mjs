@@ -97,7 +97,7 @@ try{
   await page.getByLabel('Uit rij 1',{exact:true}).waitFor({state:'hidden'});
   await page.getByLabel('Component rij 1',{exact:true}).fill('A');
   for(const [label,v] of [['In rij 1','10'],['Generatie rij 1','0'],['Consumptie rij 1','0']])await page.getByLabel(label,{exact:true}).fill(v);
-  await calculate.click();await page.getByText('Uit: 10 kg/s',{exact:true}).waitFor();
+  await calculate.click();const outletRows=page.getByText('Uit: 10 kg/s',{exact:true});assert.equal(await outletRows.count(),2);for(const node of await outletRows.all())assert.ok(await node.isVisible());
   await method.selectOption('B05');
   await page.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
   await page.getByLabel('Fractie maximale reactieomzetting (%)',{exact:true}).fill('50');
