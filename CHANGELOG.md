@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.2 — werkruimte technische kandidaat
+- Scenariovergelijking controleert ook opgeslagen unitdefinities; extra browserregressies voor multirow templates, favorieten, statistische snapshots, CSV-export en verwijderen.
+
 ## 0.8.1 — werkruimte kandidaat
 - Identieke blur/change behoudt opslagpaneel; historische weergave, unitdefinities en geaccepteerd methode-archief opgenomen. Revisierelaties extra gevalideerd. Geen wijziging pure rekenfuncties.
 

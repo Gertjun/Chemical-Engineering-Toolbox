@@ -247,7 +247,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.8.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.8.2')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -330,7 +330,7 @@ try{
   await up.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();
   await up.getByLabel('Naam berekening').fill('Scenario A');
   // Blurring the input and changing save metadata must not replace the panel.
-  await up.getByLabel('Notities berekening').fill('Synthetische snapshotnotitie');
+  await up.getByLabel('Notities berekening').fill('=Synthetische snapshotnotitie');
   assert.equal(await up.getByLabel('Naam berekening').inputValue(),'Scenario A');
   const projectId=(await getData()).projects[0].id;
   await up.getByLabel('Project berekening').selectOption(projectId);
@@ -360,11 +360,52 @@ try{
   const row=page.getByRole('heading',{name:'Scenario A',exact:true}).locator('..');
   // Download only after confirmation, inspect actual JSON.
   page.once('dialog',d=>d.accept());const downloadPromise=page.waitForEvent('download');await row.getByRole('button',{name:'Exporteer JSON',exact:true}).click();const download=await downloadPromise;const exported=JSON.parse(await readFile(await download.path(),'utf8'));assert.deepEqual(exported.record,savedA);
+  page.once('dialog',d=>d.accept());const csvPromise=page.waitForEvent('download');await row.getByRole('button',{name:'Exporteer CSV',exact:true}).click();
+  const csvDownload=await csvPromise,csvExport=await readFile(await csvDownload.path(),'utf8');assert.ok(csvExport.startsWith('\ufeff'));assert.ok(csvExport.includes("\"'=Synthetische snapshotnotitie\""));
   assert.ok(!(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage)))).includes('Synthetisch project 8'));
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'workspace overflow '+width);}
   await page.locator('#btn-lock').click();await page.locator('#form-unlock [name=password]').fill(pw);await page.locator('#form-unlock [type=submit]').click();await page.locator('#screen-app').waitFor();
   await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByRole('heading',{name:'Scenario B',exact:true}).waitFor();assert.deepEqual((await getData()).calculations.find(r=>r.id===savedA.id),savedA);
-  console.log('PASS: offline workspace project, immutable revision, template, scenario, JSON export and encrypted re-open');
+  console.log('PASS: offline workspace project, immutable revision, template, scenario, JSON/CSV export and encrypted re-open');
+  // Additional paths: multiple-row calculation template, favorite, and statistical snapshot.
+  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();
+  await up.getByRole('button',{name:'Verwijder favoriet',exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  await page.getByRole('heading',{name:'Templates en favorieten'}).waitFor();
+  await page.getByRole('button',{name:'Verwijder favoriet',exact:true}).click();
+  await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&!v.getData().favorites.some(r=>!r.deleted)});
+  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  const bp=page.getByRole('region',{name:'Balanscalculator'});
+  await method.selectOption('B02-mix-mass');
+  await bp.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
+  for(let i=1;i<=3;i++){await bp.getByLabel('Hoeveelheid rij '+i,{exact:true}).fill('100');await bp.getByLabel('Massafractie rij '+i,{exact:true}).fill(String(20*i-10));}
+  await calculate.click();await bp.locator('[data-balance-output=total]').filter({hasText:'300 kg'}).waitFor();
+  await bp.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();await bp.getByLabel('Naam berekening').fill('Mengtest');
+  await bp.getByRole('button',{name:'Bewaar snapshot',exact:true}).click();
+  await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.some(r=>r.label==='Mengtest')});
+  const mix=(await getData()).calculations.find(r=>r.label==='Mengtest');assert.equal(mix.snapshot.outputsSI.total,300);assert.equal(mix.snapshot.originalInputs.streams.length,3);assert.ok(mix.snapshot.display.rendered.some(r=>r.value==='300 kg'));
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  const mixRow=page.getByRole('heading',{name:'Mengtest',exact:true}).locator('..');
+  await mixRow.getByLabel('Templatenaam Mengtest').fill('Mengtemplate');await mixRow.getByRole('button',{name:'Maak template',exact:true}).click();await page.getByText('Mengtemplate · '+mix.snapshot.methodTitle,{exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=calculate]').click();await method.selectOption('B02-mix-mass');
+  await bp.getByLabel('Template voor B02-mix-mass').selectOption((await getData()).templates.find(t=>t.label==='Mengtemplate').id);
+  await bp.getByRole('button',{name:'Laad invoer uit template',exact:true}).click();
+  assert.equal(await bp.getByLabel('Hoeveelheid rij 3',{exact:true}).inputValue(),'100');
+  assert.equal(await bp.locator('[data-balance-output]').count(),0);
+  await calculate.click();await bp.locator('[data-balance-output=total]').filter({hasText:'300 kg'}).waitFor();
+  await sm.selectOption('S01');await sd.fill('1\n2\n3');await previewStats.click();await confirmStats();await sc.click();
+  await sp.locator('[data-stat-output=mean]').filter({hasText:'2 1'}).waitFor();
+  await sp.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();await sp.getByLabel('Naam berekening').fill('Statistische snapshot');
+  await sp.getByRole('button',{name:'Bewaar snapshot',exact:true}).click();
+  await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.some(r=>r.label==='Statistische snapshot')});
+  const stat=(await getData()).calculations.find(r=>r.label==='Statistische snapshot');assert.equal(stat.snapshot.originalInputs.csv,'1\n2\n3');assert.deepEqual(stat.snapshot.normalizedInputsSI.values,[1,2,3]);assert.equal(stat.snapshot.outputsSI.mean,2);
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();const statRow=page.getByRole('heading',{name:'Statistische snapshot',exact:true}).locator('..');
+  page.once('dialog',d=>d.dismiss());await statRow.getByRole('button',{name:'Verwijder snapshot',exact:true}).click();assert.ok((await getData()).calculations.some(r=>r.id===stat.id&&!r.deleted));
+  page.once('dialog',d=>d.accept());await statRow.getByRole('button',{name:'Verwijder snapshot',exact:true}).click();
+  await page.waitForFunction(async id=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&!v.getData().calculations.some(r=>r.id===id&&!r.deleted)},stat.id);
+  assert.deepEqual((await getData()).calculations.find(r=>r.id===savedA.id),savedA);
+  console.log('PASS: multi-row template, favorites, statistical snapshot, deletion confirmation and preserved history');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

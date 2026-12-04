@@ -36,7 +36,7 @@ export function availability(s){
 // Strict comparability: no vector, property/context, unit semantics, or definition assumptions.
 export function compareSnapshots(a,b){
  const x=a.snapshot,y=b.snapshot;
- if(x.methodId!==y.methodId||x.methodVersion!==y.methodVersion||x.methodCommit!==y.methodCommit||x.unitRegistryVersion!==y.unitRegistryVersion||!equal(x.propertyDataset,y.propertyDataset)||!equal(x.display.units,y.display.units)||!equal(x.display.outputDefinitions,y.display.outputDefinitions)||!equal(x.formulaSnapshot,y.formulaSnapshot)||!equal(x.assumptions,y.assumptions)||!equal(x.sourceRefs,y.sourceRefs))throw Error('Andere methodeversie, bron of uitvoerbasis; alleen afzonderlijk raadplegen.');
+ if(x.methodId!==y.methodId||x.methodVersion!==y.methodVersion||x.methodCommit!==y.methodCommit||x.unitRegistryVersion!==y.unitRegistryVersion||!equal(x.propertyDataset,y.propertyDataset)||!equal(x.unitDefinitions,y.unitDefinitions)||!equal(x.display.units,y.display.units)||!equal(x.display.outputDefinitions,y.display.outputDefinitions)||!equal(x.formulaSnapshot,y.formulaSnapshot)||!equal(x.assumptions,y.assumptions)||!equal(x.sourceRefs,y.sourceRefs))throw Error('Andere methodeversie, bron of uitvoerbasis; alleen afzonderlijk raadplegen.');
  // General results can depend on semantic choices or different component/stream sets.
  // Compare only scalar outputs when nonnumeric input context is identical.
  const context=v=>Array.isArray(v)?v.map(context):v!==null&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,val])=>[k,context(val)])):typeof v==='number'?'#number':v;
