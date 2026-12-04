@@ -49,8 +49,9 @@ function resultNodes(id,r){
  }
  return rows;
 }
-export function renderStatistics(root,ctx){
+export function renderStatistics(root,ctx,methodId){
  const pick=sel(STATISTICS_METHODS.map(m=>[m.id,m.title])),delimiter=sel([[';','Puntkomma'],[',','Komma'],['\t','Tab']]),decimal=sel([[',','Komma (NL)'],['.','Punt (EN)']]);
+ pick.dataset.uxMethodSelect='true';if(STATISTICS_METHODS.some(m=>m.id===methodId))pick.value=methodId;
  const [header,headerField]=check('Eerste rij is kopregel'),[confirmed,confirmField]=check('Bevestig eenheden, volgorde en vermelde modelaannames.'),[stable,stableField]=check('Onafhankelijke stabiliteits-, normaliteits- en onafhankelijkheidsbeoordeling uitgevoerd.');
  const csv=h('textarea',{rows:7,spellcheck:'false',autocomplete:'off'}),matrix=h('textarea',{rows:4,spellcheck:'false',autocomplete:'off'});
  const file=h('input',{type:'file',accept:'.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values'});
@@ -58,10 +59,10 @@ export function renderStatistics(root,ctx){
  const basis=sel([['sample','Steekproef (n−1)'],['population','Populatie (n)']]),chartMode=sel([['imr','I-MR'],['xbar','X̄-R']]),correlationMode=sel([['independent','Expliciet ongecorreleerd'],['correlated','Gecorreleerd: volledige matrix']]);
  const target=input(),baseline=input('numeric'),subgroup=input('numeric'),lsl=input(),usl=input(),coverage=input(),evidence=input('text');coverage.value='2';subgroup.value='5';
  const preview=h('div',{class:'stack','aria-live':'polite'}),result=h('div',{class:'toolbox-panel','aria-live':'polite'}),options=h('div',{class:'stack'}),desc=h('div',{class:'stack'});
- const shell=h('section',{class:'toolbox-panel stack','aria-label':'Statistiekcalculator'},h('h2',{},'Procesdata en statistiek'),h('p',{class:'toolbox-status'},STATISTICS_METHODS.every(m=>m.status==='accepted')?'Technisch geaccepteerd':'Technische kandidaat · nog niet formeel vrijgegeven'),field('Statistiekmethode',pick),desc,
+ const shell=h('section',{class:'toolbox-panel stack ux-calculator','aria-label':'Statistiekcalculator'},h('h2',{},'Procesdata en statistiek'),field('Statistiekmethode',pick),h('div',{class:'ux-calculator-columns'},h('div',{class:'stack'},desc,
  h('p',{},'Gegevens blijven tijdelijk op dit apparaat; geen automatische opslag, synchronisatie of upload. Maximaal 10.000 rijen, 32 kolommen en 5 MB UTF-8.'),
  field('CSV-bestand (lokaal)',file),field('Gegevens plakken of handmatig invoeren',csv),h('div',{class:'field-row'},field('CSV-scheidingsteken',delimiter),field('CSV-decimaalteken',decimal)),headerField,
- h('button',{type:'button',class:'btn',onClick:inspect},'Controleer gegevensvoorbeeld'),preview,options,confirmField,h('button',{type:'button',class:'btn btn-primary',onClick:calculate},'Analyseer procesdata'),result);
+ h('button',{type:'button',class:'btn',onClick:inspect},'Controleer gegevensvoorbeeld'),preview,options,confirmField,h('button',{type:'button',class:'btn btn-primary',onClick:calculate},'Analyseer procesdata')),result));
  root.append(shell);
  let checkedInput=null,readToken=0,templateOrigin=null;
  function error(message){result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{class:'form-error','data-stat-error':'true'},message));}

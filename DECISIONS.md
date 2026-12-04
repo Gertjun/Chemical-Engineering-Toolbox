@@ -73,3 +73,8 @@ WP8.1–8.2 en uitgevoerd technisch bewijs WP8.3 formeel geaccepteerd op bbc1d91
 
 ## ET-D13 — publicatiescope (voorstel, nog niet geaccepteerd)
 Eerste basisrelease v0.8.2 met exact de reeds geaccepteerde runtime. Private repository behouden; publieke Pages-site uitsluitend 71 runtimebestanden, exact geverifieerde Git-blob-ID's. Geen tests, docs, benchmarkdatasets, ontwikkeltools of workflow in site. Handmatige workflow op main met expliciete bevestiging en SHA; Pages-instelling/tag/merge en openbare distributie vereisen apart opdrachtgeverakkoord. Geen nieuwe algemene open-sourcelicentie verondersteld. ET-D12 fysieke restbeperkingen expliciet accepteren. Zie RELEASE-FINAL.md.
+
+## ET-D13 definitief en ET-D14 voorstel
+ET-D13/fase 8 geaccepteerd en v0.8.2 gepubliceerd op 9688264ba21b0af82a8d0689fb88a1050bbd0c79; [eindbewijs](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7414138697). ET-D12 fysieke beperkingen blijven. ET-D14 voorstel op verzoek opdrachtgever: fase 8.5 UI/UX vóór 9; taakgericht Start, methoderouting, visuele uitleg, werkruimte en toegankelijkheid, 15 extra inspanningseenheden. [Ontwerpdossier](docs/phase-8-5/DESIGN.md), [plan](docs/phase-8-5/PLAN.md). Ontwerpacceptatie vereist, geen runtime of merge/publicatie. Geen automatische wijziging Core, schema of validatiecriteria. Fase 9 niet gestart.
+
+ET-D14 en WP8.5.1 geaccepteerd op 4e5d9f3987cefaebade07cb0beee5931a6d97700. Implementatie 8.5.2–7 geautoriseerd; 115 eenheden, 96 formeel. App/cache kandidaat v0.9.0, Core en schema ongewijzigd. Geen merge/publicatie/fase 9. ET-D12 geldt niet automatisch als UX-praktijkacceptatie.

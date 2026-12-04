@@ -28,9 +28,20 @@ try{
   await page.locator('#form-setup-new [name=password]').fill(pw);
   await page.locator('#form-setup-new [name=confirm]').fill(pw);
   await page.locator('#form-setup-new [type=submit]').click();
-  await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
-  await page.getByRole('button',{name:'Bekijk rekenmodules'}).click();
-  await page.getByText('Eenheden en conversies',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
+  await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
+  // Accept only the explicit app-owned method-change confirmation in the legacy flow;
+  // export/delete confirmations retain their original individual assertions.
+  let cancelSwitch=false;
+  page.on('dialog',d=>{if(d.message()==='Niet-bewaarde invoer wissen en een andere berekening openen?'){if(cancelSwitch){cancelSwitch=false;void d.dismiss();}else void d.accept();}});
+  const openMethod=async id=>{await page.locator('.app-nav-btn[data-screen=start]').click();await page.getByRole('searchbox',{name:'Zoek een berekening'}).fill(id);await page.locator('[data-ux-results] [data-method-id="'+id+'"]').click();await page.locator('.ux-active-calculator').waitFor();};
+  assert.equal(await page.locator('[data-category-id]').count(),7);
+  assert.equal(await page.getByText('Technisch geaccepteerd',{exact:true}).count(),0);
+  await page.getByRole('button',{name:'Nieuwe berekening'}).click();
+  await page.locator('[data-category-id=units]').click();
+  await page.locator('[data-method-id=unit-conversion]').click();
+  assert.equal(await page.locator('.ux-calculator').count(),1);
+  await page.getByText('Eenheden en conversies',{exact:true}).first().waitFor();
   await page.getByLabel('Grootheid',{exact:true}).selectOption('temperatureAbsolute');
   await page.getByLabel('Van',{exact:true}).selectOption('C');
   await page.getByLabel('Naar',{exact:true}).selectOption('K');
@@ -71,6 +82,7 @@ try{
   }
   await page.getByLabel('Conversietype').selectOption('direct');
   await page.setViewportSize({width:320,height:640});
+  await openMethod('B02-mix-mass');
   const method=page.getByLabel('Balansmethode',{exact:true}),calculate=page.getByRole('button',{name:'Bereken balans',exact:true});
   await method.selectOption('B02-mix-mass');
   await page.getByLabel('Hoeveelheid rij 1',{exact:true}).fill('100');
@@ -117,6 +129,7 @@ try{
   await page.getByLabel('Reactieconversie per passage (%)',{exact:true}).fill('0');await calculate.click();await page.locator('[data-balance-error]').waitFor();assert.equal(await page.locator('[data-balance-output]').count(),0);
   await page.setViewportSize({width:320,height:640});
   const fm=page.getByLabel('Stromingsmethode'),fc=page.getByRole('button',{name:'Bereken stroming',exact:true});
+  await openMethod('F02');
   const flowPanel=page.getByRole('region',{name:'Stromingscalculator'});
   const fillFlow=async(label,value)=>flowPanel.getByLabel(label,{exact:true}).fill(value);
   await fm.selectOption('F02');
@@ -145,6 +158,7 @@ try{
   await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
   await fc.click();await page.locator('[data-flow-output=shaft]').filter({hasText:'1,226 kW'}).waitFor();
   const hm=page.getByLabel('Warmtemethode'),hc=page.getByRole('button',{name:'Bereken warmteoverdracht',exact:true});
+  await openMethod('H02-duty');
   const heatPanel=page.getByRole('region',{name:'Warmtecalculator'});
   const fillHeat=async(label,value)=>heatPanel.getByLabel(label,{exact:true}).fill(value);
   const confirmHeat=()=>heatPanel.getByRole('checkbox',{name:'Bevestig de vermelde warmteoverdrachtsaannames.'}).check();
@@ -169,6 +183,7 @@ try{
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'heat overflow '+width);}
   await page.setViewportSize({width:320,height:640});
   const tm=page.getByLabel('Thermomethode'),tc=page.getByRole('button',{name:'Bereken thermodynamica',exact:true});
+  await openMethod('T01');
   const tp=page.getByRole('region',{name:'Thermodynamicacalculator'}),tf=async(label,value)=>tp.getByLabel(label,{exact:true}).fill(value);
   const tconfirm=()=>tp.getByRole('checkbox',{name:'Bevestig de vermelde thermodynamische aannames.'}).check();
   await tm.selectOption('T01');
@@ -187,6 +202,7 @@ try{
   await tconfirm();await tc.click();await page.locator('[data-thermo-output=kinematicViscosity]').filter({hasText:'2,5 cSt'}).waitFor();
   await tf('Enthalpiereferentie (toestand/nulpunt)','');await tc.click();await page.locator('[data-thermo-error]').waitFor();assert.equal(await page.locator('[data-thermo-output]').count(),0);
   const em=page.getByLabel('Apparatuurmethode'),ec=page.getByRole('button',{name:'Bereken apparatuur',exact:true});
+  await openMethod('E01-horizontal');
   const ep=page.getByRole('region',{name:'Apparatuurcalculator'}),ef=async(label,value)=>ep.getByLabel(label,{exact:true}).fill(value);
   const econfirm=()=>ep.getByRole('checkbox',{name:'Bevestig de vermelde apparatuuraannames.'}).check();
   await em.selectOption('E01-horizontal');
@@ -198,6 +214,7 @@ try{
   await ef('Vloeistofvolume','13');await ec.click();await page.locator('[data-equipment-error]').waitFor();assert.equal(await page.locator('[data-equipment-output]').count(),0);
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'equipment overflow '+width);}
   await page.setViewportSize({width:320,height:640});
+  await openMethod('S01');
   const sp=page.getByRole('region',{name:'Statistiekcalculator'}),sm=sp.getByLabel('Statistiekmethode'),sc=sp.getByRole('button',{name:'Analyseer procesdata',exact:true});
   const sd=sp.getByLabel('Gegevens plakken of handmatig invoeren'),previewStats=sp.getByRole('button',{name:'Controleer gegevensvoorbeeld',exact:true});
   const confirmStats=()=>sp.getByRole('checkbox',{name:'Bevestig eenheden, volgorde en vermelde modelaannames.'}).check();
@@ -219,24 +236,28 @@ try{
   await sp.locator('[data-stat-output=signals]').filter({hasText:'2'}).waitFor();assert.equal(await sp.locator('svg.statistics-chart').count(),2);
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'statistics overflow '+width);}
   await page.setViewportSize({width:320,height:640});
-  const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
-  await search.fill('statistiek');await page.locator('.toolbox-grid').getByText('Procesdata en statistiek',{exact:true}).waitFor();
-  await sp.getByRole('heading',{name:'Procesdata en statistiek',exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
+  const search=page.getByRole('searchbox',{name:'Zoek een berekening'});
+  await search.fill('statistiek');assert.equal(await page.locator('[data-ux-results] [data-method-id]').count(),8);
+  assert.equal(await page.locator('.ux-calculator').count(),0);
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
-  await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
-  await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
+  await search.fill('onbekende zoekterm');await page.getByText('Geen berekeningen gevonden.').waitFor();
+  await page.getByRole('button',{name:'Wis zoekopdracht'}).click();assert.equal(await page.locator('[data-category-id]').count(),7);
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
+  assert.equal(await page.getByLabel('Filter project',{exact:true}).count(),0,'no filter without records');assert.equal(await page.getByRole('button',{name:'Vergelijk scenario’s',exact:true}).count(),0,'no impossible comparison');
+  await page.locator('.app-nav-btn[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
+  const unitRef=page.locator('details').filter({has:page.getByText('Eenheden omrekenen · unit-conversion',{exact:true})});await unitRef.getByText('Eenheden omrekenen · unit-conversion',{exact:true}).click();assert.ok((await unitRef.getByRole('link',{name:'SI',exact:true}).getAttribute('href')).startsWith('https://www.bipm.org/'));
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
   }
   assert.equal(await page.evaluate(async()=>{const v=await import('./js/core/vault.js');const before=v.getData();try{await v.setData({schema:1,items:[]});return false}catch{return v.getData().appId===before.appId}}),true);
-  await page.locator('[data-screen=settings]').click();
+  await page.locator('.app-nav-btn[data-screen=settings]').click();
   await page.locator('[data-page=appearance]').click();
   await page.getByRole('combobox',{name:'Thema'}).selectOption('black');
   assert.equal(await page.locator('html').getAttribute('data-pwa-theme'),'black');
-  await page.locator('[data-screen=start]').click();
-  await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
+  await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
   const images=await page.evaluate(async()=>{
     const sources=[['icons/icon-192.png',192],['icons/icon-512.png',512],['icons/icon-maskable-512.png',512],['icons/apple-touch-icon.png',180],['icons/favicon-32.png',32]];
     return Promise.all(sources.map(async([src,size])=>{
@@ -247,17 +268,18 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.8.2')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.9.2')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
-  await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
+  await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
   assert.equal(await page.locator('html').getAttribute('data-pwa-theme'),'black');
-  await page.getByRole('button',{name:'Bekijk rekenmodules'}).click();
+  await openMethod('unit-conversion');
   await page.getByLabel('Grootheid',{exact:true}).selectOption('mass');
   await page.getByLabel('Van',{exact:true}).selectOption('kg');
   await page.getByLabel('Naar',{exact:true}).selectOption('g');
   await page.getByLabel('Invoerwaarde').fill('2');
   await page.locator('[data-unit-result]').filter({hasText:'2000 g'}).waitFor();
+  await openMethod('B08-sensible');
   await page.getByLabel('Balansmethode').selectOption('B08-sensible');
   await page.getByLabel('Massa',{exact:true}).fill('2');
   await page.getByLabel('Soortelijke warmte cp',{exact:true}).fill('4');
@@ -272,12 +294,14 @@ try{
   await page.getByLabel('Thermische overdrachtsfractie (%)',{exact:true}).fill('80');
   await calculate.click();await page.locator('[data-balance-output=duty]').filter({hasText:'-1 kW'}).waitFor();
   await page.locator('[data-balance-output=thermalCapacity]').filter({hasText:'1,25 kW'}).waitFor();
+  await openMethod('F06-tank');
   await page.getByLabel('Stromingsmethode').selectOption('F06-tank');
   assert.equal(await flowPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
   for(const [label,value] of [['Vloeistofdichtheid','1000'],['Absolute tankoppervlakdruk','1,01325'],['Absolute dampdruk','0,02'],['Hoogteverschil (m, signed)','2'],['Verlieshoogte (m)','1']])await fillFlow(label,value);
   await flowPanel.getByRole('checkbox',{name:'Bevestig de vermelde modelaannames.'}).check();
   await fc.click();await page.locator('[data-flow-output=npsha]').filter({hasText:'11,13 m'}).waitFor();
   await fillFlow('Absolute tankoppervlakdruk','0,01');await fc.click();await page.locator('[data-flow-error]').waitFor();
+  await openMethod('H02-duty');
   await page.getByLabel('Warmtemethode').selectOption('H02-duty');
   assert.equal(await heatPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
   await heatPanel.getByLabel('Stromingsconfiguratie').selectOption('parallel');assert.equal(await heatPanel.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
@@ -286,15 +310,18 @@ try{
   await confirmHeat();await hc.click();await page.locator('[data-heat-output=time]').filter({hasText:'277,3 s'}).waitFor();
   await fillHeat('Doeltemperatuur','20');await hc.click();await page.locator('[data-heat-error]').waitFor();
   await fillHeat('Doeltemperatuur','50');await fillHeat('Warmtegeleidingscoëfficiënt k (W/(m·K))','0,01');await hc.click();await page.locator('[data-heat-error]').waitFor();
+  await openMethod('T07');
   await page.getByLabel('Thermomethode').selectOption('T07');
   for(const [label,value] of [['Temperatuur','20'],['Absolute druk','101,325'],['Verzadigingsdruk water bij temperatuur','2,3388'],['Relatieve vochtigheid (%)','50'],['Bron, versie en geldigheid','Synthetische referentie 20 °C']])await tf(label,value);
   await tconfirm();await tc.click();await page.locator('[data-thermo-output=humidity]').filter({hasText:'7,262 g water/kg droge lucht'}).waitFor();
   await tf('Relatieve vochtigheid (%)','101');await tc.click();await page.locator('[data-thermo-error]').waitFor();
+  await openMethod('E01-horizontal');
   await page.getByLabel('Apparatuurmethode').selectOption('E01-horizontal');assert.equal(await ep.locator('figure img').evaluate(async img=>{await img.decode();return img.naturalWidth}),720);
   await page.getByLabel('Apparatuurmethode').selectOption('E06-filter');
   for(const [label,value] of [['Dynamische viscositeit','1'],['Positief drukverschil','100'],['Specifieke koekweerstand (m/kg)','10000000000'],['Droge koekmassa per filtraatvolume (kg/m³)','10'],['Mediumweerstand (1/m)','10000000000'],['Bron en geldigheid parameters','Synthetische fixture'],['Filtraatvolume','2'],['Beschikbare filtratietijd','600']])await ef(label,value);
   await ep.getByLabel('Eenheid Beschikbare filtratietijd',{exact:true}).selectOption('s');
   await econfirm();await ec.click();await page.locator('[data-equipment-output=area]').filter({hasText:'2 m²'}).waitFor();
+  await openMethod('S05');
   await sp.getByLabel('Statistiekmethode').selectOption('S05');
   await sp.getByLabel('CSV-bestand (lokaal)').setInputFiles({name:'synthetic.csv',mimeType:'text/csv',buffer:Buffer.from(Array.from({length:104},(_,i)=>[-1,0,1,0][i%4]).join('\n'))});
   await page.waitForFunction(()=>document.querySelector('[aria-label="Gegevens plakken of handmatig invoeren"]').value.split('\n').length===104);
@@ -308,11 +335,12 @@ try{
   await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();
   await page.locator('#screen-app').waitFor();
-  if(await page.getByRole('button',{name:'Bekijk rekenmodules'}).count())await page.getByRole('button',{name:'Bekijk rekenmodules'}).click();
+  assert.equal(await page.locator('.ux-calculator').count(),0,'lock clears all calculator DOM');
+  await openMethod('unit-conversion');
   await page.getByLabel('Invoerwaarde').waitFor();
   assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
   assert.equal(await page.locator('[data-unit-result]').count(),0);
-  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);assert.equal(await page.locator('[data-thermo-output]').count(),0);assert.equal(await page.locator('[data-equipment-output]').count(),0);assert.equal(await page.locator('[data-stat-output]').count(),0);assert.equal(await sp.getByLabel('Gegevens plakken of handmatig invoeren').inputValue(),'');
+  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);assert.equal(await page.locator('[data-thermo-output]').count(),0);assert.equal(await page.locator('[data-equipment-output]').count(),0);assert.equal(await page.locator('[data-stat-output]').count(),0);await openMethod('S01');assert.equal(await sp.getByLabel('Gegevens plakken of handmatig invoeren').inputValue(),'');
   // Phase 8: explicit local/offline save, template reuse, revision and comparison.
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
   await page.getByLabel('Nieuw project',{exact:true}).fill('Synthetisch project 8');
@@ -322,7 +350,7 @@ try{
   await page.getByLabel('Nieuwe notitie Synthetisch project 8').fill('Synthetische notitie');
   await page.getByRole('button',{name:'Voeg projectnotitie toe',exact:true}).click();
   await page.getByText('Synthetische notitie',{exact:false}).waitFor();
-  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  await openMethod('unit-conversion');
   const up=page.getByRole('heading',{name:'Eenhedencalculator',exact:true}).locator('..');
   const fillMass=async v=>{await up.getByLabel('Grootheid',{exact:true}).selectOption('mass');await up.getByLabel('Van',{exact:true}).selectOption('kg');await up.getByLabel('Naar',{exact:true}).selectOption('g');await up.getByLabel('Invoerwaarde').fill(v);};
   const getData=()=>page.evaluate(async()=>{const v=await import('./js/core/vault.js');return v.getData();});
@@ -339,10 +367,11 @@ try{
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
   await page.getByRole('heading',{name:'Scenario A',exact:true}).waitFor();
   const savedA=(await getData()).calculations[0];assert.equal(savedA.snapshot.outputsSI.value,2);
+  await page.getByRole('heading',{name:'Scenario A',exact:true}).locator('..').getByText('Bekijk berekening',{exact:true}).click();
   await page.getByLabel('Templatenaam Scenario A').fill('Massatemplate');
   await page.getByRole('button',{name:'Maak template',exact:true}).click();
   await page.getByText('Massatemplate · Eenheden omrekenen',{exact:true}).waitFor();
-  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  await openMethod('unit-conversion');
   await up.getByLabel('Template voor unit-conversion').selectOption((await getData()).templates[0].id);
   await up.getByRole('button',{name:'Laad invoer uit template',exact:true}).click();
   await up.locator('[data-unit-result]').filter({hasText:'2000 g'}).waitFor();
@@ -354,10 +383,12 @@ try{
   await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.length===2});
   const data=await getData(),savedB=data.calculations.find(r=>r.label==='Scenario B');assert.equal(savedB.revisionParentId,savedA.id);assert.deepEqual(data.calculations.find(r=>r.id===savedA.id),savedA);
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  await page.getByLabel('Filter project',{exact:true}).selectOption(projectId);assert.equal(await page.locator('[data-record-id]').count(),2);await page.getByLabel('Zoek opgeslagen berekeningen').fill('Scenario A');assert.equal(await page.locator('[data-record-id]').count(),1);await page.getByLabel('Zoek opgeslagen berekeningen').fill('');await page.getByLabel('Filter project',{exact:true}).selectOption('all');
   await page.getByLabel('Scenario A',{exact:true}).selectOption(savedA.id);await page.getByLabel('Scenario B',{exact:true}).selectOption(savedB.id);
   await page.getByRole('button',{name:'Vergelijk scenario’s',exact:true}).click();
   await page.getByText('value: A 2 · B 3 · Δ 1',{exact:true}).waitFor();
   const row=page.getByRole('heading',{name:'Scenario A',exact:true}).locator('..');
+  await row.getByText('Bekijk berekening',{exact:true}).click();
   // Download only after confirmation, inspect actual JSON.
   page.once('dialog',d=>d.accept());const downloadPromise=page.waitForEvent('download');await row.getByRole('button',{name:'Exporteer JSON',exact:true}).click();const download=await downloadPromise;const exported=JSON.parse(await readFile(await download.path(),'utf8'));assert.deepEqual(exported.record,savedA);
   page.once('dialog',d=>d.accept());const csvPromise=page.waitForEvent('download');await row.getByRole('button',{name:'Exporteer CSV',exact:true}).click();
@@ -368,14 +399,17 @@ try{
   await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByRole('heading',{name:'Scenario B',exact:true}).waitFor();assert.deepEqual((await getData()).calculations.find(r=>r.id===savedA.id),savedA);
   console.log('PASS: offline workspace project, immutable revision, template, scenario, JSON/CSV export and encrypted re-open');
   // Additional paths: multiple-row calculation template, favorite, and statistical snapshot.
-  await page.locator('.app-nav-btn[data-screen=calculate]').click();
-  await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();
+  await openMethod('unit-conversion');
+  await up.getByLabel('Invoerwaarde').fill('13');page.once('dialog',d=>d.dismiss());await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();assert.equal(await up.getByLabel('Invoerwaarde').inputValue(),'13');
+  page.once('dialog',d=>d.accept());await up.getByRole('button',{name:'Voeg toe aan favorieten',exact:true}).click();
   await up.getByRole('button',{name:'Verwijder favoriet',exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
+  await page.locator('.ux-start-extra [data-method-id=unit-conversion]').click();assert.equal(await page.locator('[data-ux-method-select]').inputValue(),'direct');
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
   await page.getByRole('heading',{name:'Templates en favorieten'}).waitFor();
   await page.getByRole('button',{name:'Verwijder favoriet',exact:true}).click();
   await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&!v.getData().favorites.some(r=>!r.deleted)});
-  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  await openMethod('B02-mix-mass');
   const bp=page.getByRole('region',{name:'Balanscalculator'});
   await method.selectOption('B02-mix-mass');
   await bp.getByRole('button',{name:'Rij toevoegen',exact:true}).click();
@@ -387,25 +421,56 @@ try{
   const mix=(await getData()).calculations.find(r=>r.label==='Mengtest');assert.equal(mix.snapshot.outputsSI.total,300);assert.equal(mix.snapshot.originalInputs.streams.length,3);assert.ok(mix.snapshot.display.rendered.some(r=>r.value==='300 kg'));
   await page.locator('.app-nav-btn[data-screen=workspace]').click();
   const mixRow=page.getByRole('heading',{name:'Mengtest',exact:true}).locator('..');
+  await mixRow.getByText('Bekijk berekening',{exact:true}).click();
   await mixRow.getByLabel('Templatenaam Mengtest').fill('Mengtemplate');await mixRow.getByRole('button',{name:'Maak template',exact:true}).click();await page.getByText('Mengtemplate · '+mix.snapshot.methodTitle,{exact:true}).waitFor();
-  await page.locator('.app-nav-btn[data-screen=calculate]').click();await method.selectOption('B02-mix-mass');
+  await openMethod('B02-mix-mass');await method.selectOption('B02-mix-mass');
   await bp.getByLabel('Template voor B02-mix-mass').selectOption((await getData()).templates.find(t=>t.label==='Mengtemplate').id);
   await bp.getByRole('button',{name:'Laad invoer uit template',exact:true}).click();
   assert.equal(await bp.getByLabel('Hoeveelheid rij 3',{exact:true}).inputValue(),'100');
   assert.equal(await bp.locator('[data-balance-output]').count(),0);
   await calculate.click();await bp.locator('[data-balance-output=total]').filter({hasText:'300 kg'}).waitFor();
-  await sm.selectOption('S01');await sd.fill('1\n2\n3');await previewStats.click();await confirmStats();await sc.click();
+  await openMethod('S01');await sm.selectOption('S01');await sd.fill('1\n2\n3');await previewStats.click();await confirmStats();await sc.click();
   await sp.locator('[data-stat-output=mean]').filter({hasText:'2 1'}).waitFor();
   await sp.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();await sp.getByLabel('Naam berekening').fill('Statistische snapshot');
   await sp.getByRole('button',{name:'Bewaar snapshot',exact:true}).click();
   await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.some(r=>r.label==='Statistische snapshot')});
   const stat=(await getData()).calculations.find(r=>r.label==='Statistische snapshot');assert.equal(stat.snapshot.originalInputs.csv,'1\n2\n3');assert.deepEqual(stat.snapshot.normalizedInputsSI.values,[1,2,3]);assert.equal(stat.snapshot.outputsSI.mean,2);
   await page.locator('.app-nav-btn[data-screen=workspace]').click();const statRow=page.getByRole('heading',{name:'Statistische snapshot',exact:true}).locator('..');
+  await statRow.getByText('Bekijk berekening',{exact:true}).click();
   page.once('dialog',d=>d.dismiss());await statRow.getByRole('button',{name:'Verwijder snapshot',exact:true}).click();assert.ok((await getData()).calculations.some(r=>r.id===stat.id&&!r.deleted));
   page.once('dialog',d=>d.accept());await statRow.getByRole('button',{name:'Verwijder snapshot',exact:true}).click();
   await page.waitForFunction(async id=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&!v.getData().calculations.some(r=>r.id===id&&!r.deleted)},stat.id);
   assert.deepEqual((await getData()).calculations.find(r=>r.id===savedA.id),savedA);
   console.log('PASS: multi-row template, favorites, statistical snapshot, deletion confirmation and preserved history');
+  // Phase 8.5: every accepted route and exact default selection, offline.
+  const registry=await page.evaluate(async()=>{const {listAvailableMethods}=await import('./js/engineering/registry.js');return listAvailableMethods().map(m=>({id:m.id,category:m.category}));});
+  assert.equal(registry.length,69);
+  const oldData=await getData();
+  for(const m of registry){
+   await openMethod(m.id);
+   assert.equal(await page.locator('.ux-calculator').count(),1);
+   const actual=await page.locator('[data-ux-method-select]').inputValue();
+   assert.equal(actual,({'unit-conversion':'direct','context-conversion':'context','gas-volume-conversion':'gas'})[m.id]??m.id);
+  }
+  await openMethod('unit-conversion');await page.getByLabel('Invoerwaarde').fill('47');
+  cancelSwitch=true;await page.getByLabel('Conversietype').selectOption('gas');
+  assert.equal(await page.getByLabel('Conversietype').inputValue(),'direct');assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'47');
+  await page.locator('.app-nav-btn[data-screen=start]').click();
+  await page.getByRole('button',{name:/Scenario B · Eenheden|Scenario B Eenheden/}).click();
+  await page.getByRole('heading',{name:'Scenario B',exact:true}).waitFor();
+  const recentRow=page.getByRole('heading',{name:'Scenario B',exact:true}).locator('..');
+  assert.equal(await recentRow.locator('details[data-snapshot-detail]').getAttribute('open'),'');
+  await recentRow.getByText('Opgeslagen resultaat',{exact:true}).waitFor();
+  assert.deepEqual(await getData(),oldData,'navigation and history read must not mutate vault');
+  for(const width of [320,390,820,1280]){
+   await page.setViewportSize({width,height:844});await page.locator('.app-nav-btn[data-screen=start]').click();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'dashboard overflow '+width);
+   assert.equal(await page.locator('[data-category-id]').count(),7);
+  }
+  for(const [id,title] of [['unit-conversion','Omzetting via SI'],['B02-mix-mass','Mengen van ingaande stromen'],['F03','Drukverlies over een recht leidingdeel'],['T01','Ideale gaswet: één homogene gasfase'],['S01','Ligging en spreiding van waarnemingen']]){
+   await openMethod(id);await page.getByRole('img',{name:title+'; schematisch, niet op schaal',exact:true}).waitFor();
+  }
+  console.log('PASS: task-first dashboard, 69 exact method routes, cancellation, recent historical detail, read-only navigation, explanatory diagrams and responsive start');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

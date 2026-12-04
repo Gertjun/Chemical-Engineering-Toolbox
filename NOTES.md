@@ -37,3 +37,7 @@ Exacte runtime v0.8.2 bbc1d919516cca928350c4bbeb67b14550f8bdcb onafhankelijk gro
 ET-D12: resterende geplande fysieke testproeven niet uitvoeren, bevindingen bij eigen gebruik vastleggen. P8-08A Chrome pre-update 7/7 PASS behouden; overige proeven niet uitgevoerd. Exacte runtime v0.8.2 en CI 47341234654 ongewijzigd. Alleen documentatie; geen merge, publicatie, instellingenwijziging, verwijdering of fase 9.
 
 Releasevoorbereiding: v0.8.2 runtime onveranderd; release-allowlist, packager, twee verpakkingsregressies en uitsluitend handmatige Pages-workflow toegevoegd; geen publicatie of instellingenwijziging. ET-D13 voorstel. CI vereist.
+
+ET-D14 ontwerpvoorbereiding op nieuwe feature/phase-8-5-ux vanaf gepubliceerde main. Broninspectie UI, Core-contract en Template-standaard, 12 bevindingen, 7 WPs/16 AC, eigen SVG-wires en beperkt HTML-prototype. Documentatie-only. Geen native browsermeting, runtime, nieuwe versie, merge, publicatie of fase 9.
+
+UX eerste implementatie v0.9.0: behoud Core/snapshots/registry; 72 runtimefiles, aangepaste browsernavigatie zonder oude wetenschappelijke assertions te schrappen, aanvullende catalogus/routeproeven. CI vereist. Native/upgrade/performance nog open; geen merge/publicatie.

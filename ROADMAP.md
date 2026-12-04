@@ -13,3 +13,8 @@ Gewichten zijn relatieve inspanningsramingen, geen uren of budget; totaal 100. E
 | 8 werkruimte & basisrelease | 10 | 8.1 W01–02 en versies (3); 8.2 W03–04 (3); 8.3 offline/sync/herstel/praktijk (3); 8.4 release review (1) | immutable snapshots, no silent overwrite, export/reproduceerbaarheid; onafhankelijke CI en fysieke iPhone/iPad/Windows acceptatie; publicatie alleen akkoord |
 | 9 geavanceerd (voorwaardelijk) | 6 | 9.1 IF97/H07/T08 (2); 9.2 F07/F08 (1); 9.3 T02/T05/T06 en uitgebreid T04/T07 (2); 9.4 S03 (1) | per methode afzonderlijke scope, rechten, externe benchmarks en acceptatie; X03 backlog; gewicht en haalbaarheid herijken vóór start |
 Fase 9 gewicht is reservering, geen belofte dat alle complexe modules in 6% haalbaar zijn. Splits/herweeg na brononderzoek met opdrachtgever; basisrelease = fase 0–8 (94% van huidige programmaraming). Werkruimtecontract vroeg ontwerpen, minimale snapshots vóór eerste opslag; eerst tijdelijke rekensessies. Geen generieke Core wijziging zonder centrale beoordeling.
+
+## Voorgestelde herijking ET-D14 — fase 8.5 vóór fase 9
+Oorspronkelijke 100 eenheden blijven historisch; 94 geaccepteerd (fase 0–8), v0.8.2 gepubliceerd. Voeg 15 eenheden toe (nieuwe noemer 115), [WP8.5.1–7 en criteria](docs/phase-8-5/PLAN.md). Fase 8.5 eerst, fase 9 nog voorwaardelijk en later herwegen. Na akkoord 94/115=81,7% oorspronkelijke geaccepteerde scope, ontwerpdeel WP8.5.1 na acceptatie +2/115. Geen wijziging formele baseline vóór ET-D14-acceptatie, geen herroeping bestaande acceptatie.
+
+ET-D14 formeel geaccepteerd op 4e5d9f3987cefaebade07cb0beee5931a6d97700, PR #2 commentaar 7414672318. Nieuwe baseline 115, 96 geaccepteerde eenheden (83,5%), fase 8.5 ontwerp 2/15. Fase 9 blijft voorwaardelijk.

@@ -1,6 +1,6 @@
 # Chemical Engineering Toolbox
 
-Frameworkloze offline-first technische werkruimte voor chemische technologie. Ontwikkelkandidaat 0.8.2, Core v1.8.0. Fase 0–7 en WP8.1–8.2 formeel geaccepteerd (90%); technisch bewijs WP8.3 geaccepteerd, resterende geplande fysieke tests overgeslagen op opdrachtgeverbesluit ET-D12; releasebeoordeling voorbereid voor expliciete acceptatie (ET-D12 restbeperking). 69 methoden geaccepteerd. Schema 2 met migratie lege schema 1. Zie [fase 8](docs/phase-8/PROGRESS.md) en [contract](docs/phase-8/WORKSPACE.md). Fase 7 CI 47337982516 groen op ee825afc159038fc1b7152e00c6b9cf308aced27.
+Frameworkloze offline-first technische werkruimte voor chemische technologie. Basisrelease [v0.8.2](https://github.com/Gertjun/Chemical-Engineering-Toolbox/releases/tag/v0.8.2) gepubliceerd, Core v1.8.0. Fase 0–8 formeel geaccepteerd (94% oorspronkelijke baseline), inclusief ET-D12/13 beperkingen. [Definitief releasebewijs](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7414138697). 69 methoden geaccepteerd. Schema 2 met migratie lege schema 1. Zie [fase 8](docs/phase-8/PROGRESS.md) en [contract](docs/phase-8/WORKSPACE.md). Fase 7 CI 47337982516 groen op ee825afc159038fc1b7152e00c6b9cf308aced27.
 
 ## Documentatie
 - [Fase 0 ontwerp en architectuur](docs/phase-0/ARCHITECTURE.md), [modulecatalogus](docs/phase-0/MODULES.md), [validatiebeleid](docs/phase-0/VALIDATION.md), [acceptatie](docs/phase-0/PROGRESS.md)
@@ -11,4 +11,7 @@ App-identiteit `chemical-engineering-toolbox`, eigen SyncData-pad. Gebruik geen 
 
 Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of definitieve installatievrijgave. Geen merge, release of repository-instellingen zonder expliciete toestemming.
 
-Releasevoorstel v0.8.2 (eerste basisrelease, geen nieuwe runtimeversie): [eindbeoordeling](docs/phase-8/RELEASE-FINAL.md). Handmatige Pages-workflow en 71-bestanden-allowlist, geen automatische publicatie. CI op verpakkingskandidaat vereist; geen Pages, merge of tag uitgevoerd.
+[Live applicatie](https://gertjun.github.io/Chemical-Engineering-Toolbox/). Main/tag 9688264ba21b0af82a8d0689fb88a1050bbd0c79, CI 47348641305, deployment 47349554018, live smoke 4/4 gerapporteerd. Directe onafhankelijke live-bytevergelijking niet uitgevoerd.
+
+## Fase 8.5 — ET-D14 geaccepteerd
+[UX-audit](docs/phase-8-5/AUDIT.md), [ontwerp](docs/phase-8-5/DESIGN.md), [plan/criteria](docs/phase-8-5/PLAN.md), [illustraties](docs/phase-8-5/illustrations/README.md), [voortgang](docs/phase-8-5/PROGRESS.md). ET-D14 en WP8.5.1 geaccepteerd (PR #2 commentaar 7414672318). Nieuwe baseline 115 eenheden, 96/115 formeel (83,5%). Ontwikkelkandidaat 0.9.2: taakgericht Start, exacte methodezoekfunctie, één calculator, compacte werkruimte en moduleglyphs. 0.9.0 CI 47357621843 groen (98/98 Node, 69 exacte routes, offline); 0.9.1 extra schema's en bron-/contrastverbeteringen met vergelijkende browserproeven en upgrade. 0.9.1 CI 47358557845 groen, upgrade en contrast geslaagd; 4/16 prestatieafwijkingen >10% bij lege werkruimte (0,2–0,65 ms). 0.9.2 vereenvoudigt lege weergave en herhaalt dezelfde benchmark. Exacte eind-CI vereist; fysieke UX-proeven open. Gepubliceerde versie blijft 0.8.2; fase 9 niet gestart.
