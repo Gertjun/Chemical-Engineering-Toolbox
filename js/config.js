@@ -1,27 +1,29 @@
-import { validatePayload } from './items.js';
+import { validatePayload, reconcilePayload, APP_ID } from './domain/workspace.js';
 
 // =============================================================
 //  App-configuratie — PAS DIT AAN PER APP
 // =============================================================
 export const APP = {
-  name: 'Mijn App',
+  name: 'Chemical Engineering Toolbox',
 
   // Semver. Bij ELKE release ook VERSION in sw.js gelijk ophogen,
   // anders krijgen geïnstalleerde apps de update niet.
-  version: '1.6.1',
+  version: '0.8.2',
   syncDetails: true,
   validatePayload,
-  coreVersion: '1.6.0',
+  reconcilePayload,
+  restoreMode: 'merge',
+  coreVersion: '1.8.0',
 
   // UNIEK PER APP. Alle GitHub Pages-sites onder <gebruiker>.github.io
   // delen dezelfde origin en dus dezelfde localStorage. Zonder unieke
   // prefix overschrijven apps elkaars gegevens. Nooit meer wijzigen
   // nadat de app in gebruik is (anders is de lokale kluis "weg").
-  storagePrefix: 'mijn-app',
+  storagePrefix: APP_ID,
 
   // Standaardlocatie van het versleutelde kluisbestand in je PRIVATE data-repo.
   // Tip: één data-repo voor al je apps, met per app een eigen map.
-  defaultDataPath: 'workspaces/mijn-app/pwa-core-v1/vault.json',
+  defaultDataPath: 'workspaces/chemical-engineering-toolbox/pwa-core-v1/vault.json',
   defaultBranch: 'main',
 
   // Standaardtijd voor automatisch vergrendelen (minuten inactiviteit of op de

@@ -1,5 +1,56 @@
 # Changelog
 
+## 0.8.2 — werkruimte technische kandidaat
+- Scenariovergelijking controleert ook opgeslagen unitdefinities; extra browserregressies voor multirow templates, favorieten, statistische snapshots, CSV-export en verwijderen.
+
+## 0.8.1 — werkruimte kandidaat
+- Identieke blur/change behoudt opslagpaneel; historische weergave, unitdefinities en geaccepteerd methode-archief opgenomen. Revisierelaties extra gevalideerd. Geen wijziging pure rekenfuncties.
+
+## 0.8.0 — werkruimte kandidaat (niet gepubliceerd)
+- Expliciete versleutelde opslag van snapshots, projecten, notities, revisies, templates, favorieten, scenariovergelijking, JSON/CSV-export; schema 2, migratie leeg schema 1. 69 methoden accepted. Core ongewijzigd.
+
+## 0.7.0 — fase 7 kandidaat (niet gepubliceerd)
+- CSV/handmatige import, beschrijvende statistiek, lineaire regressie/interpolatie, GUM-propagatie, I-MR/X̄-R, Cp/Cpk onder stabiliteitspoorten. Lokale grafieken en tijdelijke gegevens; fase 6 accepted. Geen Core/schemawijziging.
+
+## 0.6.1 — fase 6 eindkandidaat
+- Numeriek stabielere vrije ruimte van bijna volle tanks, extra kleine-segmentreferenties en Antoine-eenheidsbasischecks; aanvullende browserproeven T03/T04.
+
+## 0.6.0 — fase 6 kandidaat (niet gepubliceerd)
+- Ideale gaswet, Antoine, gebruikersstofwaarden, vochtige lucht; tankniveau, capaciteit, mengen, filtratie, bezinking, eenvoudige inverse dimensionering, hydrostatica, energie en dimensieloze getallen. 18 varianten; fase 5 accepted. Geen stofdatabank, Core/schemawijziging.
+
+## 0.5.1 — fase 5 eindkandidaat
+- Gelijk- en tegenstroomschema schakelen mee; NTU-rating versus LMTD, aanvullende onafhankelijke referenties en offline browserproeven. Rekenfuncties ongewijzigd.
+
+## 0.5.0 — fase 5 kandidaat (niet gepubliceerd)
+- H01–H06 (15 varianten): geleiding, convectie, straling, LMTD, overall U, NTU, isolatie en batch/lumped tijden. Eigen tegenstroomschema, onafhankelijke referenties. Fase 4 methodestatus accepted; geen Core/schemawijziging.
+
+## 0.4.1 — fase 4 eindkandidaat
+- NPSHa-schema, nauwkeuriger bronverwijzingen en aanvullende browserregressies F04/F05 en offline SVG; rekenfuncties ongewijzigd.
+
+## 0.4.0 — fase 4 kandidaat (niet gepubliceerd)
+- F01–F06 met 10 varianten, Darcy/Colebrook, leidingtraject, diameter, pompvermogen en NPSHa; gemeenschappelijke form/adapter; fase 3 methodestatus accepted. F07/F08 blijven fase 9.
+
+## 0.3.1 — fase 3 eindkandidaat
+- B01 berekent per component onbekende uitstroom of accumulatie; B07 eigen offline stroomschema; extra browserproeven B05/B09 en regressie.
+
+## 0.3.0 — fase 3 kandidaat (niet gepubliceerd)
+- B01–B09, centrale SI-normalisatie en validatie van 15 balansvarianten, expliciete diagnose en brondossier; geen opgeslagen berekeningen of stofdata. Fase-2-methoden technisch geaccepteerd.
+
+## 0.2.2 — fase 2 eindkandidaat
+- Onafhankelijke statische referentie voor elk unit-ID, fysieke samenstellingsgrenzen, extra responsive gas- en lockregressies.
+
+## 0.2.1 — fase 2 kandidaat
+- Expliciete toegankelijke veldlabels, numerieke subnormaalgrens, extra regressie; eerste CI 26/26 Node, browserlabel faalde; eind-CI vereist.
+
+## 0.2.0 — fase 2 kandidaat (niet gepubliceerd)
+- Centrale SI-dimensies, eenhedenregister en contextuele conversies inclusief absolute/relatieve druk en gasvolumes; voorlopige calculator, bronregister en referentietests. Geen opslag van berekeningen. Methodestatus implemented tot formele acceptatie.
+
+## 0.1.1 — fase 1 eindkandidaat (niet gepubliceerd)
+- Unieke installatie-iconen en weergavethema's in de Core-instellingen; browsercontrole van iconendecodering en lokaal themabehoud. Geen rekenmethoden.
+
+## 0.1.0 — fase 1 ontwikkelkandidaat (niet gepubliceerd)
+- Toolbox-identiteit, lege app-specifieke kluis, Core v1.8.0, merge-herstel, categoriezoeker en vier appschermen plus Core-instellingen. Geen rekenmethoden, stofdata of productiegegevens. Geërfde templateversies hieronder zijn historie, geen Toolbox-releases. Onafhankelijke CI vereist.
+
 ## 1.6.1 — ontwikkelkandidaat (niet gepubliceerd)
 - Officiële Core 1.6.0, domeinmodule voor de demo, thema's, grafiekvergroting en synchronisatiedetails.
 - Demo-validator weigert vreemde domeingegevens zonder items; ondersteunde lege legacyvormen en onbekende velden bij geldige items behouden. Versleutelde regressies voor herstel en synchronisatie toegevoegd (CI #38 groen). Service worker weigert ook aanvragen buiten eigen app-pad vóór cachelookup.

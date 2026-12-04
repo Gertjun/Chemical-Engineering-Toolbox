@@ -1,38 +1,31 @@
-/* =============================================================
-   App-specifieke stijl — PAS DIT AAN PER APP
-   ============================================================= */
+/* App-eigen styling; thema en navigatie blijven Core-eigendom. */
+.toolbox-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap:0.75rem; }
+.toolbox-panel { border:1px solid currentColor; border-radius:0.75rem; padding:1rem; min-width:0; overflow-wrap:anywhere; }
+.toolbox-panel h2 { font-size:1.05rem; margin:0 0 0.6rem; }
+.toolbox-panel p { margin:0.5rem 0; }
+.toolbox-status { font-weight:600; font-size:0.875rem; }
+#app-root { display:grid; gap:0.75rem; min-width:0; }
+#app-root h1 { font-size:1.4rem; overflow-wrap:anywhere; margin:0; }
+#app-root > h2 { font-size:1.1rem; margin:0; }
 
-/* Accentkleur. Wordt ingesteld door de workflow "Nieuwe app instellen"
-   (tools/setup.mjs); handmatig wijzigen mag ook (dan ook theme_color in
-   manifest.webmanifest aanpassen). */
-/* @accent-start */
-:root {
-  --accent: #2563eb;
-  --accent-contrast: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --accent: #5b8cff; --accent-contrast: #0b0d12; }
-}
-/* @accent-end */
+.unit-result {font-size:clamp(1.3rem,4vw,2rem);font-weight:700;overflow-wrap:anywhere;display:block;font-variant-numeric:tabular-nums;}
+#app-root fieldset {min-width:0;max-width:100%;border:1px solid currentColor;border-radius:.5rem;padding:.75rem;}
+#app-root select {max-width:100%;min-width:0;}
 
-/* Demo: invoerregel bovenaan */
-.add-form {
-  display: flex;
-  gap: 8px;
-  padding: 8px;
-}
-.add-form input { border-color: transparent; background: transparent; }
-.add-form input:focus-visible { outline: 2px solid var(--accent-text, var(--accent)); outline-offset: 2px; }
+#app-root fieldset fieldset { margin:0; }
+#app-root fieldset legend { overflow-wrap:anywhere; max-width:100%; }
+#app-root output { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
 
-.list-item.is-done .check span { color: var(--muted); text-decoration: line-through; }
+.balance-diagram {margin:0;min-width:0;}
+.balance-diagram img {display:block;width:100%;height:auto;max-width:800px;}
+.balance-diagram figcaption {font-size:.875rem;overflow-wrap:anywhere;}
 
-/* Demo. De grafiek gebruikt de semantische kleuren uit het Core-contract. */
-.demo-bar-open { fill: var(--pwa-chart-primary, var(--accent)); }
-.demo-bar-positive { fill: var(--pwa-chart-positive, var(--ok)); }
-.add-form .field { flex: 1 1 12rem; }
-.list-item { flex-wrap: wrap; overflow-wrap: anywhere; }
-.list-item .check { min-width: 0; }
-@media (max-width: 480px) {
-  .add-form { flex-wrap: wrap; }
-  .add-form > .btn { width: 100%; }
-}
+.statistics-table {max-width:100%;overflow:auto;}
+.statistics-table table {border-collapse:collapse;min-width:100%;}
+.statistics-table th,.statistics-table td {padding:.4rem;border-bottom:1px solid currentColor;text-align:left;overflow-wrap:anywhere;max-width:12rem;}
+.statistics-figure {margin:0;min-width:0;}
+.statistics-chart {display:block;width:100%;height:auto;max-width:900px;}
+.statistics-figure figcaption {font-size:.875rem;overflow-wrap:anywhere;}
+
+.snapshot-data {white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;max-width:100%;font-size:.875rem;}
+.workspace-comparison {width:100%;height:auto;max-width:650px;display:block;}

@@ -3,3 +3,37 @@
 De actuele stand staat in README.md; besluiten in DECISIONS.md en versiehistorie in CHANGELOG.md.
 
 Bijgewerkt: 25 november 2026. Kandidaat 1.6.0 gebruikt PWA-Core 1.4.0 met formele pin, offline-precache, nieuwe QR-koppeling en CI-validatie. Automatische en fysieke acceptatie zijn nog vereist. Automatische distributie van toekomstige Core-releases blijft afzonderlijk werk.
+
+## 4 december 2026 – Toolbox fase 0
+Ontwerpbranch feature/phase-0-design met inventarisatie, architectuur, bronnen, validatie, risico's, roadmap en conceptillustraties. Zie docs/phase-0/PROGRESS.md. Uitsluitend documentatie; geen runtime, appversie of Core-pin gewijzigd. Review open.
+
+## Fase 1
+Fase 0 formeel geaccepteerd. Zie docs/phase-1/PROGRESS.md voor kandidaat en open punten. Fase 1 blijft op de integratiebranch van de geaccepteerde fase 0; geen merge of publicatie.
+
+## Fase 2
+Fase 1 formeel geaccepteerd op 0f8fbc6d152f1798473be3ac2110cea95cb4a248. Zie docs/phase-2/PROGRESS.md. Core-pin en dataschema ongewijzigd; alleen tijdelijke berekeningen. Geen merge of publicatie.
+
+## Fase 3
+Fase 2 geaccepteerd op 4521f55eabe023c8c089599e9e0bd6c7557cac96; drie methodenstatussen accepted. B01–B09 in fase 3, zie docs/phase-3/PROGRESS.md. Behoud integratiebranch zonder merge. Geen Core- of schemawijziging.
+
+## Fase 4
+Fase 3 geaccepteerd op c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb; 15 balansvarianten accepted. F01–F06 kandidaat; zie docs/phase-4/PROGRESS.md. Behoud integratiebranch zonder merge. Geen Core- of schemawijziging.
+
+## Fase 5
+Fase 4 geaccepteerd op 2a5a27cac7ef70796612497bbce9bcad8317ba6d; tien stromingsvarianten accepted. H01–H06 kandidaat; zie docs/phase-5/PROGRESS.md. Behoud integratiebranch zonder merge. Geen Core- of schemawijziging.
+
+## Fase 6
+Fase 5 geaccepteerd op 87882186c9c424587da51a274ad45cdf8d2ab258; 15 warmtevarianten accepted. T01/T03/T04/T07 en E01–06/X01–02 kandidaat. Geen Core- of schemawijziging; geen merge/publicatie.
+
+## Fase 7
+Fase 6 geaccepteerd op b31298cf9e7670d7b37da4d44ff4cbe08f87645c; 18 thermo/equipment varianten accepted. S01/S02/S04–07 kandidaat. Geen Core- of schemawijziging; geen merge/publicatie.
+
+## Fase 8
+Fase 7 geaccepteerd op ee825afc159038fc1b7152e00c6b9cf308aced27; acht statistiekvarianten accepted. Schema 2 introduceert expliciete immutable records en migratie lege schema 1; geen productiegegevens of Core wijziging. Geen merge/publicatie.
+
+## Fase 8 – deelacceptatie en praktijkvoorbereiding
+Exacte runtime v0.8.2 bbc1d919516cca928350c4bbeb67b14550f8bdcb onafhankelijk groen (47341234654); WP8.1/8.2 en technisch bewijs WP8.3 geaccepteerd. 90/100 formeel. Alleen documentatie: correctie CI-verwijzing README, testdraaiboek, bewijsregistratie en releasechecklist. Geen wijziging runtime, schema, app/cacheversie, tests, CI of Core; geen fysieke test of preview uitgevoerd. Private repo en Pages uit bij controle. Geen productiegegevens, publicatie of instellingenwijzigingen.
+
+ET-D12: resterende geplande fysieke testproeven niet uitvoeren, bevindingen bij eigen gebruik vastleggen. P8-08A Chrome pre-update 7/7 PASS behouden; overige proeven niet uitgevoerd. Exacte runtime v0.8.2 en CI 47341234654 ongewijzigd. Alleen documentatie; geen merge, publicatie, instellingenwijziging, verwijdering of fase 9.
+
+Releasevoorbereiding: v0.8.2 runtime onveranderd; release-allowlist, packager, twee verpakkingsregressies en uitsluitend handmatige Pages-workflow toegevoegd; geen publicatie of instellingenwijziging. ET-D13 voorstel. CI vereist.

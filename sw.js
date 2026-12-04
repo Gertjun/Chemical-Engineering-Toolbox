@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '1.6.1';
+const VERSION = '0.8.2';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -21,7 +21,42 @@ const PRECACHE = [
   './js/main.js',
   './js/config.js',
   './js/app.js',
-  './js/items.js',
+  './js/domain/workspace.js',
+  './js/domain/snapshots.js',
+  './js/ui/workspace.js',
+  './js/engineering/registry.js',
+  './js/engineering/units/quantities.js',
+  './js/engineering/units/registry.js',
+  './js/engineering/units/context.js',
+  './js/engineering/units/methods.js',
+  './js/ui/units.js',
+  './js/engineering/modules/balances/calculations.js',
+  './js/engineering/modules/balances/methods.js',
+  './js/ui/balances.js',
+  './js/engineering/method-adapter.js',
+  './js/ui/method-form.js',
+  './js/engineering/modules/flow/calculations.js',
+  './js/engineering/modules/flow/methods.js',
+  './js/ui/flow.js',
+  './js/engineering/modules/heat/calculations.js',
+  './js/engineering/modules/heat/methods.js',
+  './js/ui/heat.js',
+  './js/engineering/modules/thermo/calculations.js',
+  './js/engineering/modules/thermo/methods.js',
+  './js/engineering/modules/equipment/calculations.js',
+  './js/engineering/modules/equipment/methods.js',
+  './js/ui/thermo.js',
+  './js/ui/equipment.js',
+  './js/engineering/modules/statistics/csv.js',
+  './js/engineering/modules/statistics/calculations.js',
+  './js/engineering/modules/statistics/methods.js',
+  './js/ui/statistics.js',
+  './assets/diagrams/e01-tank-level.svg',
+  './assets/diagrams/h02-counterflow.svg',
+  './assets/diagrams/h02-parallel.svg',
+  './assets/diagrams/f06-npsh.svg',
+  './assets/diagrams/b07-recycle.svg',
+  './icons/toolbox.svg',
   './js/core/shell.js',
   './js/core/vault.js',
   './js/core/crypto.js',

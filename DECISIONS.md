@@ -47,3 +47,29 @@ Besluiten die een volgende sessie moet kennen. Oude besluiten pas je niet aan; e
 ### D12 – Template met officiële Core-pin (25 nov 2026)
 - Nieuwe apps erven de ongewijzigde Core v1.4.0-release, het manifest, lockbestand en CI-controles. De setup wijzigt alleen app-eigen bestanden en gebruikt voor nieuwe apps `workspaces/<app-id>/pwa-core-v1/vault.json`. Bestaande apps houden hun eigen pad.
 - PAIR-3 overdraagt volledige toegang zonder PIN of wachtwoord. Alleen gebruiken op eigen apparaten; oudere codes en handmatige koppeling behouden. Geen automatische merge.
+
+## Chemical Engineering Toolbox – 4 december 2026
+De geërfde besluiten blijven als historie behouden. App-specifieke voorstellen ET-D01–ET-D10 zijn geregistreerd in [fase-0 ontwerpbesluiten](docs/phase-0/DECISIONS.md); nog niet geaccepteerd. Geen runtime- of Corewijzigingen in deze fase.
+
+ET-D01–ET-D10 formeel geaccepteerd op a2167d6d17226b658fafffd0d1d1d582a456021f; zie acceptatiecommentaar PR #1. Geen wijzigingen aan de criteria.
+
+Fase 2 formeel geaccepteerd op 4521f55eabe023c8c089599e9e0bd6c7557cac96; methodestatus accepted voor drie bestaande unit-methoden. Fase 3 uitvoeringsscope B01–B09 conform [methodedossier](docs/phase-3/BALANCES.md). Geen nieuwe criteria of algemene solverclaim.
+
+Fase 3 formeel geaccepteerd op c62049b4fb1bbe2a9c71ab1a8c509b6829b5f3fb. Fase 4 F01–F06 volgens FLOW.md; overgang expliciet onbepaald, geen NPSHr of pompselectie. F07/F08 uitgesteld conform roadmap.
+
+Fase 4 formeel geaccepteerd op 2a5a27cac7ef70796612497bbce9bcad8317ba6d. Fase 5 H01–H06 volgens HEAT.md; lokale temperatuurpinch geweigerd, expliciete oppervlaktebasis en Biot-poort. H07 blijft fase 9.
+
+Fase 5 formeel geaccepteerd op 87882186c9c424587da51a274ad45cdf8d2ab258. Fase 6 basisscope conform METHODS.md; T04 gebruikerswaarden, T07 beperkte ideaal-luchtbasis en E06 uitsluitend inverses, geen veiligheidskritische dimensionering. Uitgebreide modellen fase 9.
+
+Fase 6 formeel geaccepteerd op b31298cf9e7670d7b37da4d44ff4cbe08f87645c. Fase 7 basisscope conform STATISTICS.md; ontbrekende geselecteerde waarden blokkeren, geen extrapolatie, correlatiematrix verplicht voor gecorreleerd model, Cp/Cpk alleen na stabiliteitspoorten. S03 blijft fase 9. Importlimieten 10.000 rijen, 5 MB en 32 kolommen voorlopig; geen opslag of export in deze fase.
+
+Fase 7 formeel geaccepteerd op ee825afc159038fc1b7152e00c6b9cf308aced27. Fase 8 uitvoering ET-D04/D09: schema 2 migratie lege schema 1, append-only snapshots en notities, tombstones nooit hergebruiken, afwijkend gelijk ID blokkeert merge (quarantaine op transactieniveau), expliciete opslag via Core, conservatief budget 750 kB domein/200 kB snapshot; geen verlies door automatische opruiming. JSON authoritative, CSV platte weergave met injectiebescherming. Geen stille herberekening, geen publicatie vóór fysieke acceptatie.
+
+## Deelacceptatie fase 8 – 4 december 2026
+WP8.1–8.2 en uitgevoerd technisch bewijs WP8.3 formeel geaccepteerd op bbc1d919516cca928350c4bbeb67b14550f8bdcb ([acceptatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7412689208)); volledig afgeronde WP's 90/100. Fysieke P8-01–08, WP8.4 en fase-8-eindacceptatie open. Voorbereiding testomgeving geautoriseerd; voorstel ET-D11 (nog niet geaccepteerd): tijdelijke private HTTPS-preview met exact gepinde runtime en afzonderlijke disposable private testrepo/token, geen productie SyncData; stop als authenticatie/PWA/passkey niet werkt. Geen publieke preview, Pages, settings, merge, tag/release of fase 9 zonder afzonderlijke toestemming. Zie PRACTICE-RUNBOOK.md en RELEASE-REVIEW.md.
+
+## ET-D11 en ET-D12 – praktijkroute
+[ET-D11](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7412936935) geaccepteerd; opdrachtgever heeft private Codespace en afzonderlijke private PracticeData-repo aangemaakt. [P8-08A](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7413223759) Windows Chrome v0.8.1 7/7 PASS volgens opdrachtgever, uitsluitend pre-update referentie. [ET-D12](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7413257958): resterende geplande praktijktests overslaan; bevindingen bij eigen gebruik terugmelden. P8-01–08 niet volledig afgetekend; geen fictieve PASS. Geen wijziging wetenschappelijke criteria of beveiligingsvoorwaarden. Voor release is afzonderlijke expliciete acceptatie van restbeperking en toestemming voor merge, tag/release, Pages en instellingen vereist. Fase 9 niet gestart.
+
+## ET-D13 — publicatiescope (voorstel, nog niet geaccepteerd)
+Eerste basisrelease v0.8.2 met exact de reeds geaccepteerde runtime. Private repository behouden; publieke Pages-site uitsluitend 71 runtimebestanden, exact geverifieerde Git-blob-ID's. Geen tests, docs, benchmarkdatasets, ontwikkeltools of workflow in site. Handmatige workflow op main met expliciete bevestiging en SHA; Pages-instelling/tag/merge en openbare distributie vereisen apart opdrachtgeverakkoord. Geen nieuwe algemene open-sourcelicentie verondersteld. ET-D12 fysieke restbeperkingen expliciet accepteren. Zie RELEASE-FINAL.md.
