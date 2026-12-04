@@ -198,12 +198,33 @@ try{
   await ef('Vloeistofvolume','13');await ec.click();await page.locator('[data-equipment-error]').waitFor();assert.equal(await page.locator('[data-equipment-output]').count(),0);
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'equipment overflow '+width);}
   await page.setViewportSize({width:320,height:640});
+  const sp=page.getByRole('region',{name:'Statistiekcalculator'}),sm=sp.getByLabel('Statistiekmethode'),sc=sp.getByRole('button',{name:'Analyseer procesdata',exact:true});
+  const sd=sp.getByLabel('Gegevens plakken of handmatig invoeren'),previewStats=sp.getByRole('button',{name:'Controleer gegevensvoorbeeld',exact:true});
+  const confirmStats=()=>sp.getByRole('checkbox',{name:'Bevestig eenheden, volgorde en vermelde modelaannames.'}).check();
+  await sm.selectOption('S01');await sd.fill('1\n2\n3');
+  await sc.click();await sp.locator('[data-stat-error]').waitFor();
+  await previewStats.click();await sp.locator('[data-stat-preview]').waitFor();await confirmStats();await sc.click();
+  await sp.locator('[data-stat-output=mean]').filter({hasText:'2 1'}).waitFor();
+  await sp.locator('[data-stat-output=variance]').filter({hasText:'1 (1)²'}).waitFor();
+  await sd.fill('1\n\n3');await previewStats.click();await confirmStats();await sc.click();await sp.locator('[data-stat-error]').waitFor();assert.equal(await sp.locator('[data-stat-output]').count(),0);
+  await sm.selectOption('S02-linear');await sd.fill('0;1\n1;3\n2;5');await previewStats.click();
+  await sp.getByLabel('Doelwaarde X (gekozen X-eenheid)').fill('1,5');await confirmStats();await sc.click();
+  await sp.locator('[data-stat-output=prediction]').filter({hasText:'4 1'}).waitFor();await sp.locator('svg.statistics-chart').waitFor();
+  await sp.getByLabel('Doelwaarde X (gekozen X-eenheid)').fill('3');await confirmStats();await sc.click();await sp.locator('[data-stat-error]').waitFor();
+  await sm.selectOption('S04');await sd.fill('kg;3;1\nkg;4;1');await previewStats.click();
+  await sp.getByLabel('SI-uitvoereenheid onzekerheid').selectOption('kg');await sp.getByLabel('Bron en modelbeschrijving').fill('Synthetische referentie');
+  await confirmStats();await sc.click();await sp.locator('[data-stat-output=uc]').filter({hasText:'5 kg'}).waitFor();
+  await sp.getByLabel('Correlatiemodel').selectOption('correlated');await sp.getByLabel('Volledige correlatiematrix zonder kopregel').fill('1;1\n1;1');await confirmStats();await sc.click();await sp.locator('[data-stat-output=uc]').filter({hasText:'7 kg'}).waitFor();
+  await sm.selectOption('S06-imr');await sd.fill('0\n1\n0\n-1\n0\n10');await previewStats.click();await sp.getByLabel('Aantal eerste baselinepunten/subgroepen').fill('5');await confirmStats();await sc.click();
+  await sp.locator('[data-stat-output=signals]').filter({hasText:'2'}).waitFor();assert.equal(await sp.locator('svg.statistics-chart').count(),2);
+  for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'statistics overflow '+width);}
+  await page.setViewportSize({width:320,height:640});
   const search=page.getByRole('searchbox',{name:'Zoek rekenmodules'});
   await search.fill('statistiek');await page.getByText('Procesdata en statistiek',{exact:true}).waitFor();
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
   await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 43 vrijgegeven methoden.').waitFor();
+  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 61 vrijgegeven methoden.').waitFor();
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
@@ -225,7 +246,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.6.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.7.0')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -273,6 +294,15 @@ try{
   for(const [label,value] of [['Dynamische viscositeit','1'],['Positief drukverschil','100'],['Specifieke koekweerstand (m/kg)','10000000000'],['Droge koekmassa per filtraatvolume (kg/m³)','10'],['Mediumweerstand (1/m)','10000000000'],['Bron en geldigheid parameters','Synthetische fixture'],['Filtraatvolume','2'],['Beschikbare filtratietijd','600']])await ef(label,value);
   await ep.getByLabel('Eenheid Beschikbare filtratietijd',{exact:true}).selectOption('s');
   await econfirm();await ec.click();await page.locator('[data-equipment-output=area]').filter({hasText:'2 m²'}).waitFor();
+  await sp.getByLabel('Statistiekmethode').selectOption('S05');
+  await sp.getByLabel('CSV-bestand (lokaal)').setInputFiles({name:'synthetic.csv',mimeType:'text/csv',buffer:Buffer.from(Array.from({length:104},(_,i)=>[-1,0,1,0][i%4]).join('\n'))});
+  await page.waitForFunction(()=>document.querySelector('[aria-label="Gegevens plakken of handmatig invoeren"]').value.split('\n').length===104);
+  await previewStats.click();await sp.getByLabel('Aantal eerste baselinepunten/subgroepen').fill('104');
+  await sp.getByLabel('LSL (gekozen X-eenheid)').fill('-3');await sp.getByLabel('USL (gekozen X-eenheid)').fill('3');
+  await sp.getByLabel('Referentie onafhankelijke stabiliteitsbeoordeling').fill('Synthetische poortproef, geen echte procesclaim');
+  await confirmStats();await sc.click();await sp.locator('[data-stat-error]').waitFor();
+  await sp.getByRole('checkbox',{name:'Onafhankelijke stabiliteits-, normaliteits- en onafhankelijkheidsbeoordeling uitgevoerd.'}).check();
+  await sc.click();await sp.locator('[data-stat-output=cp]').filter({hasText:'1,128'}).waitFor();
   await page.locator('#btn-lock').click();
   await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();
@@ -281,7 +311,7 @@ try{
   await page.getByLabel('Invoerwaarde').waitFor();
   assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
   assert.equal(await page.locator('[data-unit-result]').count(),0);
-  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);assert.equal(await page.locator('[data-thermo-output]').count(),0);assert.equal(await page.locator('[data-equipment-output]').count(),0);
+  assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);assert.equal(await page.locator('[data-thermo-output]').count(),0);assert.equal(await page.locator('[data-equipment-output]').count(),0);assert.equal(await page.locator('[data-stat-output]').count(),0);assert.equal(await sp.getByLabel('Gegevens plakken of handmatig invoeren').inputValue(),'');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

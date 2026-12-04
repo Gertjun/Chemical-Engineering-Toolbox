@@ -14,7 +14,7 @@ const src={
  PROP:{title:'NIST WebBook Guide',url:'https://webbook.nist.gov/chemistry/guide/'},
  AIR:{title:'ASHRAE Fundamentals 2025 SI ch.1 §5–6',url:'https://handbook.ashrae.org/handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx'}
 };
-const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'thermo',version:c.VERSION,status:'implemented',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields:[...fields,check],outputs,calculate,validationReportId:'phase-6-methods'});
+const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'thermo',version:c.VERSION,status:'accepted',acceptedCommit:'b31298cf9e7670d7b37da4d44ff4cbe08f87645c',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields:[...fields,check],outputs,calculate,validationReportId:'phase-6-methods'});
 const t=(id,label)=>n(id,label,'temperatureAbsolute',['C','K','F']);
 const p=(id,label)=>n(id,label,'pressureAbsolute',['kPaa','bara','Paa','atma']);
 const v=n('volume','Gasvolume','volume',['m3','L','mL','ft3']);

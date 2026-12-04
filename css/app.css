@@ -19,3 +19,10 @@
 .balance-diagram {margin:0;min-width:0;}
 .balance-diagram img {display:block;width:100%;height:auto;max-width:800px;}
 .balance-diagram figcaption {font-size:.875rem;overflow-wrap:anywhere;}
+
+.statistics-table {max-width:100%;overflow:auto;}
+.statistics-table table {border-collapse:collapse;min-width:100%;}
+.statistics-table th,.statistics-table td {padding:.4rem;border-bottom:1px solid currentColor;text-align:left;overflow-wrap:anywhere;max-width:12rem;}
+.statistics-figure {margin:0;min-width:0;}
+.statistics-chart {display:block;width:100%;height:auto;max-width:900px;}
+.statistics-figure figcaption {font-size:.875rem;overflow-wrap:anywhere;}

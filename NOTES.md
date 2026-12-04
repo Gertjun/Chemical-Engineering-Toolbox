@@ -24,3 +24,6 @@ Fase 4 geaccepteerd op 2a5a27cac7ef70796612497bbce9bcad8317ba6d; tien stromingsv
 
 ## Fase 6
 Fase 5 geaccepteerd op 87882186c9c424587da51a274ad45cdf8d2ab258; 15 warmtevarianten accepted. T01/T03/T04/T07 en E01–06/X01–02 kandidaat. Geen Core- of schemawijziging; geen merge/publicatie.
+
+## Fase 7
+Fase 6 geaccepteerd op b31298cf9e7670d7b37da4d44ff4cbe08f87645c; 18 thermo/equipment varianten accepted. S01/S02/S04–07 kandidaat. Geen Core- of schemawijziging; geen merge/publicatie.

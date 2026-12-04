@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0 — fase 7 kandidaat (niet gepubliceerd)
+- CSV/handmatige import, beschrijvende statistiek, lineaire regressie/interpolatie, GUM-propagatie, I-MR/X̄-R, Cp/Cpk onder stabiliteitspoorten. Lokale grafieken en tijdelijke gegevens; fase 6 accepted. Geen Core/schemawijziging.
+
 ## 0.6.1 — fase 6 eindkandidaat
 - Numeriek stabielere vrije ruimte van bijna volle tanks, extra kleine-segmentreferenties en Antoine-eenheidsbasischecks; aanvullende browserproeven T03/T04.
 

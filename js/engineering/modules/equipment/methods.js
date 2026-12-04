@@ -19,7 +19,7 @@ const src={
  DIM:{title:'DSPE Dimensionless numbers',url:'https://www.dspe.nl/knowledge/thermomechanics/chapter-2-in-depth/conduction-in-gasses/dimensionless-numbers/'},
  SH:{title:'Sherwood number review (2024)',url:'https://www.mdpi.com/1996-1073/17/17/4342'}
 };
-const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'equipment',version:c.VERSION,status:'implemented',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields:[...fields,check],outputs,calculate,validationReportId:'phase-6-methods'});
+const def=(id,title,refs,formula,assumptions,fields,outputs,calculate)=>({id,title,category:'equipment',version:c.VERSION,status:'accepted',acceptedCommit:'b31298cf9e7670d7b37da4d44ff4cbe08f87645c',sourceRefs:refs.map(id=>({id,...src[id]})),formula,assumptions,fields:[...fields,check],outputs,calculate,validationReportId:'phase-6-methods'});
 const l=(id,label)=>n(id,label,'length',['m','mm','cm','ft']);
 const v=(id,label)=>n(id,label,'volume',['m3','L','mL']);
 const time=(id,label)=>n(id,label,'time',['h','min','s','d']);

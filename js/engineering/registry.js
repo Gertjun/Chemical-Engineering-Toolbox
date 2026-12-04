@@ -4,6 +4,7 @@ import {FLOW_METHODS} from './modules/flow/methods.js';
 import {HEAT_METHODS} from './modules/heat/methods.js';
 import {THERMO_METHODS} from './modules/thermo/methods.js';
 import {EQUIPMENT_METHODS} from './modules/equipment/methods.js';
+import {STATISTICS_METHODS} from './modules/statistics/methods.js';
 export const CATEGORIES = Object.freeze([
   ['units','Eenheden en conversies','Massa, druk, temperatuur en contextuele conversies'],
   ['balances','Massa- en energiebalansen','Componenten, mengen, reacties en warmte'],
@@ -12,8 +13,8 @@ export const CATEGORIES = Object.freeze([
   ['thermo','Thermodynamica en stofeigenschappen','Gassen, fasegedrag en eigenschappen'],
   ['equipment','Procesapparatuur','Tanks, capaciteit, mengen en scheiden'],
   ['statistics','Procesdata en statistiek','Regressie, meetonzekerheid en SPC'],
-].map(([id,title,description]) => Object.freeze({id,title,description,status:['units','balances','flow','heat'].includes(id)?'accepted':['thermo','equipment'].includes(id)?'implemented':'planned'})));
-export const METHODS = Object.freeze([...UNIT_METHODS,...BALANCE_METHODS,...FLOW_METHODS,...HEAT_METHODS,...THERMO_METHODS,...EQUIPMENT_METHODS]);
+].map(([id,title,description]) => Object.freeze({id,title,description,status:id==='statistics'?'implemented':'accepted'})));
+export const METHODS = Object.freeze([...UNIT_METHODS,...BALANCE_METHODS,...FLOW_METHODS,...HEAT_METHODS,...THERMO_METHODS,...EQUIPMENT_METHODS,...STATISTICS_METHODS]);
 export function listAvailableMethods() {
   return METHODS.filter(method => method.status === 'accepted');
 }
