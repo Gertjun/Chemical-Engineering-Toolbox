@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 — UX ontwikkelkandidaat
+- Vijf methodegerichte schema's naast de bestaande technische diagrammen; referentielinks van eenheden correct ontsloten; expliciete contrastgrenzen voor modulekaarten; lazy historie zonder detached detailrender.
+- Vergelijkende UX-test, thema-/keyboardcheck en echte upgradeproef toegevoegd. Geen publicatie.
+
 ## 0.9.0 — UX ontwikkelkandidaat (niet gepubliceerd)
 - Taakgericht startscherm, aanklikbare modules, zoeken op geaccepteerde methode en directe navigatie.
 - Eén calculator tegelijk; thema-afhankelijke moduleillustraties, responsieve invoer/resultaatindeling.

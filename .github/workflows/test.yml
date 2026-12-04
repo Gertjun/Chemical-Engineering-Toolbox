@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -27,6 +28,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           find js -name '*.js' -print0 | xargs -0 -n 1 node --experimental-default-type=module --check
           node --check tests/foundation-browser.mjs
+          node --check tests/ux-browser.mjs
       - name: Valideer officiële Core-release en precache
         run: |
           node tools/pin.mjs verify
@@ -39,3 +41,6 @@ jobs:
           cp tests/browser-deps/package*.json "$RUNNER_TEMP/pwa-browser/"
           npm ci --prefix "$RUNNER_TEMP/pwa-browser" --ignore-scripts --no-audit --no-fund
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/foundation-browser.mjs
+
+      - name: Vergelijk UX-prestaties, thema's en echte upgrade
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/ux-browser.mjs
