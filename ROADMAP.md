@@ -18,3 +18,7 @@ Fase 9 gewicht is reservering, geen belofte dat alle complexe modules in 6% haal
 Oorspronkelijke 100 eenheden blijven historisch; 94 geaccepteerd (fase 0–8), v0.8.2 gepubliceerd. Voeg 15 eenheden toe (nieuwe noemer 115), [WP8.5.1–7 en criteria](docs/phase-8-5/PLAN.md). Fase 8.5 eerst, fase 9 nog voorwaardelijk en later herwegen. Na akkoord 94/115=81,7% oorspronkelijke geaccepteerde scope, ontwerpdeel WP8.5.1 na acceptatie +2/115. Geen wijziging formele baseline vóór ET-D14-acceptatie, geen herroeping bestaande acceptatie.
 
 ET-D14 formeel geaccepteerd op 4e5d9f3987cefaebade07cb0beee5931a6d97700, PR #2 commentaar 7414672318. Nieuwe baseline 115, 96 geaccepteerde eenheden (83,5%), fase 8.5 ontwerp 2/15. Fase 9 blijft voorwaardelijk.
+
+
+## ET-D16 — herijking fase 9 (voorstel, 4 december 2026)
+Fase 8.5 formeel afgerond 109/115 onder ET-D15, v0.9.2 gepubliceerd (tag V0.9.2). Voorstel vervang 6 reserveringseenheden door 45; totaal 154; na ontwerpacceptatie WP9.0: 112/154=72,7%. Zie [fase9 plan](docs/phase-9/PLAN.md), methode-, bron-, validatie- en risicodossier. Oude baseline blijft tot akkoord. Geen uitvoering zonder expliciete ontwerpacceptatie.
