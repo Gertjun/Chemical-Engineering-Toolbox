@@ -34,7 +34,7 @@ try{
   // export/delete confirmations retain their original individual assertions.
   let cancelSwitch=false;
   page.on('dialog',d=>{if(d.message()==='Niet-bewaarde invoer wissen en een andere berekening openen?'){if(cancelSwitch){cancelSwitch=false;void d.dismiss();}else void d.accept();}});
-  const openMethod=async id=>{await page.locator('[data-screen=start]').click();await page.getByRole('searchbox',{name:'Zoek een berekening'}).fill(id);await page.locator('[data-ux-results] [data-method-id="'+id+'"]').click();await page.locator('.ux-active-calculator').waitFor();};
+  const openMethod=async id=>{await page.locator('.app-nav-btn[data-screen=start]').click();await page.getByRole('searchbox',{name:'Zoek een berekening'}).fill(id);await page.locator('[data-ux-results] [data-method-id="'+id+'"]').click();await page.locator('.ux-active-calculator').waitFor();};
   assert.equal(await page.locator('[data-category-id]').count(),7);
   assert.equal(await page.getByText('Technisch geaccepteerd',{exact:true}).count(),0);
   await page.getByRole('button',{name:'Nieuwe berekening'}).click();
@@ -236,25 +236,25 @@ try{
   await sp.locator('[data-stat-output=signals]').filter({hasText:'2'}).waitFor();assert.equal(await sp.locator('svg.statistics-chart').count(),2);
   for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'statistics overflow '+width);}
   await page.setViewportSize({width:320,height:640});
-  await page.locator('[data-screen=start]').click();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
   const search=page.getByRole('searchbox',{name:'Zoek een berekening'});
   await search.fill('statistiek');assert.equal(await page.locator('[data-ux-results] [data-method-id]').count(),8);
   assert.equal(await page.locator('.ux-calculator').count(),0);
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen berekeningen gevonden.').waitFor();
   await page.getByRole('button',{name:'Wis zoekopdracht'}).click();assert.equal(await page.locator('[data-category-id]').count(),7);
-  await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
   }
   assert.equal(await page.evaluate(async()=>{const v=await import('./js/core/vault.js');const before=v.getData();try{await v.setData({schema:1,items:[]});return false}catch{return v.getData().appId===before.appId}}),true);
-  await page.locator('[data-screen=settings]').click();
+  await page.locator('.app-nav-btn[data-screen=settings]').click();
   await page.locator('[data-page=appearance]').click();
   await page.getByRole('combobox',{name:'Thema'}).selectOption('black');
   assert.equal(await page.locator('html').getAttribute('data-pwa-theme'),'black');
-  await page.locator('[data-screen=start]').click();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
   await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
   const images=await page.evaluate(async()=>{
     const sources=[['icons/icon-192.png',192],['icons/icon-512.png',512],['icons/icon-maskable-512.png',512],['icons/apple-touch-icon.png',180],['icons/favicon-32.png',32]];
@@ -449,7 +449,7 @@ try{
   await openMethod('unit-conversion');await page.getByLabel('Invoerwaarde').fill('47');
   cancelSwitch=true;await page.getByLabel('Conversietype').selectOption('gas');
   assert.equal(await page.getByLabel('Conversietype').inputValue(),'direct');assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'47');
-  await page.locator('[data-screen=start]').click();
+  await page.locator('.app-nav-btn[data-screen=start]').click();
   await page.getByRole('button',{name:/Scenario B · Eenheden|Scenario B Eenheden/}).click();
   await page.getByRole('heading',{name:'Scenario B',exact:true}).waitFor();
   const recentRow=page.getByRole('heading',{name:'Scenario B',exact:true}).locator('..');
@@ -457,7 +457,7 @@ try{
   await recentRow.getByText('Opgeslagen resultaat',{exact:true}).waitFor();
   assert.deepEqual(await getData(),oldData,'navigation and history read must not mutate vault');
   for(const width of [320,390,820,1280]){
-   await page.setViewportSize({width,height:844});await page.locator('[data-screen=start]').click();
+   await page.setViewportSize({width,height:844});await page.locator('.app-nav-btn[data-screen=start]').click();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'dashboard overflow '+width);
    assert.equal(await page.locator('[data-category-id]').count(),7);
   }
