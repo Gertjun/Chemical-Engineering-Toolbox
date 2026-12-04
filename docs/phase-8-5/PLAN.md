@@ -1,0 +1,31 @@
+# Werkpakketten en acceptatie — voorstel
+Voorgestelde 15 extra inspanningseenheden, niet uren of exacte schatting. Bestaande 100 eenheden behouden (94 formeel + 6 reservering fase 9), nieuw totaal 115. Na acceptatie rebaseline 94/115 = 81,7% formeel voor bestaande scope; 8.5 = 15/115 = 13,0%; 9 = 6/115 = 5,2% (afronding). Geen verlies van eerdere acceptatie; fase 9 later opnieuw herwegen. Tot acceptatie ET-D14 blijft oude baseline 94%. 
+| WP | gewicht | concrete deliverable | bewijs / afhankelijkheid |
+|---|---:|---|---|
+| 8.5.1 | 2 | nulmeting, ontwerp, wireframes, risico's, acceptatie | ontwerpacceptatie; dit dossier |
+| 8.5.2 | 3 | actiegerichte Start, methodesearch, categorie → exacte methode, één calculator | AC01–04, AC09; na 8.5.1 |
+| 8.5.3 | 2 | app-eigen kaart/typografie/layout, calculator input-resultaat-hiërarchie | AC05–06; parallel met 8.5.2/8.5.5 voor CSS/asset werk |
+| 8.5.4 | 2 | recente snapshots, favorieten, project/overzicht-detail, referenties | AC07–09; afhankelijk routingcontract |
+| 8.5.5 | 3 | 7 herkenningsglyphs, methodevisuals/diagraminventaris en tekstalternatieven | AC10; parallel met routing, inhoudelijke review |
+| 8.5.6 | 2 | toegankelijkheid, thema, responsive, prestatievergelijking | AC11–13; na integratie |
+| 8.5.7 | 1 | onafhankelijke CI, taakgerichte acceptatie, release-allowlist/updatecontrole | AC14–16; na alle WPs |
+## Acceptatiecriteria (vooraf voorgesteld)
+| ID | toetsbaar resultaat |
+|---|---|
+| AC01 | Start bevat zeven interactieve categoriekaarten, Nieuw berekening en Werkruimte. Alle links/knoppen werken met toetsenbord/touch. Geen herhaald 'Technisch geaccepteerd' op Start. |
+| AC02 | Vanaf Start categorie in één actie; methode in maximaal twee acties via categoriekaart/methodeselectie; exacte zoekresultaat in één vervolgactie. Alle 69 accepted method IDs bereikbaar en correct voorgeselecteerd; geen niet-geaccepteerde variant. |
+| AC03 | Zoekopdracht testset (drukverlies, NPSH, LMTD, tankniveau, warmte, regressie, Cp/Cpk, B07, Antoine, gasvolume, Engelse aliassen); case/diakritiek/whitespace, leeg, geen resultaten/reset; UI toont echte registry match. Aliasreview voorkomt verwarrende wetenschappelijke labels. |
+| AC04 | Eén calculator actief, geen offscreen formulieren of zware berekening; route/terug/focus consistent, geen stale route bij lock of ontbrekende ID. |
+| AC05 | Op 320/390 CSS px één kolom, 820 tablet en 1280 desktop passend; invoer en resultaat naast elkaar wanneer ruimte ≥960px, anders gestapeld. Geen documentoverflow op 320 en 200% zoom-equivalent; alleen tabel/diagram lokaal scrollbaar indien nodig. |
+| AC06 | Verplichte aannames, reference conditions, waarschuwingen, fysieke grenzen, inputunits, bron en versie toegankelijk. Ongeldige/stale input wist resultaat als voorheen; formattering, precision, parser, methodeversie, bronnen, rekenkern gelijk. Alle bestaande 95 tests behouden of aantoonbaar functioneel gelijkwaardig (packagingtest naar nieuwe kandidaat zonder criteria te verlagen). |
+| AC07 | Favorites direct naar accepted method, geen duplicaten, verwijdermarkeringen gerespecteerd. Max 5 recente live snapshots op createdAt en deterministische ID-tie; detail toont exact bewaarde waarde/versie, ook oude versie. Lege en verwijderde referentie expliciet. |
+| AC08 | Project filter, notities, historie, revisie, template hergebruik, compare, JSON/CSV export en delete confirmation blijven functioneren; oude schema2 payload blijft byte/canoniek gelijk bij uitsluitend lezen/navigeren. Geen wijziging domain/snapshot/migrate/merge; geen verborgen opslag. |
+| AC09 | Lock verwijdert tijdelijke invoer/CSV/outputs en recorddetails uit DOM; geen gevoelige app-global/localStorage, querystring, telemetry of logs. Rerender, offline en terugnavigatie tonen nooit data van vergrendelde of andere sessie. Favorieten/save/sync-rerender veilig en duidelijke foutstatus. |
+| AC10 | 7 eigen moduleglyphs met tekstlabels, bestaande technisch correcte diagrammen behouden. Minimaal één passende visuele uitleg per categorie en methodegerichte hergebruikset; diagramreview: assen, pijlen, symbolen, fase/medium, grenzen en schaal; geen schijnnauwkeurigheid of ongevalideerde grafiek. Lokale assets, precache, geen extern netwerk. |
+| AC11 | Alle zeven Core-thema's, licht/zwart/hoog contrast expliciet toetsen; WCAG 2.2 AA als voorgestelde norm: contrast gewone tekst ≥4,5:1, grote tekst/non-text relevante bediening ≥3:1; duidelijke focus, tabvolgorde, labels en statusmeldingen, niet alleen kleur; app-eigen primaire targets streven ≥44×44 CSS px (geen Core patch). Geautomatiseerde checks + handmatige review; geen algemene WCAG-certificering claimen. |
+| AC12 | Vergelijk v0.8.2 vs kandidaat zelfde Chromium-runner (320/390/820/1280), lege kluis en synthetische workspace binnen bestaand budget; na 3 opwarmrondes 10 herhalingen per scenario, medianen/spread, DOM nodes en request count; Start→methode/werkruimte; geen regressie >10% median zonder gemotiveerde opdrachtgeverbeslissing; geen native prestatieclaim. |
+| AC13 | Directe UI taakproeven zoeken, openen, rekenen, opslaan, terugvinden, favoriet en export, geen externe requests; desktop/mobiel viewport. Native touch/zoom/standalone apart registreren; geen automatisch PASS op basis ET-D12 (alleen basisrelease). |
+| AC14 | Exacte onafhankelijke CI op kandidaat: Node/wetenschappelijke regressies, schema2, Core pin/precache, echte offline, nieuwe routes, taskflows, performance en accessibilitychecks. Geen pure rekenfunctie/registry wijziging; 69 methoden en geaccepteerde hashes gelijk. |
+| AC15 | App/cache versie gelijk, nieuwe runtime allowlist en exacte hashes, packaging weigert extras/tampering/symlink, geen automatische deploy. Gecontroleerde upgrade v0.8.2 → kandidaat met bestaande synthetische encrypted vault, historisch record en credentials behouden; fysieke passkey apart. |
+| AC16 | Eindacceptatie opdrachtgever op exacte SHA inclusief nieuwe praktijkbeperkingen indien expliciet gekozen, afzonderlijke merge/publicatie; geen fase 9 zonder besluit. |
+Risico's: route-state/sessieverlies, semantisch misleidende illustratie, scroll/zoom/contrast, nieuwe asset/cache, nieuwe release packaging, extra rekenlast. Stop bij onjuiste rekenuitkomst, dataverlies, security of criteria-afwijking. Geen menselijke/physical acceptatie vooraf claimen. 
