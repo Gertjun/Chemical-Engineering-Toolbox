@@ -1,12 +1,12 @@
 # Chemical Engineering Toolbox
 
-Frameworkloze offline-first technische werkruimte voor chemische technologie. Ontwikkelkandidaat 0.8.2, Core v1.8.0. Fase 0–7 formeel geaccepteerd (84%); 69 methoden technisch geaccepteerd. Fase 8 werkruimte kandidaat, schema 2 met migratie lege schema 1. Zie [fase 8](docs/phase-8/PROGRESS.md) en [contract](docs/phase-8/WORKSPACE.md). Fase 7 CI 47337982516 groen op ee825afc159038fc1b7152e00c6b9cf308aced27.
+Frameworkloze offline-first technische werkruimte voor chemische technologie. Ontwikkelkandidaat 0.8.2, Core v1.8.0. Fase 0–7 en WP8.1–8.2 formeel geaccepteerd (90%); technisch bewijs WP8.3 geaccepteerd, fysieke praktijkacceptatie en integrale releasebeoordeling open. 69 methoden geaccepteerd. Schema 2 met migratie lege schema 1. Zie [fase 8](docs/phase-8/PROGRESS.md) en [contract](docs/phase-8/WORKSPACE.md). Fase 7 CI 47337982516 groen op ee825afc159038fc1b7152e00c6b9cf308aced27.
 
 ## Documentatie
 - [Fase 0 ontwerp en architectuur](docs/phase-0/ARCHITECTURE.md), [modulecatalogus](docs/phase-0/MODULES.md), [validatiebeleid](docs/phase-0/VALIDATION.md), [acceptatie](docs/phase-0/PROGRESS.md)
 - [Fase 1 fundament en status](docs/phase-1/PROGRESS.md)
 - [Roadmap](ROADMAP.md), [besluiten](DECISIONS.md), [risico's](docs/phase-0/RISKS.md)
 
-App-identiteit `chemical-engineering-toolbox`, eigen SyncData-pad. Gebruik geen templategegevens. Geen SyncData benaderd. Core lokaal gepind, geen runtime CDN. CI: exacte kandidaat, pin/precache, domein/register, synthetische kluis/sync, Chromium offline. Geen native praktijkacceptatie; CI 47340717892 op 0.8.2 groen (93/93 Node en offline werkruimte); aanvullende browserregressies en unitdefinitie-vergelijking, finale CI vereist.
+App-identiteit `chemical-engineering-toolbox`, eigen SyncData-pad. Gebruik geen templategegevens. Geen SyncData benaderd. Core lokaal gepind, geen runtime CDN. CI: exacte kandidaat, pin/precache, domein/register, synthetische kluis/sync, Chromium offline. Geen native praktijkacceptatie. Exacte geaccepteerde runtimekandidaat v0.8.2: bbc1d919516cca928350c4bbeb67b14550f8bdcb, [CI 47341234654](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47341234654) success (93/93 Node, Chromium offline, Core 21/21, precache 70). [Deelacceptatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7412689208). Latere documentatie verandert de runtime niet. [Praktijkdraaiboek](docs/phase-8/PRACTICE-RUNBOOK.md), [releasebeoordeling](docs/phase-8/RELEASE-REVIEW.md).
 
 Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of definitieve installatievrijgave. Geen merge, release of repository-instellingen zonder expliciete toestemming.

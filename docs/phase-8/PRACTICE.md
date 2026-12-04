@@ -11,3 +11,6 @@ Test uitsluitend de exacte groen geteste kandidaat in een gecontroleerde HTTPS-t
 | P8-07 | iPhone/iPad en Windows | 10.000 synthetische CSV-rijen tijdelijk verwerken; maximum opslagbudget testen met veilige testkluis, geen crash of onzichtbaar verlies, fout begrijpelijk en retry/export mogelijk. Meet parse/reken/render/persist tijd, geen norm vooraf afzwakken. |
 | P8-08 | alle | Veilige update naar nieuwe exacte kandidaat en terugkeer na offline, bestaande snapshot en passkey bewaard; alleen gecontroleerde testomgeving, geen productierelease. |
 WP8.3 fysieke deel en WP8.4 release review pas na geslaagde relevante tests of expliciete afzonderlijke opdrachtgeverbesluiten; criteria niet versoepelen. Fase 9 niet gestart. 
+
+## Uitvoeringsdossier
+Zie [PRACTICE-RUNBOOK.md](PRACTICE-RUNBOOK.md) voor de afgeschermde testomgeving, volgorde, concrete fixtures, bewijsformulier en stopcriteria. Alle P8-01–08 blijven open; de oorspronkelijke criteria blijven ongewijzigd. Geaccepteerd technisch bewijs op v0.8.2 bbc1d919516cca928350c4bbeb67b14550f8bdcb.

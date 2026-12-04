@@ -30,3 +30,6 @@ Fase 6 geaccepteerd op b31298cf9e7670d7b37da4d44ff4cbe08f87645c; 18 thermo/equip
 
 ## Fase 8
 Fase 7 geaccepteerd op ee825afc159038fc1b7152e00c6b9cf308aced27; acht statistiekvarianten accepted. Schema 2 introduceert expliciete immutable records en migratie lege schema 1; geen productiegegevens of Core wijziging. Geen merge/publicatie.
+
+## Fase 8 – deelacceptatie en praktijkvoorbereiding
+Exacte runtime v0.8.2 bbc1d919516cca928350c4bbeb67b14550f8bdcb onafhankelijk groen (47341234654); WP8.1/8.2 en technisch bewijs WP8.3 geaccepteerd. 90/100 formeel. Alleen documentatie: correctie CI-verwijzing README, testdraaiboek, bewijsregistratie en releasechecklist. Geen wijziging runtime, schema, app/cacheversie, tests, CI of Core; geen fysieke test of preview uitgevoerd. Private repo en Pages uit bij controle. Geen productiegegevens, publicatie of instellingenwijzigingen.
