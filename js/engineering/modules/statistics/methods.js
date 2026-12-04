@@ -15,7 +15,7 @@ const source={
  D2:{title:'Minitab Normal Capability Analysis, d2 expected range',url:'https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/capability-analysis/how-to/capability-analysis/normal-capability-analysis/methods-and-formulas/methods/'},
  CSV:{title:'RFC 4180 §2, CSV format',url:'https://www.rfc-editor.org/rfc/rfc4180.html'}
 };
-const def=(id,title,refs,formula,assumptions)=>Object.freeze({id,title,category:'statistics',version:c.VERSION,status:'implemented',sourceRefs:Object.freeze(refs.map(id=>Object.freeze({id,...source[id]}))),formula,assumptions,validationReportId:'phase-7-statistics'});
+const def=(id,title,refs,formula,assumptions)=>Object.freeze({id,title,category:'statistics',version:c.VERSION,status:'accepted',acceptedCommit:'ee825afc159038fc1b7152e00c6b9cf308aced27',sourceRefs:Object.freeze(refs.map(id=>Object.freeze({id,...source[id]}))),formula,assumptions,validationReportId:'phase-7-statistics'});
 export const STATISTICS_METHODS=Object.freeze([
  def('S07','CSV / handmatige gegevensinvoer',['CSV'],'Expliciete kolomselectie → SI','UTF-8; scheidingsteken, decimaalnotatie, kopregel en eenheden expliciet; geen automatische ontbrekende-waardevervanging. Alleen tijdelijk geheugen.'),
  def('S01','Beschrijvende statistiek',['DESC'],'Gemiddelde, mediaan, kwartielen, s² of σ²','Steekproef of populatie expliciet. Kwartielen: lineaire interpolatie (type 7). Geen verdelingsaanname.'),

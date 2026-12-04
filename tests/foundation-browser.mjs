@@ -225,7 +225,7 @@ try{
   assert.equal(await page.getByText('Eenheden en conversies',{exact:true}).count(),0);
   await search.fill('onbekende zoekterm');await page.getByText('Geen categorieën gevonden.').waitFor();
   await page.locator('[data-screen=workspace]').click();await page.getByText('Opgeslagen berekeningen',{exact:true}).waitFor();
-  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 61 vrijgegeven methoden.').waitFor();
+  await page.locator('[data-screen=references]').click();await page.getByText('Er zijn 69 vrijgegeven methoden.').waitFor();
   for(const width of [320,390,820,1280]){
     await page.setViewportSize({width,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
@@ -247,7 +247,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.7.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.8.0')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -313,6 +313,55 @@ try{
   assert.equal(await page.getByLabel('Invoerwaarde').inputValue(),'');
   assert.equal(await page.locator('[data-unit-result]').count(),0);
   assert.equal(await page.locator('[data-balance-output]').count(),0);assert.equal(await page.locator('[data-flow-output]').count(),0);assert.equal(await page.locator('[data-heat-output]').count(),0);assert.equal(await page.locator('[data-thermo-output]').count(),0);assert.equal(await page.locator('[data-equipment-output]').count(),0);assert.equal(await page.locator('[data-stat-output]').count(),0);assert.equal(await sp.getByLabel('Gegevens plakken of handmatig invoeren').inputValue(),'');
+  // Phase 8: explicit local/offline save, template reuse, revision and comparison.
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  await page.getByLabel('Nieuw project',{exact:true}).fill('Synthetisch project 8');
+  await page.getByLabel('Projectomschrijving',{exact:true}).fill('Synthetische gegevens, geen echte installatie');
+  await page.getByRole('button',{name:'Maak project',exact:true}).click();
+  await page.getByRole('heading',{name:'Synthetisch project 8',exact:true}).waitFor();
+  await page.getByLabel('Nieuwe notitie Synthetisch project 8').fill('Synthetische notitie');
+  await page.getByRole('button',{name:'Voeg projectnotitie toe',exact:true}).click();
+  await page.getByText('Synthetische notitie',{exact:false}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  const up=page.getByRole('heading',{name:'Eenhedencalculator',exact:true}).locator('..');
+  const fillMass=async v=>{await up.getByLabel('Grootheid',{exact:true}).selectOption('mass');await up.getByLabel('Van',{exact:true}).selectOption('kg');await up.getByLabel('Naar',{exact:true}).selectOption('g');await up.getByLabel('Invoerwaarde').fill(v);};
+  const getData=()=>page.evaluate(async()=>{const v=await import('./js/core/vault.js');return v.getData();});
+  await fillMass('2');assert.equal((await getData()).calculations.length,0);
+  await up.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();
+  await up.getByLabel('Naam berekening').fill('Scenario A');
+  const projectId=(await getData()).projects[0].id;
+  await up.getByLabel('Project berekening').selectOption(projectId);
+  await up.getByRole('button',{name:'Bewaar snapshot',exact:true}).click();
+  await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.length===1});
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  await page.getByRole('heading',{name:'Scenario A',exact:true}).waitFor();
+  const savedA=(await getData()).calculations[0];assert.equal(savedA.snapshot.outputsSI.value,2);
+  await page.getByLabel('Templatenaam Scenario A').fill('Massatemplate');
+  await page.getByRole('button',{name:'Maak template',exact:true}).click();
+  await page.getByText('Massatemplate · Eenheden omrekenen',{exact:true}).waitFor();
+  await page.locator('.app-nav-btn[data-screen=calculate]').click();
+  await up.getByLabel('Template voor unit-conversion').selectOption((await getData()).templates[0].id);
+  await up.getByRole('button',{name:'Laad invoer uit template',exact:true}).click();
+  await up.locator('[data-unit-result]').filter({hasText:'2000 g'}).waitFor();
+  await up.getByLabel('Invoerwaarde').fill('3');
+  await up.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();
+  await up.getByLabel('Naam berekening').fill('Scenario B');
+  assert.equal(await up.getByLabel('Revisieouder').inputValue(),savedA.id);
+  await up.getByRole('button',{name:'Bewaar snapshot',exact:true}).click();
+  await page.waitForFunction(async()=>{const v=await import('./js/core/vault.js');return v.getPersistedRevision()===v.getRevision()&&v.getData().calculations.length===2});
+  const data=await getData(),savedB=data.calculations.find(r=>r.label==='Scenario B');assert.equal(savedB.revisionParentId,savedA.id);assert.deepEqual(data.calculations.find(r=>r.id===savedA.id),savedA);
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();
+  await page.getByLabel('Scenario A',{exact:true}).selectOption(savedA.id);await page.getByLabel('Scenario B',{exact:true}).selectOption(savedB.id);
+  await page.getByRole('button',{name:'Vergelijk scenario’s',exact:true}).click();
+  await page.getByText('value: A 2 · B 3 · Δ 1',{exact:true}).waitFor();
+  const row=page.getByRole('heading',{name:'Scenario A',exact:true}).locator('..');
+  // Download only after confirmation, inspect actual JSON.
+  page.once('dialog',d=>d.accept());const downloadPromise=page.waitForEvent('download');await row.getByRole('button',{name:'Exporteer JSON',exact:true}).click();const download=await downloadPromise;const exported=JSON.parse(await readFile(await download.path(),'utf8'));assert.deepEqual(exported.record,savedA);
+  assert.ok(!(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage)))).includes('Synthetisch project 8'));
+  for(const width of [320,390,820,1280]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'workspace overflow '+width);}
+  await page.locator('#btn-lock').click();await page.locator('#form-unlock [name=password]').fill(pw);await page.locator('#form-unlock [type=submit]').click();await page.locator('#screen-app').waitFor();
+  await page.locator('.app-nav-btn[data-screen=workspace]').click();await page.getByRole('heading',{name:'Scenario B',exact:true}).waitFor();assert.deepEqual((await getData()).calculations.find(r=>r.id===savedA.id),savedA);
+  console.log('PASS: offline workspace project, immutable revision, template, scenario, JSON export and encrypted re-open');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

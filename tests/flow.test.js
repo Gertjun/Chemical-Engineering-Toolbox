@@ -1,3 +1,5 @@
+import {capture} from '../js/domain/snapshots.js';
+import {insert,initialData,validatePayload} from '../js/domain/workspace.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as f from '../js/engineering/modules/flow/calculations.js';
@@ -91,7 +93,10 @@ test('every flow method SI adapter and invalid results, no gauge pressure in NPS
  assert.deepEqual(cases.map(c=>c[0]).sort(),FLOW_METHODS.map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){
   const r=executeFlow(id,raw);assert.ok(['valid','warning'].includes(r.status),id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected,1e-8);
-  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);assert.equal(executeFlow(id,{}).status,'invalid');
+  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);
+ const saved=capture(r,raw,{digits:4,decimal:','},'0.8.0');
+ const persisted=insert(initialData(),'calculations',{label:'Synthetic reference',notes:'',projectId:null,revisionParentId:null,snapshot:saved},{id:'20000000-0000-4000-8000-000000000001',now:1});
+ assert.ok(validatePayload(persisted));assert.equal(JSON.stringify(persisted.calculations[0].snapshot.outputsSI),JSON.stringify(r.valuesSI));assert.equal(saved.methodId,id);assert.equal(executeFlow(id,{}).status,'invalid');
  }
  const badPressure=executeFlow('F06-tank',{rho,p:u(1,'barg'),pv:u(20,'kPaa'),elevation:2,lossHead:3,confirmed});assert.equal(badPressure.status,'invalid');assert.ok(!Object.hasOwn(badPressure,'valuesSI'));
 });

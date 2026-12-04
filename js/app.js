@@ -8,6 +8,7 @@ import { renderFlow } from './ui/flow.js';
 import { renderHeat } from './ui/heat.js';
 import { renderThermo } from './ui/thermo.js';
 import { renderEquipment } from './ui/equipment.js';
+import { renderWorkspace } from './ui/workspace.js';
 import { renderStatistics } from './ui/statistics.js';
 const themes = Object.freeze([['','Systeem'],['light','Licht'],['dark','Donker'],['black','Zwart'],['navy','Nachtblauw'],['soft','Zacht'],['contrast','Hoog contrast']]);
 const themeKey = APP.storagePrefix + ':theme';
@@ -57,19 +58,17 @@ export const app = {
   render(root,ctx) {
     root.replaceChildren();
     if(ctx.screen==='calculate'){
-      root.append(h('h1',{},'Rekenen'),text('Eenheden, balansen, stroming, warmteoverdracht, thermodynamica en apparatuur technisch geaccepteerd; procesdata en statistiek zijn technische kandidaten.'));
-      renderUnits(root);
-      renderBalances(root);
-      renderFlow(root);
-      renderHeat(root);
-      renderThermo(root);
-      renderEquipment(root);
-      renderStatistics(root);
+      root.append(h('h1',{},'Rekenen'),text('Alle 69 rekenvarianten zijn technisch geaccepteerd. Alleen expliciet bewaarde berekeningen worden opgeslagen.'));
+      renderUnits(root,ctx);
+      renderBalances(root,ctx);
+      renderFlow(root,ctx);
+      renderHeat(root,ctx);
+      renderThermo(root,ctx);
+      renderEquipment(root,ctx);
+      renderStatistics(root,ctx);
       catalogue(root,true);
     }else if(ctx.screen==='workspace'){
-      root.append(h('h1',{},'Werkruimte'),section('Opgeslagen berekeningen',
-        text('Nog geen berekeningen. Projecten, scenario’s en historie volgen in fase 8.')),
-        section('Privacy',text('Tijdelijke berekeningen worden niet automatisch opgeslagen.')));
+      renderWorkspace(root,ctx);
     }else if(ctx.screen==='references'){
       root.append(h('h1',{},'Referenties'),section('Wetenschappelijke vrijgave',
         text('Elke methode krijgt een bron, geldigheidsgebied, onafhankelijke referentietests en versie.'),
@@ -77,7 +76,7 @@ export const app = {
         section('Beperkingen',text('Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of installatievrijgave.')));
     }else{
       root.append(h('h1',{},'Chemical Engineering Toolbox'),
-        section('Technisch fundament',text('Fase 7 · procesdata en statistiek. De statistiekcalculator is beschikbaar als technische kandidaat.'),
+        section('Technisch fundament',text('Fase 8 · werkruimte. Bewaar berekeningen expliciet, raadpleeg historie en vergelijk scenario’s.'),
           h('button',{class:'btn btn-primary',type:'button',onClick:()=>ctx.go('calculate')},'Bekijk rekenmodules')),
         h('h2',{},'Categorieën'));
       catalogue(root,false);

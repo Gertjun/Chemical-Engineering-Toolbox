@@ -1,3 +1,5 @@
+import {capture} from '../js/domain/snapshots.js';
+import {insert,initialData,validatePayload} from '../js/domain/workspace.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as e from '../js/engineering/modules/equipment/calculations.js';
@@ -90,7 +92,10 @@ test('all 14 equipment variants through SI adapter, invalid input has no values'
  ];
  assert.deepEqual(cases.map(c=>c[0]).sort(),EQUIPMENT_METHODS.map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){const r=executeEquipment(id,raw);assert.ok(['valid','warning'].includes(r.status),id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected);
- assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);const invalid=executeEquipment(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));}
+ assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);
+ const saved=capture(r,raw,{digits:4,decimal:','},'0.8.0');
+ const persisted=insert(initialData(),'calculations',{label:'Synthetic reference',notes:'',projectId:null,revisionParentId:null,snapshot:saved},{id:'20000000-0000-4000-8000-000000000001',now:1});
+ assert.ok(validatePayload(persisted));assert.equal(JSON.stringify(persisted.calculations[0].snapshot.outputsSI),JSON.stringify(r.valuesSI));assert.equal(saved.methodId,id);const invalid=executeEquipment(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));}
 });
 
 test('E01 small segment precision and direct near-full free-volume symmetry',()=>{

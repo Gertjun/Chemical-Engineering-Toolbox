@@ -1,3 +1,5 @@
+import {capture} from '../js/domain/snapshots.js';
+import {insert,initialData,validatePayload} from '../js/domain/workspace.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as t from '../js/engineering/modules/thermo/calculations.js';
@@ -55,7 +57,10 @@ test('all T variants via SI adapter, provenance, no gauge pressure or delta temp
  assert.deepEqual(cases.map(c=>c[0]).sort(),THERMO_METHODS.map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){
   const r=executeThermo(id,raw);assert.equal(r.status,'warning',id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected);
-  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);const invalid=executeThermo(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));
+  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);
+ const saved=capture(r,raw,{digits:4,decimal:','},'0.8.0');
+ const persisted=insert(initialData(),'calculations',{label:'Synthetic reference',notes:'',projectId:null,revisionParentId:null,snapshot:saved},{id:'20000000-0000-4000-8000-000000000001',now:1});
+ assert.ok(validatePayload(persisted));assert.equal(JSON.stringify(persisted.calculations[0].snapshot.outputsSI),JSON.stringify(r.valuesSI));assert.equal(saved.methodId,id);const invalid=executeThermo(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));
  }
  assert.equal(executeThermo('T01',{solve:'volume',pressure:u(1,'barg'),amount:u(1,'mol'),temperature:u(300,'K'),confirmed}).status,'invalid');
  assert.equal(executeThermo('T01',{solve:'pressure',volume:u(1,'m3'),amount:u(1,'mol'),temperature:u(300,'dK'),confirmed}).status,'invalid');

@@ -1,3 +1,5 @@
+import {savePanel,favoriteButton,templatePicker} from './workspace.js';
+import {unitResult} from '../domain/snapshots.js';
 import {h} from '../core/dom.js';
 import {KINDS,parseNumber,UnitError,VERSION} from '../engineering/units/quantities.js';
 import {unitsFor,getUnit,convert,toSI,SOURCES} from '../engineering/units/registry.js';
@@ -9,7 +11,7 @@ const num=()=>h('input',{type:'text',inputmode:'decimal',autocomplete:'off',spel
 const unitOptions=k=>unitsFor(k).map(u=>[u.id,u.symbol]);
 function options(el,rows){el.replaceChildren(...rows.map(([id,label])=>option(id,label)));}
 function format(v,decimal,digits){return new Intl.NumberFormat(decimal===','?'nl-NL':'en-US',{useGrouping:false,maximumSignificantDigits:digits,notation: v!==0&&(Math.abs(v)<1e-4||Math.abs(v)>=1e7)?'scientific':'standard'}).format(v);}
-export function renderUnits(root){
+export function renderUnits(root,ctx){
  const mode=select([['direct','Directe eenheden'],['context','Met stofgegevens'],['gas','Gasvolume / gasvolumestroom']]);
  const decimal=select([[',','Komma (NL)'],['.','Punt (EN)']]);
  const digits=select([['3','3'],['4','4'],['6','6'],['9','9']]);digits.value='4';
@@ -24,9 +26,9 @@ export function renderUnits(root){
    h('p',{},'Niet gebruiken voor definitieve veiligheidskritische dimensionering.')));
  root.append(shell);
  const read=el=>parseNumber(el.value,decimal.value);
- let recalc=()=>{};
+ let recalc=()=>{},captureRaw=()=>{},loadRaw=()=>{},templateOrigin=null;
  function display(fn,formula,unit,contextText){
-  try{const y=fn();result.replaceChildren(h('h3',{},'Resultaat'),h('output',{class:'unit-result','data-unit-result':'true'},format(y,decimal.value,Number(digits.value))+' '+unit()),h('p',{},formula()),h('p',{},contextText()));}
+  try{const y=fn();result.replaceChildren(h('h3',{},'Resultaat'),h('output',{class:'unit-result','data-unit-result':'true'},format(y,decimal.value,Number(digits.value))+' '+unit()),h('p',{},formula()),h('p',{},contextText()));if(ctx){try{const raw=captureRaw(),methodId=mode.value==='direct'?'unit-conversion':mode.value==='context'?'context-conversion':'gas-volume-conversion';result.append(savePanel(ctx,unitResult(methodId,raw,y),raw,{digits:Number(digits.value),decimal:decimal.value,outputText:format(y,decimal.value,Number(digits.value))+' '+unit(),outputValue:y,outputUnit:raw.to},templateOrigin));}catch(e){result.append(h('p',{},'Dit resultaat kan niet worden bewaard: '+e.message));}}}
   catch(e){result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{role:'status',class:'form-error','data-unit-error':'true'},e instanceof UnitError?e.message:'Berekening niet beschikbaar.'));}
  }
  function setup(){
@@ -48,6 +50,8 @@ export function renderUnits(root){
    function updatePressure(){pressureField.hidden=!(getUnit(from.value).kind==='pressureGauge'||getUnit(to.value).kind==='pressureGauge');recalc();}
    kind.addEventListener('change',update);from.addEventListener('change',updatePressure);to.addEventListener('change',updatePressure);
    extra.append(pressureField);body.append(field('Grootheid',kind));
+   captureRaw=()=>({value:read(value),from:from.value,to:to.value,kind:kind.value,...(pressureField.hidden?{}:{context:{referencePressurePa:toSI(read(pressure),'bara')},referencePressureBar:read(pressure)})});
+   loadRaw=r=>{kind.value=r.kind;update();from.value=r.from;to.value=r.to;updatePressure();value.value=String(r.value).replace('.',decimal.value);pressure.value=r.referencePressureBar===undefined?'':String(r.referencePressureBar).replace('.',decimal.value);};
    recalc=()=>display(()=>convert(read(value),from.value,to.value,pressureField.hidden?undefined:{referencePressurePa:toSI(read(pressure),'bara')}),
      ()=> 'SI-normalisatie, vervolgens uitvoereenheid.',()=>getUnit(to.value).symbol,()=>pressureField.hidden?'Zelfde grootheidstype.':'Referentiedruk expliciet ingevoerd.');
    update();
@@ -59,6 +63,8 @@ export function renderUnits(root){
    function update(){const p=pair(),rev=kind.value.endsWith(':r');unitRows(rev?p.to:p.from,rev?p.from:p.to);parameterLabel.textContent=p.label;parameter.setAttribute('aria-label',p.label);parameter.value='';recalc();}
    kind.addEventListener('change',update);
    body.append(field('Omzetting',kind));
+   captureRaw=()=>({value:read(value),from:from.value,to:to.value,kind:kind.value,parameter:read(parameter),parameterKind:pair().parameter});
+   loadRaw=r=>{kind.value=r.kind;update();from.value=r.from;to.value=r.to;value.value=String(r.value).replace('.',decimal.value);parameter.value=String(r.parameter).replace('.',decimal.value);};
    recalc=()=>display(()=>convertContext(read(value),from.value,to.value,read(parameter)),()=>pair().formula,()=>getUnit(to.value).symbol,()=>pair().label+' door gebruiker ingevoerd.');
    update();
   }else{
@@ -71,12 +77,15 @@ export function renderUnits(root){
    extra.append(field('Vochtbasis voor beide toestanden',gasBasis),source.node,target.node,
      h('label',{class:'check'},confirmed,'Zelfde gassamenstelling, vochtbasis en hoeveelheid/molstroom; geen condensatie of reactie.'));
    const readState=s=>({pressurePa:toSI(read(s.p),'bara'),temperatureK:toSI(read(s.t),'C'),compressibility:read(s.z),moistureBasis:gasBasis.value});
+   captureRaw=()=>({value:read(value),from:from.value,to:to.value,kind:kind.value,source:readState(source),target:readState(target),originalConditions:{source:{pressureBar:read(source.p),temperatureC:read(source.t),z:read(source.z)},target:{pressureBar:read(target.p),temperatureC:read(target.t),z:read(target.z)}},confirmed:confirmed.checked});
+   loadRaw=r=>{kind.value=r.kind;unitRows(kind.value,kind.value);from.value=r.from;to.value=r.to;value.value=String(r.value).replace('.',decimal.value);gasBasis.value=r.source.moistureBasis;for(const [s,k] of [[source,'source'],[target,'target']]){s.p.value=String(r.originalConditions[k].pressureBar).replace('.',decimal.value);s.t.value=String(r.originalConditions[k].temperatureC).replace('.',decimal.value);s.z.value=String(r.originalConditions[k].z).replace('.',decimal.value);}confirmed.checked=false;};
    recalc=()=>display(()=>convertGas(read(value),from.value,to.value,readState(source),readState(target),confirmed.checked),
       ()=> 'V₂ = V₁ × p₁/p₂ × T₂/T₁ × Z₂/Z₁ (ook voor volumestroom).',()=>getUnit(to.value).symbol,()=> 'Z is gebruikersinvoer; Z = 1 betekent een expliciete ideaal-gasaanname. Geen universele Nm³-definitie.');
   }
   body.append(field('Invoerwaarde',value),h('div',{class:'field-row'},field('Van',from),field('Naar',to)),extra);
+  if(ctx){const id=mode.value==='direct'?'unit-conversion':mode.value==='context'?'context-conversion':'gas-volume-conversion';body.append(favoriteButton(ctx,id),templatePicker(ctx,id,r=>{templateOrigin=r.id;loadRaw(r.snapshot.originalInputs);recalc();}));}
   recalc();
  }
  body.addEventListener('input',()=>recalc());body.addEventListener('change',()=>recalc());
- mode.addEventListener('change',setup);decimal.addEventListener('change',()=>recalc());digits.addEventListener('change',()=>recalc());setup();
+ mode.addEventListener('change',()=>{templateOrigin=null;setup();});decimal.addEventListener('change',()=>recalc());digits.addEventListener('change',()=>recalc());setup();
 }

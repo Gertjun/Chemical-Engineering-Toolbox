@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 — werkruimte kandidaat (niet gepubliceerd)
+- Expliciete versleutelde opslag van snapshots, projecten, notities, revisies, templates, favorieten, scenariovergelijking, JSON/CSV-export; schema 2, migratie leeg schema 1. 69 methoden accepted. Core ongewijzigd.
+
 ## 0.7.0 — fase 7 kandidaat (niet gepubliceerd)
 - CSV/handmatige import, beschrijvende statistiek, lineaire regressie/interpolatie, GUM-propagatie, I-MR/X̄-R, Cp/Cpk onder stabiliteitspoorten. Lokale grafieken en tijdelijke gegevens; fase 6 accepted. Geen Core/schemawijziging.
 

@@ -1,3 +1,5 @@
+import {capture} from '../js/domain/snapshots.js';
+import {insert,initialData,validatePayload} from '../js/domain/workspace.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as s from '../js/engineering/modules/statistics/calculations.js';
@@ -119,7 +121,10 @@ test('all eight method adapters, explicit SI basis, metadata and invalid results
  assert.deepEqual(cases.map(c=>c[0]).sort(),STATISTICS_METHODS.map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){
   const r=executeStatistics(id,{...base,...raw});assert.ok(['valid','warning'].includes(r.status),id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected);
-  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);const invalid=executeStatistics(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));
+  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);
+ const saved=capture(r,{...base,...raw},{digits:4,decimal:','},'0.8.0');
+ const persisted=insert(initialData(),'calculations',{label:'Synthetic reference',notes:'',projectId:null,revisionParentId:null,snapshot:saved},{id:'20000000-0000-4000-8000-000000000001',now:1});
+ assert.ok(validatePayload(persisted));assert.equal(JSON.stringify(persisted.calculations[0].snapshot.outputsSI),JSON.stringify(r.valuesSI));assert.equal(saved.methodId,id);const invalid=executeStatistics(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));
  }
  const a=executeStatistics('S01',{...base,csv:'0\n100',xUnit:'C',basis:'population'});close(a.valuesSI.mean,323.15);close(a.valuesSI.sd,50);assert.equal(a.units.x,'K');
  assert.equal(executeStatistics('S04',{...base,csv:'C;1;1',outputUnit:'dK',correlationMode:'independent',coverage:'2',evidence:'fixture'}).status,'invalid');

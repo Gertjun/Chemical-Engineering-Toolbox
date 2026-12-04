@@ -1,3 +1,5 @@
+import {capture} from '../js/domain/snapshots.js';
+import {insert,initialData,validatePayload} from '../js/domain/workspace.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as h from '../js/engineering/modules/heat/calculations.js';
@@ -131,7 +133,10 @@ test('all 15 heat variants through SI adapter, typed units and invalid result ab
  assert.deepEqual(cases.map(c=>c[0]).sort(),HEAT_METHODS.map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){
   const r=executeHeat(id,raw);assert.ok(['valid','warning'].includes(r.status),id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected);
-  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);const invalid=executeHeat(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));
+  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);
+ const saved=capture(r,raw,{digits:4,decimal:','},'0.8.0');
+ const persisted=insert(initialData(),'calculations',{label:'Synthetic reference',notes:'',projectId:null,revisionParentId:null,snapshot:saved},{id:'20000000-0000-4000-8000-000000000001',now:1});
+ assert.ok(validatePayload(persisted));assert.equal(JSON.stringify(persisted.calculations[0].snapshot.outputsSI),JSON.stringify(r.valuesSI));assert.equal(saved.methodId,id);const invalid=executeHeat(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));
  }
  const invalid=executeHeat('H01-radiation',{area:a,emissivity:1,t1:u(100,'dK'),t2,confirmed});assert.equal(invalid.status,'invalid');
 });

@@ -1,3 +1,4 @@
+import {savePanel,templatePicker,favoriteButton} from './workspace.js';
 import {h} from '../core/dom.js';
 import {displayValue} from '../engineering/method-adapter.js';
 import {getUnit} from '../engineering/units/registry.js';
@@ -5,7 +6,7 @@ import {parseNumber,UnitError} from '../engineering/units/quantities.js';
 const select=items=>h('select',{},items.map(([id,label])=>h('option',{value:id},label)));
 const field=(label,control)=>{control.setAttribute('aria-label',label);return h('label',{class:'field'},h('span',{},label),control);};
 const format=(v,digits)=>typeof v==='number'?new Intl.NumberFormat('nl-NL',{useGrouping:false,maximumSignificantDigits:digits,notation:v!==0&&(Math.abs(v)<1e-4||Math.abs(v)>=1e7)?'scientific':'standard'}).format(v):v;
-export function renderMethodForm(root,{methods,execute,prefix,title,group,button}){
+export function renderMethodForm(root,{methods,execute,prefix,title,group,button,ctx}){
  const pick=select(methods.map(m=>[m.id,m.title]));
  const digits=select([['3','3'],['4','4'],['6','6'],['9','9']]);digits.value='4';
  const decimal=select([[',','Komma (NL)'],['.','Punt (EN)']]);
@@ -14,11 +15,13 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
  h('p',{class:'toolbox-status'},methods.every(m=>m.status==='accepted')?'Technisch geaccepteerd':'Technische kandidaat · nog niet formeel vrijgegeven'),
  field(group+'methode',pick),h('div',{class:'field-row'},field(group+' decimaalnotatie',decimal),field(group+' significante cijfers',digits)),details,result);
  root.append(shell);
- let method,read;
+ let method,read,setters;
+ let templateOrigin=null;
  const clear=()=>result.replaceChildren();
  function setup(){
   method=methods.find(m=>m.id===pick.value);
   const dependent=[];
+  setters=new Map();
   const controls=new Map();
   let hxFigure=null;
   function make(f,parent,suffix='',top=false){
@@ -38,7 +41,8 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
     }
     function update(){add.disabled=items.length>=f.max;items.forEach(r=>r.remove.disabled=items.length<=f.min);}
     box.append(list,add);parent.append(box);for(let i=0;i<f.min;i++)append();
-    return ()=>items.map(r=>Object.fromEntries(r.getters.filter(([id,g])=>g.visible()).map(([id,g])=>[id,g()])));
+    const getter=()=>items.map(r=>Object.fromEntries(r.getters.filter(([id,g])=>g.visible()).map(([id,g])=>[id,g()])));
+    getter.set=rows=>{if(!Array.isArray(rows)||rows.length<f.min||rows.length>f.max)throw Error('Ongeldig template.');while(items.length>f.min){items.pop().item.remove();}while(items.length<rows.length)append();items.forEach((row,i)=>row.getters.forEach(([id,g])=>{if(Object.hasOwn(rows[i],id))g.set(rows[i][id]);}));update();};if(top)setters.set(f.id,getter.set);return getter;
    }
    let control,unit,wrap;
    if(f.type==='choice')control=select(f.options);
@@ -50,7 +54,8 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
    parent.append(wrap);if(top)controls.set(f.id,control);
    if(f.when||f.unless)dependent.push({wrap,when:f.when,unless:f.unless});
    const getter=()=>{if(f.type==='check')return control.checked;if(f.type==='number'){const v=parseNumber(control.value,decimal.value);return unit?{value:v,unit:unit.value}:v;}return control.value;};
-   getter.visible=()=>!wrap.hidden;return getter;
+   getter.set=v=>{if(f.type==='check')control.checked=false;else if(f.type==='number'){if(unit){unit.value=v.unit;control.value=String(v.value).replace('.',decimal.value);}else control.value=String(v).replace('.',decimal.value);}else control.value=v;};
+   if(top)setters.set(f.id,getter.set);getter.visible=()=>!wrap.hidden;return getter;
   }
   function refresh(){for(const d of dependent)d.wrap.hidden=!!(d.when&&controls.get(d.when[0])?.value!==d.when[1]||d.unless&&controls.get(d.unless[0])?.value===d.unless[1]);if(hxFigure){const parallel=controls.get('configuration')?.value==='parallel';const src=parallel?'assets/diagrams/h02-parallel.svg':'assets/diagrams/h02-counterflow.svg';if(hxFigure.img.getAttribute('src')!==src)hxFigure.img.setAttribute('src',src);hxFigure.img.alt=parallel?'Gelijkstroom: links warme inlaat minus koude inlaat, rechts warme uitlaat minus koude uitlaat.':'Tegenstroom: links warme inlaat minus koude uitlaat, rechts warme uitlaat minus koude inlaat.';hxFigure.caption.textContent=parallel?'Gelijkstroombasis: beide stromen in dezelfde richting.':'Tegenstroombasis; ook gebruikt als referentie voor een ingevoerde correctiefactor.';}}
   const fields=h('div',{class:'stack'});details.replaceChildren(h('p',{},method.assumptions),fields);
@@ -63,13 +68,14 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
   if(method.id==='E01-horizontal')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/e01-tank-level.svg',alt:'Horizontale cilinder met vloeistofsegment: h vanaf de bodem, D interne diameter, L rechte lengte.'}),h('figcaption',{},'Vlakke uiteinden; niveau vanaf de bodem. Geen gekalibreerde tanktabel.')),fields);
   const getters=method.fields.map(f=>[f.id,make(f,fields,'',true)]);
   refresh();read=()=>Object.fromEntries(getters.filter(([id,g])=>!g.visible||g.visible()).map(([id,g])=>[id,g()]));
+  if(ctx){details.append(favoriteButton(ctx,method.id));details.append(templatePicker(ctx,method.id,(record)=>{templateOrigin=record.id;for(const [id,value] of Object.entries(record.snapshot.originalInputs))setters.get(id)?.(value);refresh();clear();}));}
   details.append(h('button',{type:'button',class:'btn btn-primary',onClick:calculate},button),
     h('details',{},h('summary',{},'Formule, bronnen en geldigheidsgrenzen'),h('p',{},method.formula),h('p',{},method.assumptions),h('p',{},'Methodeversie '+method.version+'; SI intern. Geen automatische opslag. Afronding is geen meetonzekerheid.'),...method.sourceRefs.map(s=>h('p',{},h('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title)))));
   fields.addEventListener('change',()=>{refresh();clear();});fields.addEventListener('input',clear);clear();
  }
  function calculate(){
-  let r;
-  try{r=execute(method.id,read());}catch(e){r={status:'invalid',diagnostics:[{message:e instanceof UnitError?e.message:'Berekening niet beschikbaar.'}]};}
+  let r,raw;
+  try{raw=read();r=execute(method.id,raw);}catch(e){r={status:'invalid',diagnostics:[{message:e instanceof UnitError?e.message:'Berekening niet beschikbaar.'}]};}
   if(!['valid','warning'].includes(r.status)){result.replaceChildren(h('h3',{},'Geen resultaat'),...r.diagnostics.map(d=>h('p',{class:'form-error',['data-'+prefix+'-error']:'true'},d.message)));return;}
   try{
    const value=(v,o)=>{const a=displayValue(v,o);return format(a.value,Number(digits.value))+(a.symbol?' '+a.symbol:'');};
@@ -79,7 +85,8 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
     return h('div',{class:'setting-line'},h('span',{},o.label),h('output',{['data-'+prefix+'-output']:o.id},value(v,o)));
    });
    result.replaceChildren(h('h3',{},r.status==='warning'?'Resultaat met waarschuwing':method.status==='accepted'?'Resultaat':'Resultaat (kandidaat)'),...r.diagnostics.map(d=>h('p',{class:'form-error',role:'status'},d.message)),...nodes);
+   if(ctx)result.append(savePanel(ctx,r,raw,{digits:Number(digits.value),decimal:decimal.value},templateOrigin));
   }catch{result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{class:'form-error',['data-'+prefix+'-error']:'true'},'Uitvoer buiten numeriek bereik.'));}
  }
- pick.addEventListener('change',setup);decimal.addEventListener('change',clear);digits.addEventListener('change',clear);setup();
+ pick.addEventListener('change',()=>{templateOrigin=null;setup();});decimal.addEventListener('change',clear);digits.addEventListener('change',clear);setup();
 }

@@ -1,3 +1,5 @@
+import {capture} from '../js/domain/snapshots.js';
+import {insert,initialData,validatePayload} from '../js/domain/workspace.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as b from '../js/engineering/modules/balances/calculations.js';
@@ -106,7 +108,10 @@ test('method descriptor coverage and SI adapter: every variant, invalid no norma
  assert.deepEqual(cases.map(c=>c[0]).sort(),BALANCE_METHODS.map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){
   const r=executeBalance(id,raw);assert.equal(r.status,'valid',id+': '+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected);
-  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);assert.equal(executeBalance(id,{}).status,'invalid');
+  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);
+ const saved=capture(r,raw,{digits:4,decimal:','},'0.8.0');
+ const persisted=insert(initialData(),'calculations',{label:'Synthetic reference',notes:'',projectId:null,revisionParentId:null,snapshot:saved},{id:'20000000-0000-4000-8000-000000000001',now:1});
+ assert.ok(validatePayload(persisted));assert.equal(JSON.stringify(persisted.calculations[0].snapshot.outputsSI),JSON.stringify(r.valuesSI));assert.equal(saved.methodId,id);assert.equal(executeBalance(id,{}).status,'invalid');
  }
  assert.equal(executeBalance('B08-sensible',{mass:u(2,'kg'),cp:u(4,'kJkgK'),deltaT:u(18,'F'),confirmed:true}).status,'invalid');
  assert.equal(executeBalance('unknown',{}).status,'unavailable');

@@ -27,3 +27,6 @@ Fase 5 geaccepteerd op 87882186c9c424587da51a274ad45cdf8d2ab258; 15 warmtevarian
 
 ## Fase 7
 Fase 6 geaccepteerd op b31298cf9e7670d7b37da4d44ff4cbe08f87645c; 18 thermo/equipment varianten accepted. S01/S02/S04–07 kandidaat. Geen Core- of schemawijziging; geen merge/publicatie.
+
+## Fase 8
+Fase 7 geaccepteerd op ee825afc159038fc1b7152e00c6b9cf308aced27; acht statistiekvarianten accepted. Schema 2 introduceert expliciete immutable records en migratie lege schema 1; geen productiegegevens of Core wijziging. Geen merge/publicatie.

@@ -1,3 +1,4 @@
+import {savePanel,templatePicker,favoriteButton} from './workspace.js';
 import {h} from '../core/dom.js';
 import {STATISTICS_METHODS,DATA_UNITS,UNCERTAINTY_UNITS,executeStatistics} from '../engineering/modules/statistics/methods.js';
 import {parseCSV,decodeCSV,LIMITS} from '../engineering/modules/statistics/csv.js';
@@ -48,7 +49,7 @@ function resultNodes(id,r){
  }
  return rows;
 }
-export function renderStatistics(root){
+export function renderStatistics(root,ctx){
  const pick=sel(STATISTICS_METHODS.map(m=>[m.id,m.title])),delimiter=sel([[';','Puntkomma'],[',','Komma'],['\t','Tab']]),decimal=sel([[',','Komma (NL)'],['.','Punt (EN)']]);
  const [header,headerField]=check('Eerste rij is kopregel'),[confirmed,confirmField]=check('Bevestig eenheden, volgorde en vermelde modelaannames.'),[stable,stableField]=check('Onafhankelijke stabiliteits-, normaliteits- en onafhankelijkheidsbeoordeling uitgevoerd.');
  const csv=h('textarea',{rows:7,spellcheck:'false',autocomplete:'off'}),matrix=h('textarea',{rows:4,spellcheck:'false',autocomplete:'off'});
@@ -62,7 +63,7 @@ export function renderStatistics(root){
  field('CSV-bestand (lokaal)',file),field('Gegevens plakken of handmatig invoeren',csv),h('div',{class:'field-row'},field('CSV-scheidingsteken',delimiter),field('CSV-decimaalteken',decimal)),headerField,
  h('button',{type:'button',class:'btn',onClick:inspect},'Controleer gegevensvoorbeeld'),preview,options,confirmField,h('button',{type:'button',class:'btn btn-primary',onClick:calculate},'Analyseer procesdata'),result);
  root.append(shell);
- let checkedInput=null,readToken=0;
+ let checkedInput=null,readToken=0,templateOrigin=null;
  function error(message){result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{class:'form-error','data-stat-error':'true'},message));}
  function invalidate(){checkedInput=null;preview.replaceChildren();result.replaceChildren();confirmed.checked=false;stable.checked=false;}
  function config(){return {csv:csv.value,delimiter:delimiter.value,decimal:decimal.value,header:header.checked};}
@@ -95,7 +96,9 @@ export function renderStatistics(root){
     if(m.id==='S05')options.append(field('LSL (gekozen X-eenheid)',lsl),field('USL (gekozen X-eenheid)',usl),field('Referentie onafhankelijke stabiliteitsbeoordeling',evidence),stableField);
    }
   }
+  if(ctx)options.append(favoriteButton(ctx,m.id),templatePicker(ctx,m.id,loadTemplate));
  }
+ function loadTemplate(record){const raw={xColumn:0,yColumn:1,xUnit:'1',yUnit:'1',outputUnit:'1',basis:'sample',target:'',baseline:'',subgroupSize:'5',chartMode:'imr',correlationMode:'independent',matrix:'',coverage:'2',evidence:'',lsl:'',usl:'',...record.snapshot.originalInputs};readToken++;templateOrigin=record.id;csv.value=raw.csv;delimiter.value=raw.delimiter;decimal.value=raw.decimal;header.checked=raw.header;inspect();xCol.value=String(raw.xColumn);yCol.value=String(raw.yColumn);xUnit.value=raw.xUnit;yUnit.value=raw.yUnit;outUnit.value=raw.outputUnit;basis.value=raw.basis;target.value=raw.target;baseline.value=raw.baseline;subgroup.value=raw.subgroupSize;chartMode.value=raw.chartMode;correlationMode.value=raw.correlationMode;matrix.value=raw.matrix;coverage.value=raw.coverage;evidence.value=raw.evidence;lsl.value=raw.lsl;usl.value=raw.usl;setup();confirmed.checked=false;stable.checked=false;}
  function calculate(){
   const cfg=config();
   if(!checkedInput||Object.keys(cfg).some(k=>cfg[k]!==checkedInput[k])){error('Controleer eerst het gegevensvoorbeeld.');return;}
@@ -103,7 +106,10 @@ export function renderStatistics(root){
   const raw={...cfg,xColumn:xCol.value===''?-1:Number(xCol.value),yColumn:yCol.value===''?-1:Number(yCol.value),xUnit:xUnit.value,yUnit:yUnit.value,outputUnit:outUnit.value,basis:basis.value,target:target.value,baseline:baseline.value,subgroupSize:subgroup.value,chartMode:chartMode.value,correlationMode:correlationMode.value,matrix:matrix.value,coverage:coverage.value,evidence:evidence.value,confirmed:confirmed.checked,stable:stable.checked,lsl:lsl.value,usl:usl.value};
   try{
    const r=executeStatistics(pick.value,raw);if(!['valid','warning'].includes(r.status)){error(r.diagnostics.map(d=>d.message).join(' '));return;}
-   result.replaceChildren(h('h3',{},r.status==='warning'?'Resultaat met waarschuwing':'Resultaat (kandidaat)'),...r.diagnostics.map(d=>h('p',{class:'form-error'},d.message)),...resultNodes(pick.value,r));
+   result.replaceChildren(h('h3',{},r.status==='warning'?'Resultaat met waarschuwing':'Resultaat'),...r.diagnostics.map(d=>h('p',{class:'form-error'},d.message)),...resultNodes(pick.value,r));if(ctx){const keys=['csv','delimiter','decimal','header','confirmed'];const method=pick.value;
+   if(method==='S04')keys.push('outputUnit','correlationMode','coverage','evidence',...(raw.correlationMode==='correlated'?['matrix']:[]));
+   else{keys.push('xColumn','xUnit');if(method==='S01')keys.push('basis');if(method.startsWith('S02'))keys.push('yColumn','yUnit','target');if(method.startsWith('S06')||method==='S05'){keys.push('baseline');if(method==='S06-xbar'||method==='S05'&&raw.chartMode==='xbar')keys.push('subgroupSize');if(method==='S05')keys.push('chartMode','lsl','usl','stable','evidence');}}
+   result.append(savePanel(ctx,r,Object.fromEntries(keys.map(k=>[k,raw[k]])),{digits:6,decimal:','},templateOrigin));}
   }catch{error('Analyse buiten numeriek bereik of niet beschikbaar.');}
  }
  for(const ctrl of [csv,delimiter,decimal,header])ctrl.addEventListener('input',()=>{readToken++;invalidate();});
@@ -112,7 +118,7 @@ export function renderStatistics(root){
   catch(e){if(shell.isConnected&&token===readToken)error(e.message);}
   finally{if(shell.isConnected&&token===readToken)file.value='';}
  });
- for(const c of [pick,chartMode,correlationMode])c.addEventListener('change',setup);
+ pick.addEventListener('change',()=>{templateOrigin=null;setup();});for(const c of [chartMode,correlationMode])c.addEventListener('change',setup);
  options.addEventListener('input',e=>{result.replaceChildren();if(e.target!==stable){confirmed.checked=false;stable.checked=false;}});
  confirmed.addEventListener('change',()=>result.replaceChildren());stable.addEventListener('change',()=>result.replaceChildren());setup();
 }

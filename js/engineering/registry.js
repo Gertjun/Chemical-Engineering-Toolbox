@@ -13,7 +13,7 @@ export const CATEGORIES = Object.freeze([
   ['thermo','Thermodynamica en stofeigenschappen','Gassen, fasegedrag en eigenschappen'],
   ['equipment','Procesapparatuur','Tanks, capaciteit, mengen en scheiden'],
   ['statistics','Procesdata en statistiek','Regressie, meetonzekerheid en SPC'],
-].map(([id,title,description]) => Object.freeze({id,title,description,status:id==='statistics'?'implemented':'accepted'})));
+].map(([id,title,description]) => Object.freeze({id,title,description,status:'accepted'})));
 export const METHODS = Object.freeze([...UNIT_METHODS,...BALANCE_METHODS,...FLOW_METHODS,...HEAT_METHODS,...THERMO_METHODS,...EQUIPMENT_METHODS,...STATISTICS_METHODS]);
 export function listAvailableMethods() {
   return METHODS.filter(method => method.status === 'accepted');

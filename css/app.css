@@ -26,3 +26,6 @@
 .statistics-figure {margin:0;min-width:0;}
 .statistics-chart {display:block;width:100%;height:auto;max-width:900px;}
 .statistics-figure figcaption {font-size:.875rem;overflow-wrap:anywhere;}
+
+.snapshot-data {white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;max-width:100%;font-size:.875rem;}
+.workspace-comparison {width:100%;height:auto;max-width:650px;display:block;}
