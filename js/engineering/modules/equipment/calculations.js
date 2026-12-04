@@ -28,24 +28,24 @@ function lowerFraction(shape,z){
  const theta=2*Math.asin(Math.sqrt(z)); // acos(1-2z)
  // theta - sin(theta)cos(theta); series through theta^11
  const s=sq(theta);
- return checked((theta<.01?theta*s*(2/3+s*(-2/15+s*(4/315+s*(-2/2835+s*4/155925)))):theta-Math.sin(theta)*Math.cos(theta))/Math.PI,true);
+ return checked((theta<.1?theta*s*(2/3+s*(-2/15+s*(4/315+s*(-2/2835+s*4/155925)))):theta-Math.sin(theta)*Math.cos(theta))/Math.PI,true);
 }
-function filled(shape,z){frac(z);return z<=.5?lowerFraction(shape,z):checked(1-lowerFraction(shape,1-z));}
+function fractions(shape,level,height){const z=div(Math.min(level,height-level),height);const small=lowerFraction(shape,z);return level<=height/2?{filled:small,free:1-small}:{filled:1-small,free:small};}
 export function tank(x){
  confirm(x.confirmed);const g=geometry(x);
- let level,volume,fraction,iterations=0,residual=0;
+ let level,volume,fraction,freeVolume,iterations=0,residual=0;
  if(x.solve==='volume'){
   level=n(x.level,'Niveau');if(level>g.height)fail('range','Niveau boven geometrische hoogte.');
-  const z=div(level,g.height);fraction=filled(x.shape,z);
-  if(z>0&&z<1&&(fraction===0||fraction===1))fail('range','Vulfractie niet numeriek onderscheidbaar.');
-  volume=mul(fraction,g.capacity);
+  const state=fractions(x.shape,level,g.height);fraction=state.filled;
+  if(level>0&&level<g.height&&(fraction===0||fraction===1))fail('range','Vulfractie niet numeriek onderscheidbaar.');
+  volume=mul(fraction,g.capacity);freeVolume=mul(state.free,g.capacity);
  }else if(x.solve==='level'){
   volume=n(x.volume,'Volume');if(volume>g.capacity)fail('range','Volume boven geometrische inhoud.');
   fraction=div(volume,g.capacity);
   if(volume>0&&volume<g.capacity&&(fraction===0||fraction===1))fail('range','Vulfractie niet numeriek onderscheidbaar.');
   let z=fraction;
   if(['horizontal','sphere'].includes(x.shape)&&fraction!==0&&fraction!==1&&fraction!==.5){
-   const reflect=fraction>.5,target=reflect?1-fraction:fraction;
+   const reflect=fraction>.5,target=reflect?div(g.capacity-volume,g.capacity):fraction;
    let lo=0,hi=.5,converged=false;
    for(let i=1;i<=100;i++){
     const mid=(lo+hi)/2,actual=lowerFraction(x.shape,mid);
@@ -55,12 +55,13 @@ export function tank(x){
    if(!converged)fail('nonconverged','Niveau-inversie convergeert niet binnen 100 iteraties.');
   }
   level=mul(z,g.height);
-  const recomputed=filled(x.shape,div(level,g.height));
-  residual=checked(mul(recomputed,g.capacity)-volume);
+  const state=fractions(x.shape,level,g.height);freeVolume=mul(state.free,g.capacity);
+  residual=fraction<=.5?checked(mul(state.filled,g.capacity)-volume):checked((g.capacity-volume)-freeVolume);
   const scale=Math.min(volume,g.capacity-volume);
   if(Math.abs(residual)>1e-12*scale)fail('range','Niveau niet betrouwbaar representabel bij deze vulling.');
  }else fail('basis','Kies volume of niveau.');
- return ok({level,volume,capacity:g.capacity,fraction,freeVolume:mul(1-fraction,g.capacity),iterations,residual},['Geometrische inhoud, geen veilige vulgrens of gekalibreerde tanktabel.']);
+ if(Math.abs(add(volume,freeVolume)-g.capacity)>1e-12*g.capacity)fail('residual','Geometrische inhoud sluit niet numeriek.');
+ return ok({level,volume,capacity:g.capacity,fraction,freeVolume,iterations,residual},['Geometrische inhoud, geen veilige vulgrens of gekalibreerde tanktabel.']);
 }
 export function residence(x){
  confirm(x.confirmed);const volume=p(x.volume,'Werkvolume'),q=p(x.q,'Volumestroom');

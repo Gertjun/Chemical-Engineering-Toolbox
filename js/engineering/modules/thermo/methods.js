@@ -9,6 +9,7 @@ const out=(id,label,unit=null,suffix='')=>({id,label,unit,suffix});
 const src={
  GAS:{title:'NASA Glenn, Equation of State',url:'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/'},
  SI:{title:'BIPM SI Brochure',url:'https://www.bipm.org/en/si-brochure-9'},
+ MMHG:{title:'NIST SP811 B.9, conventionele mmHg',url:'https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9'},
  ANT:{title:'NIST WebBook SRD 69, Antoine parameters',url:'https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4'},
  PROP:{title:'NIST WebBook Guide',url:'https://webbook.nist.gov/chemistry/guide/'},
  AIR:{title:'ASHRAE Fundamentals 2025 SI ch.1 §5–6',url:'https://handbook.ashrae.org/handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx'}
@@ -26,7 +27,7 @@ def('T01','Ideale gaswet en inverse',['GAS','SI'],'pV = nRT','Eén homogene gasf
  choice('solve','Bereken',[['pressure','Druk'],['volume','Volume'],['amount','Mol'],['temperature','Temperatuur']]),
  ...[pressure,v,amount,temperature].map(f=>({...f,unless:['solve',f.id]}))
 ],[out('pressure','Absolute druk','kPaa'),out('volume','Volume','m3'),out('amount','Stofhoeveelheid','mol'),out('temperature','Temperatuur','C'),out('molarVolume','Molair volume','Lmol')],c.idealGas),
-def('T03','Dampdruk / inverse Antoine',['ANT'],'log(p) = A − B/(T+C)','Zuivere stof, geldige vloeistof-dampcorrelatie. Vul broncoëfficiënten en hun eigen eenheden/logbasis in; geen extrapolatie.',[
+def('T03','Dampdruk / inverse Antoine',['ANT','MMHG'],'log(p) = A − B/(T+C)','Zuivere stof, geldige vloeistof-dampcorrelatie. Vul broncoëfficiënten en hun eigen eenheden/logbasis in; geen extrapolatie.',[
  choice('solve','Bereken',[['pressure','Dampdruk'],['temperature','Temperatuur']]),substance,source,
  choice('tempBasis','Temperatuureenheid broncoëfficiënten',[['K','K'],['C','°C']]),
  choice('pressureBasis','Drukeenheid broncoëfficiënten',[['bara','bar abs'],['kPaa','kPa abs'],['Paa','Pa abs'],['mbara','mbar abs'],['mmHg','mmHg conventioneel']]),

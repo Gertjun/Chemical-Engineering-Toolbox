@@ -179,6 +179,13 @@ try{
   for(const [label,value] of [['Stofidentiteit (naam/CAS)','Water 7732-18-5'],['Bron, versie en geldigheid','NIST SRD69 Bridgeman Aldrich 1964'],['Antoine A','5,40221'],['Antoine B','1838,675'],['Antoine C','-31,737'],['Minimumtemperatuur bronbereik','-0,15'],['Maximumtemperatuur bronbereik','29,85'],['Temperatuur','20']])await tf(label,value);
   await tconfirm();await tc.click();await page.locator('[data-thermo-output=pressure]').filter({hasText:'2,337 kPa (abs)'}).waitFor();
   await tf('Temperatuur','50');await tc.click();await page.locator('[data-thermo-error]').waitFor();assert.equal(await page.locator('[data-thermo-output]').count(),0);
+  await tp.getByLabel('Bereken',{exact:true}).selectOption('temperature');
+  await tp.getByLabel('Temperatuur',{exact:true}).waitFor({state:'hidden'});
+  await tf('Absolute dampdruk','2,336727117682818886');await tc.click();await page.locator('[data-thermo-output=temperature]').filter({hasText:'20 °C'}).waitFor();
+  await tm.selectOption('T04');
+  for(const [label,value] of [['Stofidentiteit (naam/CAS)','Synthetische vloeistof'],['Bron, versie en geldigheid','Synthetische referentie'],['Enthalpiereferentie (toestand/nulpunt)','h=0 bij 0 °C'],['Temperatuur','20'],['Absolute druk','100'],['Dichtheid','800'],['Dynamische viscositeit','2'],['Soortelijke warmte cp','2'],['Specifieke enthalpie','-10']])await tf(label,value);
+  await tconfirm();await tc.click();await page.locator('[data-thermo-output=kinematicViscosity]').filter({hasText:'2,5 cSt'}).waitFor();
+  await tf('Enthalpiereferentie (toestand/nulpunt)','');await tc.click();await page.locator('[data-thermo-error]').waitFor();assert.equal(await page.locator('[data-thermo-output]').count(),0);
   const em=page.getByLabel('Apparatuurmethode'),ec=page.getByRole('button',{name:'Bereken apparatuur',exact:true});
   const ep=page.getByRole('region',{name:'Apparatuurcalculator'}),ef=async(label,value)=>ep.getByLabel(label,{exact:true}).fill(value);
   const econfirm=()=>ep.getByRole('checkbox',{name:'Bevestig de vermelde apparatuuraannames.'}).check();
@@ -218,7 +225,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.6.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.6.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();

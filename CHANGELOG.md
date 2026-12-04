@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1 — fase 6 eindkandidaat
+- Numeriek stabielere vrije ruimte van bijna volle tanks, extra kleine-segmentreferenties en Antoine-eenheidsbasischecks; aanvullende browserproeven T03/T04.
+
 ## 0.6.0 — fase 6 kandidaat (niet gepubliceerd)
 - Ideale gaswet, Antoine, gebruikersstofwaarden, vochtige lucht; tankniveau, capaciteit, mengen, filtratie, bezinking, eenvoudige inverse dimensionering, hydrostatica, energie en dimensieloze getallen. 18 varianten; fase 5 accepted. Geen stofdatabank, Core/schemawijziging.
 

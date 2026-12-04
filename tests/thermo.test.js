@@ -60,3 +60,14 @@ test('all T variants via SI adapter, provenance, no gauge pressure or delta temp
  assert.equal(executeThermo('T01',{solve:'volume',pressure:u(1,'barg'),amount:u(1,'mol'),temperature:u(300,'K'),confirmed}).status,'invalid');
  assert.equal(executeThermo('T01',{solve:'pressure',volume:u(1,'m3'),amount:u(1,'mol'),temperature:u(300,'dK'),confirmed}).status,'invalid');
 });
+
+test('T03 pressure coefficient units, rounded NIST mmHg reference and inverse',()=>{
+ // Synthetic Antoine at T+C=B and A=1 gives exactly one source pressure unit.
+ const x={...ant,a:1,b:300,c:0,minT:290,maxT:310,temperature:300,solve:'pressure'};
+ for(const [pressureBasis,expected] of [['Paa',1],['kPaa',1000],['bara',100000],['mbara',100],['mmHg',133.322387415]]){
+  const r=t.antoine({...x,pressureBasis}).values;close(r.pressure,expected);
+  close(t.antoine({...x,pressureBasis,solve:'temperature',pressure:r.pressure}).values.temperature,300);
+  if(pressureBasis==='mmHg')assert.ok(Math.abs(r.pressure-133.3224)<=.00005); // NIST SP811 B.9 last digit
+ }
+ bad(()=>t.antoine({...x,pressureBasis:'barg'}));bad(()=>t.antoine({...x,logBasis:'log2'}));
+});

@@ -92,3 +92,16 @@ test('all 14 equipment variants through SI adapter, invalid input has no values'
  for(const [id,raw,key,expected] of cases){const r=executeEquipment(id,raw);assert.ok(['valid','warning'].includes(r.status),id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected);
  assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);const invalid=executeEquipment(id,{});assert.equal(invalid.status,'invalid');assert.ok(!Object.hasOwn(invalid,'valuesSI'));}
 });
+
+test('E01 small segment precision and direct near-full free-volume symmetry',()=>{
+ const base={shape:'horizontal',diameter:2,length:4,solve:'volume',confirmed};
+ for(const [z,expected] of [[.000025,.000002666646666577380084314],[.0001,.00002133269332190431743759],[.001,.0006744168122446256063729]]){
+  close(e.tank({...base,level:2*z}).values.volume,expected);
+ }
+ const z=2**-20,expected=1.986820924078735421452e-8;
+ const low=e.tank({...base,level:2*z}).values,high=e.tank({...base,level:2*(1-z)}).values;
+ close(low.volume,expected);close(high.freeVolume,expected);close(low.volume,high.freeVolume);
+ close(high.volume+high.freeVolume,high.capacity);
+ const r=e.tank({shape:'rectangle',length:2,width:3,height:4,level:4*(1-z),solve:'volume',confirmed}).values;
+ close(r.freeVolume,24*z);
+});
