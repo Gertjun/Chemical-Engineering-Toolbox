@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 — werkruimte kandidaat
+- Identieke blur/change behoudt opslagpaneel; historische weergave, unitdefinities en geaccepteerd methode-archief opgenomen. Revisierelaties extra gevalideerd. Geen wijziging pure rekenfuncties.
+
 ## 0.8.0 — werkruimte kandidaat (niet gepubliceerd)
 - Expliciete versleutelde opslag van snapshots, projecten, notities, revisies, templates, favorieten, scenariovergelijking, JSON/CSV-export; schema 2, migratie leeg schema 1. 69 methoden accepted. Core ongewijzigd.
 

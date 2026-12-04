@@ -109,7 +109,7 @@ export function renderStatistics(root,ctx){
    result.replaceChildren(h('h3',{},r.status==='warning'?'Resultaat met waarschuwing':'Resultaat'),...r.diagnostics.map(d=>h('p',{class:'form-error'},d.message)),...resultNodes(pick.value,r));if(ctx){const keys=['csv','delimiter','decimal','header','confirmed'];const method=pick.value;
    if(method==='S04')keys.push('outputUnit','correlationMode','coverage','evidence',...(raw.correlationMode==='correlated'?['matrix']:[]));
    else{keys.push('xColumn','xUnit');if(method==='S01')keys.push('basis');if(method.startsWith('S02'))keys.push('yColumn','yUnit','target');if(method.startsWith('S06')||method==='S05'){keys.push('baseline');if(method==='S06-xbar'||method==='S05'&&raw.chartMode==='xbar')keys.push('subgroupSize');if(method==='S05')keys.push('chartMode','lsl','usl','stable','evidence');}}
-   result.append(savePanel(ctx,r,Object.fromEntries(keys.map(k=>[k,raw[k]])),{digits:6,decimal:','},templateOrigin));}
+   const rendered=Array.from(result.querySelectorAll('output'),o=>({label:o.previousElementSibling?.textContent??'',value:o.textContent}));result.append(savePanel(ctx,r,Object.fromEntries(keys.map(k=>[k,raw[k]])),{digits:6,decimal:',',rendered},templateOrigin));}
   }catch{error('Analyse buiten numeriek bereik of niet beschikbaar.');}
  }
  for(const ctrl of [csv,delimiter,decimal,header])ctrl.addEventListener('input',()=>{readToken++;invalidate();});

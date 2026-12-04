@@ -1,5 +1,5 @@
 import {METHODS} from '../engineering/registry.js';
-import {SOURCES,getUnit,toSI} from '../engineering/units/registry.js';
+import {SOURCES,getUnit,toSI,UNITS} from '../engineering/units/registry.js';
 import {VERSION as unitVersion} from '../engineering/units/quantities.js';
 import {LIMITS,bytes,equal} from './workspace.js';
 const getMethod=id=>METHODS.find(m=>m.id===id&&m.status==='accepted');
@@ -14,7 +14,9 @@ export function capture(result,raw,display,engineVersion){
  const m=getMethod(result.methodId);
  if(!m||m.version!==result.methodVersion||!['valid','warning'].includes(result.status))throw Error('Alleen geldige geaccepteerde methoden kunnen worden bewaard.');
  const refs=m.sourceRefs.map(s=>typeof s==='string'?{id:s,title:s,url:SOURCES[s]}:s);
- const snap=normalizeJSON(structuredClone({methodId:m.id,methodTitle:m.title,methodVersion:m.version,methodCommit:m.acceptedCommit,engineVersion,unitRegistryVersion:result.unitRegistryVersion??unitVersion,propertyDataset:null,
+ const ids=new Set();const scan=v=>{if(typeof v==='string'&&UNITS.some(u=>u.id===v))ids.add(v);else if(Array.isArray(v))v.forEach(scan);else if(v&&typeof v==='object')Object.values(v).forEach(scan);};scan(raw);scan(m.outputs??[]);scan(result.inputsSI?.inputUnits??[]);if(raw.context)ids.add('bara');if(raw.originalConditions){ids.add('bara');ids.add('C');}
+ const unitDefinitions=UNITS.filter(u=>ids.has(u.id));
+ const snap=normalizeJSON(structuredClone({methodId:m.id,methodTitle:m.title,methodVersion:m.version,methodCommit:m.acceptedCommit,engineVersion,unitRegistryVersion:result.unitRegistryVersion??unitVersion,propertyDataset:null,validationReportId:m.validationReportId,methodArchive:'https://github.com/Gertjun/Chemical-Engineering-Toolbox/tree/'+m.acceptedCommit,unitDefinitions,inputDefinitions:m.fields??null,
   originalInputs:raw,normalizedInputsSI:result.inputsSI,outputsSI:result.valuesSI,formulaSnapshot:m.formula,assumptions:m.assumptions,sourceRefs:refs,status:result.status,diagnostics:result.diagnostics??[],
   display:{...display,units:result.units??null,outputDefinitions:m.outputs??null}}));
  if(bytes(snap)>LIMITS.snapshotBytes)throw Error('Deze berekening is groter dan 200 kB; verklein de dataset voor opslag.');
@@ -54,7 +56,7 @@ function cell(v){
  let s=String(v??'');
  // Prefix spreadsheet formula/control prefixes even after whitespace. Text cells only;
  // numbers are passed separately so genuine negative numeric results remain numeric.
- if(typeof v!=='number'&&(/^\s*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s)))s="'"+s;
+ if(typeof v!=='number'&&(/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/.test(s)||/^[\s]*[\u0000-\u001f]/.test(s)))s="'"+s;
  return '"'+s.replaceAll('"','""')+'"';
 }
 export function exportCSV(record){

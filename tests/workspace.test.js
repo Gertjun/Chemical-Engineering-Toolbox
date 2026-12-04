@@ -72,6 +72,6 @@ test('scenario same semantic basis, historical version blocking, self-contained 
  assert.deepEqual(compareSnapshots(x,y),[{key:'value',a:2,b:3,difference:1}]);
  assert.throws(()=>compareSnapshots(x,{...y,snapshot:{...y.snapshot,methodVersion:'2.0.0'}}));
  assert.throws(()=>compareSnapshots(x,{...y,snapshot:{...y.snapshot,originalInputs:{...y.snapshot.originalInputs,to:'mg'}}}));
- const json=JSON.parse(exportJSON(y));assert.deepEqual(json.record,y);assert.ok(json.record.snapshot.formulaSnapshot);assert.ok(json.record.snapshot.sourceRefs.length);
+ const json=JSON.parse(exportJSON(y));assert.deepEqual(json.record,y);assert.ok(json.record.snapshot.formulaSnapshot);assert.ok(json.record.snapshot.sourceRefs.length);assert.equal(json.record.snapshot.unitDefinitions.find(u=>u.id==='g').scaleToSI,.001);assert.ok(json.record.snapshot.methodArchive.endsWith(json.record.snapshot.methodCommit));
  const csv=exportCSV(y);assert.ok(csv.includes("\"'=1+1\""));assert.ok(csv.includes("\"'\t@SUM(1;2)\""));assert.ok(csv.includes('snapshot.outputsSI.value'));
 });

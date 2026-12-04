@@ -247,7 +247,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.8.0')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.8.1')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Bekijk rekenmodules'}).waitFor();
@@ -329,6 +329,9 @@ try{
   await fillMass('2');assert.equal((await getData()).calculations.length,0);
   await up.getByText('Bewaar berekening (versleuteld)',{exact:true}).click();
   await up.getByLabel('Naam berekening').fill('Scenario A');
+  // Blurring the input and changing save metadata must not replace the panel.
+  await up.getByLabel('Notities berekening').fill('Synthetische snapshotnotitie');
+  assert.equal(await up.getByLabel('Naam berekening').inputValue(),'Scenario A');
   const projectId=(await getData()).projects[0].id;
   await up.getByLabel('Project berekening').selectOption(projectId);
   await up.getByRole('button',{name:'Bewaar snapshot',exact:true}).click();

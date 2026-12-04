@@ -85,7 +85,8 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
     return h('div',{class:'setting-line'},h('span',{},o.label),h('output',{['data-'+prefix+'-output']:o.id},value(v,o)));
    });
    result.replaceChildren(h('h3',{},r.status==='warning'?'Resultaat met waarschuwing':method.status==='accepted'?'Resultaat':'Resultaat (kandidaat)'),...r.diagnostics.map(d=>h('p',{class:'form-error',role:'status'},d.message)),...nodes);
-   if(ctx)result.append(savePanel(ctx,r,raw,{digits:Number(digits.value),decimal:decimal.value},templateOrigin));
+   if(ctx){const rendered=method.outputs.map(o=>o.columns?{label:o.label,rows:(Array.isArray(r.valuesSI[o.id])?r.valuesSI[o.id]:[r.valuesSI[o.id]]).map(row=>o.columns.map(c=>({label:c.label,value:value(row[c.id],c)})))}:{label:o.label,value:value(r.valuesSI[o.id],o)});
+    result.append(savePanel(ctx,r,raw,{digits:Number(digits.value),decimal:decimal.value,rendered},templateOrigin));}
   }catch{result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{class:'form-error',['data-'+prefix+'-error']:'true'},'Uitvoer buiten numeriek bereik.'));}
  }
  pick.addEventListener('change',()=>{templateOrigin=null;setup();});decimal.addEventListener('change',clear);digits.addEventListener('change',clear);setup();

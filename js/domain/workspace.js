@@ -60,7 +60,7 @@ export function validatePayload(d){
   const live=new Map(d.calculations.filter(r=>!r.deleted).map(r=>[r.id,r]));
   for(const r of live.values()){
    const seen=new Set([r.id]);let parent=r.revisionParentId;
-   while(parent&&live.has(parent)){if(seen.has(parent))return false;seen.add(parent);parent=live.get(parent).revisionParentId;}
+   while(parent&&live.has(parent)){if(seen.has(parent))return false;const p=live.get(parent);if(p.projectId!==r.projectId||p.snapshot.methodId!==r.snapshot.methodId)return false;seen.add(parent);parent=p.revisionParentId;}
   }
   // Budget excludes Core metadata, whose permanent deletion ledger must not be discarded.
   const {__pwaSync,...domain}=d;

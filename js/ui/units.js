@@ -26,12 +26,22 @@ export function renderUnits(root,ctx){
    h('p',{},'Niet gebruiken voor definitieve veiligheidskritische dimensionering.')));
  root.append(shell);
  const read=el=>parseNumber(el.value,decimal.value);
- let recalc=()=>{},captureRaw=()=>{},loadRaw=()=>{},templateOrigin=null;
+ let recalc=()=>{},captureRaw=()=>{},loadRaw=()=>{},templateOrigin=null,lastDisplay=null;
  function display(fn,formula,unit,contextText){
-  try{const y=fn();result.replaceChildren(h('h3',{},'Resultaat'),h('output',{class:'unit-result','data-unit-result':'true'},format(y,decimal.value,Number(digits.value))+' '+unit()),h('p',{},formula()),h('p',{},contextText()));if(ctx){try{const raw=captureRaw(),methodId=mode.value==='direct'?'unit-conversion':mode.value==='context'?'context-conversion':'gas-volume-conversion';result.append(savePanel(ctx,unitResult(methodId,raw,y),raw,{digits:Number(digits.value),decimal:decimal.value,outputText:format(y,decimal.value,Number(digits.value))+' '+unit(),outputValue:y,outputUnit:raw.to},templateOrigin));}catch(e){result.append(h('p',{},'Dit resultaat kan niet worden bewaard: '+e.message));}}}
-  catch(e){result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{role:'status',class:'form-error','data-unit-error':'true'},e instanceof UnitError?e.message:'Berekening niet beschikbaar.'));}
+  try{
+   const y=fn(),shown=format(y,decimal.value,Number(digits.value))+' '+unit(),methodId=mode.value==='direct'?'unit-conversion':mode.value==='context'?'context-conversion':'gas-volume-conversion';
+   let raw=null,saveError=null;try{if(ctx)raw=captureRaw();}catch(e){saveError=e.message;}
+   // The input and subsequent blur/change event can describe exactly the same calculation.
+   // Preserve the expanded save panel and its edited metadata in that case.
+   const signature=JSON.stringify([mode.value,raw,shown,y,decimal.value,digits.value,formula(),contextText(),templateOrigin,saveError]);
+   if(signature===lastDisplay&&result.childElementCount)return;
+   lastDisplay=signature;
+   result.replaceChildren(h('h3',{},'Resultaat'),h('output',{class:'unit-result','data-unit-result':'true'},shown),h('p',{},formula()),h('p',{},contextText()));
+   if(ctx)try{if(saveError)throw Error(saveError);result.append(savePanel(ctx,unitResult(methodId,raw,y),raw,{digits:Number(digits.value),decimal:decimal.value,outputText:shown,outputValue:y,outputUnit:raw.to,rendered:[{label:'Uitkomst',value:shown}]},templateOrigin));}catch(e){result.append(h('p',{},'Dit resultaat kan niet worden bewaard: '+e.message));}
+  }catch(e){lastDisplay=null;result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{role:'status',class:'form-error','data-unit-error':'true'},e instanceof UnitError?e.message:'Berekening niet beschikbaar.'));}
  }
  function setup(){
+  lastDisplay=null;
   body.replaceChildren();result.replaceChildren();
   const value=num(),from=select([]),to=select([]),extra=h('div',{class:'stack'});
   let kind,parameter,source,target,confirmed,gasBasis,pressure;
