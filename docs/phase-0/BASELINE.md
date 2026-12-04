@@ -1,0 +1,9 @@
+# Nulmeting — 4 december 2026
+- Private repository, main e01c5e2377e1242733ad58a8d892a564b5b7ad14, tree 18283eeacd1c4eed5974318d79a9ca570150cb92. Identiek aan Template main c6d93cad24d894a5bc231c58e0b11c262bac7922 (zelfde tree).
+- Geërfde app 1.6.1, Core 1.6.0 tag/commit 3cddf39ff1e145e9b6134449ab55f199d6a1c259, manifestchecksum 5205b2f36bb260bb325ce8b7cbef102f75970954fccb4fea7c1c850a859fc7f8. Lock gelezen; geen eigen byteverificatie uitgevoerd.
+- Core v1.8.0 officiële release, gepubliceerd 2026-12-04 08:10:53 UTC, tagcommit 5feed396cb7c96a2afdd6268599d7e39b72c26d2, ZIP en SHA256 asset aanwezig. Pinupgrade en inhoudsverificatie in fase 1.
+- [Uitgangs-CI](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47219966862) success op uitgangscommit. Geen engineeringbewijs.
+- CLAUDE.md, README, DECISIONS, NOTES, WISHLIST, CHANGELOG, ontwikkelstandaard, Core-contracten en app/config gelezen. Geen AGENTS.md in root; CLAUDE.md leidend. docs/PWA-CORE-CONTRACTS.md is historische beschrijving, nieuwe releasecontracten in fase 1 toetsen.
+- js/app.js gebruikt core UI en records, ctx.update; demo items.js; config nog Mijn App, mijn-app, workspaces/mijn-app/pwa-core-v1/vault.json. **Niet gebruiken of synchroniseren** vóór unieke app-identiteit; voorstel chemical-engineering-toolbox en workspaces/chemical-engineering-toolbox/pwa-core-v1/vault.json. Geen SyncData benaderd.
+- Workflow test.yml voert JS syntax, pin/precache, Node, Chromium uit; geërfde branchspecifieke performance-stappen zijn template-historie, in fase 1 beoordelen. Geen workflowwijziging nu. Geen runtime- of schemawijziging, merge, release, instellingenwijziging.
+- Fase 0 branch feature/phase-0-design. Referentiepatroon: template UI (rustig/volledig, grafiekvergroting, thema), Films & Series Backlog heeft afzonderlijke ontwerpbranch; concrete portfoliovergelijking en Core 1.8 contractaudit in fase 1.
