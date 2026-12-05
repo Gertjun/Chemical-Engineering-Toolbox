@@ -1,5 +1,6 @@
 import {UNIT_METHODS} from './units/methods.js';
 import {BALANCE_METHODS} from './modules/balances/methods.js';
+import {F08_METHOD} from './modules/flow/f08-method.js';
 import {FLOW_METHODS} from './modules/flow/methods.js';
 import {HEAT_METHODS} from './modules/heat/methods.js';
 import {THERMO_METHODS} from './modules/thermo/methods.js';
@@ -15,8 +16,9 @@ export const CATEGORIES = Object.freeze([
   ['statistics','Procesdata en statistiek','Regressie, meetonzekerheid en SPC'],
 ].map(([id,title,description]) => Object.freeze({id,title,description,status:'accepted'})));
 export const METHODS = Object.freeze([...UNIT_METHODS,...BALANCE_METHODS,...FLOW_METHODS,...HEAT_METHODS,...THERMO_METHODS,...EQUIPMENT_METHODS,...STATISTICS_METHODS]);
+export const CANDIDATE_STATUS_LABEL = 'Ontwikkelkandidaat · onafhankelijke wetenschappelijke beoordeling open';
 export function listAvailableMethods() {
-  return METHODS.filter(method => method.status === 'accepted');
+  return METHODS.filter(method => method.status === 'accepted' || method === F08_METHOD);
 }
 export function findAvailableMethod(id) {
   return listAvailableMethods().find(method => method.id === id) ?? null;

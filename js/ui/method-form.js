@@ -1,3 +1,4 @@
+import {CANDIDATE_STATUS_LABEL} from '../engineering/registry.js';
 import {savePanel,templatePicker,favoriteButton} from './workspace.js';
 import {h} from '../core/dom.js';
 import {displayValue} from '../engineering/method-adapter.js';
@@ -59,6 +60,7 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
   }
   function refresh(){for(const d of dependent)d.wrap.hidden=!!(d.when&&controls.get(d.when[0])?.value!==d.when[1]||d.unless&&controls.get(d.unless[0])?.value===d.unless[1]);if(hxFigure){const parallel=controls.get('configuration')?.value==='parallel';const src=parallel?'assets/diagrams/h02-parallel.svg':'assets/diagrams/h02-counterflow.svg';if(hxFigure.img.getAttribute('src')!==src)hxFigure.img.setAttribute('src',src);hxFigure.img.alt=parallel?'Gelijkstroom: links warme inlaat minus koude inlaat, rechts warme uitlaat minus koude uitlaat.':'Tegenstroom: links warme inlaat minus koude uitlaat, rechts warme uitlaat minus koude inlaat.';hxFigure.caption.textContent=parallel?'Gelijkstroombasis: beide stromen in dezelfde richting.':'Tegenstroombasis; ook gebruikt als referentie voor een ingevoerde correctiefactor.';}}
   const fields=h('div',{class:'stack'});details.replaceChildren(h('p',{},method.assumptions),fields);
+  if(method.candidateAcceptance)details.prepend(h('p',{},CANDIDATE_STATUS_LABEL+'; begrensde rekenmethode en geïsoleerde integratie aanvaard voor kandidaatvalidatie.'));
   if(method.id==='B07')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/b07-recycle.svg',alt:'Verse feed splitst in bypass en reactorfeed. Ongereageerde component gaat na de reactor naar scheider; teruggewonnen deel splitst in purge en recycle naar de reactorinlaat. De rest verlaat samen met bypass het systeem.'}),h('figcaption',{},'Schema voor één gevolgde component. Pijlen tonen stroomrichting, niet de grootte.')),fields);
   if(method.id==='F06-tank')details.insertBefore(h('figure',{class:'balance-diagram'},h('img',{src:'assets/diagrams/f06-npsh.svg',alt:'Tank met absolute druk boven de vloeistof. Hoogte z is niveau minus pomp-NPSH-datum. De zuigleiding heeft een verlieshoogte; dampdruk hoort bij de vloeistoftemperatuur.'}),h('figcaption',{},'Schematische hoogte- en drukreferenties. Geen beoordeling van de vereiste NPSH.')),fields);
   if(method.id.startsWith('H02-')){
@@ -84,7 +86,7 @@ export function renderMethodForm(root,{methods,execute,prefix,title,group,button
     if(o.columns){const rows=Array.isArray(v)?v:[v];return h('div',{class:'stack'},h('h4',{},o.label),...rows.map(row=>h('section',{class:'toolbox-panel'},...o.columns.map(c=>h('p',{},h('strong',{},c.label+': '),value(row[c.id],c))))));}
     return h('div',{class:'setting-line'},h('span',{},o.label),h('output',{['data-'+prefix+'-output']:o.id},value(v,o)));
    });
-   result.replaceChildren(h('h3',{},r.status==='warning'?'Resultaat met waarschuwing':method.status==='accepted'?'Resultaat':'Resultaat (kandidaat)'),...r.diagnostics.map(d=>h('p',{class:'form-error',role:'status'},d.message)),...nodes);
+   result.replaceChildren(h('h3',{},method.candidateAcceptance?'Kandidaatresultaat met waarschuwing':r.status==='warning'?'Resultaat met waarschuwing':'Resultaat'),...r.diagnostics.map(d=>h('p',{class:'form-error',role:'status'},d.message)),...nodes);
    if(ctx){const rendered=method.outputs.map(o=>o.columns?{label:o.label,rows:(Array.isArray(r.valuesSI[o.id])?r.valuesSI[o.id]:[r.valuesSI[o.id]]).map(row=>o.columns.map(c=>({label:c.label,value:value(row[c.id],c)})))}:{label:o.label,value:value(r.valuesSI[o.id],o)});
     result.append(savePanel(ctx,r,raw,{digits:Number(digits.value),decimal:decimal.value,rendered},templateOrigin));}
   }catch{result.replaceChildren(h('h3',{},'Geen resultaat'),h('p',{class:'form-error',['data-'+prefix+'-error']:'true'},'Uitvoer buiten numeriek bereik.'));}

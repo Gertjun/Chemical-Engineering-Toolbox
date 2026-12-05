@@ -1,5 +1,5 @@
 import {h} from '../core/dom.js';
-import {CATEGORIES,listAvailableMethods,findAvailableMethod} from '../engineering/registry.js';
+import {CATEGORIES,listAvailableMethods,findAvailableMethod,CANDIDATE_STATUS_LABEL} from '../engineering/registry.js';
 import {alive} from '../domain/workspace.js';
 const aliases={
  'unit-conversion':'units conversion kg bar °c kelvin druk temperatuur massa',
@@ -11,6 +11,7 @@ const aliases={
  'F04-series':'drukval drukverlies pressure drop serie leidingtraject',
  'F04-loss':'drukval drukverlies pressure drop diameter',
  'F05-power':'pompvermogen pump power','F05-head':'pump head opvoerhoogte',
+ 'F08-nozzle':'mondstuk nozzle samendrukbaar isentroop verstikte gasstroming choking',
  'F06-tank':'npsh cavitatie suction','F06-flange':'npsh cavitatie suction',
  'H02-duty':'lmtd warmtewisselaar heat exchanger duty','H02-area':'lmtd warmtewisselaar heat exchanger area',
  'T03':'antoine vapor pressure dampdruk','T01':'ideal gas law gaswet',
@@ -47,7 +48,7 @@ export function glyph(category){
  return svg;
 }
 const button=(label,action,cls='btn')=>h('button',{type:'button',class:cls,onClick:action},label);
-const methodButton=(m,open)=>h('button',{type:'button',class:'ux-method','data-method-id':m.id,onClick:()=>open(m.id)},h('span',{},m.title),h('small',{},m.id),h('span',{'aria-hidden':'true'},'›'));
+const methodButton=(m,open)=>h('button',{type:'button',class:'ux-method','data-method-id':m.id,onClick:()=>open(m.id)},h('span',{},m.title),h('small',{},m.id+(m.candidateAcceptance?' · '+CANDIDATE_STATUS_LABEL:'')),h('span',{'aria-hidden':'true'},'›'));
 export function renderCatalogue(root,{category=null,openCategory,openMethod,start=false}){
  const search=h('input',{type:'search',placeholder:'Bijv. NPSH, LMTD of tankniveau',autocomplete:'off'});
  const reset=button('Wis zoekopdracht',()=>{search.value='';show();search.focus();});reset.hidden=true;

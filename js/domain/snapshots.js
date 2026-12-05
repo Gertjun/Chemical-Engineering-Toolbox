@@ -1,8 +1,8 @@
-import {METHODS} from '../engineering/registry.js';
+import {findAvailableMethod} from '../engineering/registry.js';
 import {SOURCES,getUnit,toSI,UNITS} from '../engineering/units/registry.js';
 import {VERSION as unitVersion} from '../engineering/units/quantities.js';
 import {LIMITS,bytes,equal} from './workspace.js';
-const getMethod=id=>METHODS.find(m=>m.id===id&&m.status==='accepted');
+const archiveCommit=m=>m.candidateAcceptance?.commit??m.acceptedCommit;
 function normalizeJSON(v){
  if(typeof v==='number')return Object.is(v,-0)?0:v;
  if(Array.isArray(v))return v.map(normalizeJSON);
@@ -11,32 +11,32 @@ function normalizeJSON(v){
 }
 // Capture at calculation time, not by rereading potentially changed inputs.
 export function capture(result,raw,display,engineVersion){
- const m=getMethod(result.methodId);
- if(!m||m.version!==result.methodVersion||!['valid','warning'].includes(result.status))throw Error('Alleen geldige geaccepteerde methoden kunnen worden bewaard.');
+ const m=findAvailableMethod(result.methodId);
+ if(!m||m.version!==result.methodVersion||!['valid','warning'].includes(result.status))throw Error('Alleen geldige resultaten van beschikbare methoden kunnen worden bewaard.');
  const refs=m.sourceRefs.map(s=>typeof s==='string'?{id:s,title:s,url:SOURCES[s]}:s);
  const ids=new Set();const scan=v=>{if(typeof v==='string'&&UNITS.some(u=>u.id===v))ids.add(v);else if(Array.isArray(v))v.forEach(scan);else if(v&&typeof v==='object')Object.values(v).forEach(scan);};scan(raw);scan(m.outputs??[]);scan(result.inputsSI?.inputUnits??[]);if(raw.context)ids.add('bara');if(raw.originalConditions){ids.add('bara');ids.add('C');}
  const unitDefinitions=UNITS.filter(u=>ids.has(u.id));
- const snap=normalizeJSON(structuredClone({methodId:m.id,methodTitle:m.title,methodVersion:m.version,methodCommit:m.acceptedCommit,engineVersion,unitRegistryVersion:result.unitRegistryVersion??unitVersion,propertyDataset:null,validationReportId:m.validationReportId,methodArchive:'https://github.com/Gertjun/Chemical-Engineering-Toolbox/tree/'+m.acceptedCommit,unitDefinitions,inputDefinitions:m.fields??null,
+ const snap=normalizeJSON(structuredClone({methodId:m.id,methodTitle:m.title,methodVersion:m.version,methodCommit:archiveCommit(m),...(m.candidateAcceptance?{methodStatus:m.status,candidateAcceptance:m.candidateAcceptance}:{}),engineVersion,unitRegistryVersion:result.unitRegistryVersion??unitVersion,propertyDataset:null,validationReportId:m.validationReportId,methodArchive:'https://github.com/Gertjun/Chemical-Engineering-Toolbox/tree/'+archiveCommit(m),unitDefinitions,inputDefinitions:m.fields??null,
   originalInputs:raw,normalizedInputsSI:result.inputsSI,outputsSI:result.valuesSI,formulaSnapshot:m.formula,assumptions:m.assumptions,sourceRefs:refs,status:result.status,diagnostics:result.diagnostics??[],
   display:{...display,units:result.units??null,outputDefinitions:m.outputs??null}}));
  if(bytes(snap)>LIMITS.snapshotBytes)throw Error('Deze berekening is groter dan 200 kB; verklein de dataset voor opslag.');
  return snap;
 }
 export function unitResult(methodId,raw,value){
- const m=getMethod(methodId),context=raw.context??undefined;
+ const m=findAvailableMethod(methodId),context=raw.context??undefined;
  let inputSI=toSI(raw.value,raw.from,context),outputSI=toSI(value,raw.to,context);
  // Gauge SI remains relative Pa; also record absolute pressure separately.
  const fromGauge=getUnit(raw.from).kind==='pressureGauge',toGauge=getUnit(raw.to).kind==='pressureGauge';
  return {methodId,methodVersion:m.version,unitRegistryVersion:unitVersion,status:'valid',inputsSI:{value:inputSI,fromKind:getUnit(raw.from).kind,...(fromGauge?{absolutePressurePa:inputSI+context.referencePressurePa}:{}),...(raw.context?{context:raw.context}:{}),...(raw.parameter!==undefined?{parameter:raw.parameter,parameterKind:raw.parameterKind}:{}),...(raw.source?{source:raw.source,target:raw.target,confirmed:raw.confirmed}:{} )},valuesSI:{value:outputSI,...(toGauge?{absolutePressurePa:outputSI+context.referencePressurePa}:{})},diagnostics:[],units:{outputKind:getUnit(raw.to).kind,originalOutputUnit:raw.to}};
 }
 export function availability(s){
- const m=getMethod(s.methodId);
- return !!m&&m.version===s.methodVersion&&m.acceptedCommit===s.methodCommit&&s.unitRegistryVersion===unitVersion&&s.propertyDataset===null;
+ const m=findAvailableMethod(s.methodId);
+ return !!m&&m.version===s.methodVersion&&archiveCommit(m)===s.methodCommit&&(m.candidateAcceptance?s.methodStatus===m.status&&equal(s.candidateAcceptance,m.candidateAcceptance):s.methodStatus===undefined)&&s.unitRegistryVersion===unitVersion&&s.propertyDataset===null;
 }
 // Strict comparability: no vector, property/context, unit semantics, or definition assumptions.
 export function compareSnapshots(a,b){
  const x=a.snapshot,y=b.snapshot;
- if(x.methodId!==y.methodId||x.methodVersion!==y.methodVersion||x.methodCommit!==y.methodCommit||x.unitRegistryVersion!==y.unitRegistryVersion||!equal(x.propertyDataset,y.propertyDataset)||!equal(x.unitDefinitions,y.unitDefinitions)||!equal(x.display.units,y.display.units)||!equal(x.display.outputDefinitions,y.display.outputDefinitions)||!equal(x.formulaSnapshot,y.formulaSnapshot)||!equal(x.assumptions,y.assumptions)||!equal(x.sourceRefs,y.sourceRefs))throw Error('Andere methodeversie, bron of uitvoerbasis; alleen afzonderlijk raadplegen.');
+ if(x.methodId!==y.methodId||x.methodStatus!==y.methodStatus||!equal(x.candidateAcceptance??null,y.candidateAcceptance??null)||x.methodVersion!==y.methodVersion||x.methodCommit!==y.methodCommit||x.unitRegistryVersion!==y.unitRegistryVersion||!equal(x.propertyDataset,y.propertyDataset)||!equal(x.unitDefinitions,y.unitDefinitions)||!equal(x.display.units,y.display.units)||!equal(x.display.outputDefinitions,y.display.outputDefinitions)||!equal(x.formulaSnapshot,y.formulaSnapshot)||!equal(x.assumptions,y.assumptions)||!equal(x.sourceRefs,y.sourceRefs))throw Error('Andere methodeversie, bron of uitvoerbasis; alleen afzonderlijk raadplegen.');
  // General results can depend on semantic choices or different component/stream sets.
  // Compare only scalar outputs when nonnumeric input context is identical.
  const context=v=>Array.isArray(v)?v.map(context):v!==null&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,val])=>[k,context(val)])):typeof v==='number'?'#number':v;

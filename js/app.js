@@ -1,6 +1,6 @@
 import { h } from './core/dom.js';
 import { initialData, migrate, merge, SCHEMA, getMutationTimestamp } from './domain/workspace.js';
-import { CATEGORIES, findAvailableMethod, listAvailableMethods } from './engineering/registry.js';
+import { CATEGORIES, findAvailableMethod, listAvailableMethods, CANDIDATE_STATUS_LABEL } from './engineering/registry.js';
 import { renderCatalogue, renderStart, glyph, methodIllustration } from './ui/catalogue.js';
 import { SOURCES } from './engineering/units/registry.js';
 import { APP } from './config.js';
@@ -96,11 +96,11 @@ export const app = {
       renderWorkspace(root,ctx,{openMethod:id=>route(root,ctx,null,id)});
     }else if(ctx.screen==='references'){
       root.append(h('h1',{},'Referenties'),section('Wetenschappelijke vrijgave',
-        text('Er zijn '+listAvailableMethods().length+' vrijgegeven methoden.')),
+        text('Er zijn '+listAvailableMethods().filter(m=>m.status==='accepted').length+' vrijgegeven methoden.')),
         section('Beperkingen',text('Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke compliance of installatievrijgave.')));
       for(const c of CATEGORIES){
        const methods=listAvailableMethods().filter(m=>m.category===c.id);
-       root.append(section(c.title,...methods.map(m=>h('details',{},h('summary',{},m.title+' · '+m.id),text('Technisch geaccepteerd · versie '+m.version),text(m.assumptions),text(m.formula),...m.sourceRefs.map(s=>typeof s==='string'?h('p',{},h('a',{href:SOURCES[s],target:'_blank',rel:'noopener noreferrer'},s)):h('p',{},h('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title))),button('Open berekening',()=>route(root,ctx,null,m.id))))));
+       root.append(section(c.title,...methods.map(m=>h('details',{},h('summary',{},m.title+' · '+m.id),text((m.candidateAcceptance?CANDIDATE_STATUS_LABEL:'Technisch geaccepteerd')+' · versie '+m.version),text(m.assumptions),text(m.formula),...m.sourceRefs.map(s=>typeof s==='string'?h('p',{},h('a',{href:SOURCES[s],target:'_blank',rel:'noopener noreferrer'},s)):h('p',{},h('a',{href:s.url,target:'_blank',rel:'noopener noreferrer'},s.title))),button('Open berekening',()=>route(root,ctx,null,m.id))))));
       }
     }else{
       renderStart(root,ctx,{catalogue:()=>route(root,ctx),category:id=>route(root,ctx,id),method:id=>route(root,ctx,null,id),workspace:()=>{ctx.go('workspace');focusHeading(root);},record:id=>{ctx.go('workspace');const target=Array.from(root.querySelectorAll('[data-record-id]')).find(el=>el.dataset.recordId===id);if(target){target.querySelector('details[data-snapshot-detail]').open=true;const heading=target.querySelector('h3');heading.tabIndex=-1;heading.focus();}else ctx.toast('Berekening niet meer beschikbaar.','error');}});
