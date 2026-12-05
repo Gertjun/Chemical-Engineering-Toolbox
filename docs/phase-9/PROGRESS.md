@@ -49,3 +49,8 @@ CI [#43](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47
 ### WP9.1a — tweede brontranscriptie en Maxwell-consistentie
 
 CI [47510080414](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47510080414) completed success op voorafgaande HEAD d0bc918b633bb18ec5bc5fa72bf16fb562c04c7b. Nieuwe [bronreview](IF97-PREFLIGHT.md) vergelijkt 99 termen exact (262 velden) tegen afzonderlijke visuele transcriptie en controleert 9 verzadigingspunten met Eq.35 (27/27 Prague-vergelijkingen). Geen menselijke review, geen bronpoortsluiting, geen productiecode. Formeel 112/189 en 3/45.
+
+
+### WP9.4 — geprojecteerde trust-region ontwerpproef
+
+[S03-SPEC](S03-SPEC.md) aangevuld met een haalbare Cauchy-referentiestap en QR-modelvergelijking, expliciete radius-/dempingsupdates en monotone verfijning. Lokale Python/SciPy-proeven: 3/3 NIST-starts binnen bestaande V9-09-grenzen (webtranscriptie, geen nieuwe bytehash), exact-model-fixture na verfijning binnen bestaande tolerantie, beide ambiguïteitsstarts, actieve grens en rang-/budget-/overloopdiagnoses. Nog uitsluitend ontwerpprototype; bronpoort en productie- en onafhankelijke validatie open. Formele 112/189 en 3/45.
