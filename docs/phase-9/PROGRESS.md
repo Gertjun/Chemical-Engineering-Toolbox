@@ -39,3 +39,8 @@ WP9.4 – [numerieke specificatie en fixturemanifest](S03-SPEC.md) voorbereid, i
 ### Overname Chat — S03 grensreview
 
 CI [#43](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47507996968) completed success op de voorafgaande HEAD 80142ed2041d8b0c178df7c058eb0429a2ca9ad0, job 145636571768. Alle bestaande domein-, Core/precache-, offline-, upgrade-, UX- en F08-stappen success. Onafhankelijke [S03-review](S03-SPEC.md) levert S03-B01 (gekoppelde LM-stap kan op grens vastlopen) en S03-A01 (twee analytisch even goede minima met volle rang), lokaal gereproduceerd met externe Python/SciPy. De bronpoort blijft open voor definitieve safeguarded zoekstrategie, volledige bronreview en onafhankelijke kandidaatvalidatie. Geen versoepeling van V9-09, geen productiecode, geen nieuwe acceptatie. Formele 112/189 (59,3%), fase 9 3/45. Main en Core-pin ongewijzigd.
+
+
+### WP9.1a — dimensionele IF97-referentie
+
+[IF97-PREFLIGHT](IF97-PREFLIGHT.md) uitgebreid met controle van SI-dimensies, een visuele en tekstuele bronweergavecontrole van de coëfficiënten, 30/30 gepubliceerde eigenschapsreferenties (6 toestanden) via onafhankelijke hoogprecisie-Gibbsderivaten en vijf verzadigings-Gibbscontroles. De grensovergang bij 623.15 K en de numerieke afwijking op B23 bij 863.15 K zijn gekwantificeerd. Volledige onafhankelijke tweede transcriptie, definitieve domeinband, Maxwell-proeven en fixturemanifest nog open; geen productiemethode of PASS geclaimd. Formeel onveranderd 112/189 en 3/45.
