@@ -28,3 +28,7 @@ Fasen 0–8.5 zijn formeel 109/109, fase 9 is 3/45 en fase 10 is 0/35. Totaal 11
 - WP9.3a T02: primaire bron, onafhankelijke wortelreferenties en modelgrenzen open. WP9.3b T04: bronrechten en validatie van stofgegevens open. WP9.3c T05: voorbereidende [mengselfixtures](T05-PREFLIGHT.md), definitief domein en bronnen open.
 - WP9.3d T06 en WP9.4 S03: [nieuwe referentiecontroles](T06-S03-PREFLIGHT.md) voor ideaal fase-evenwicht en NIST Misra1a. De volledige bron- en fixturepoorten blijven open. WP9.5 wacht op de voorliggende acceptaties.
 - WP5b: overname afzonderlijk plannen na de F08-mijlpaal. Het geaccepteerde governancedossier blijft bevroren; actuele voorblobs en sectieharmonisatie zijn vereist.
+
+### WP9.4 · onafhankelijke Misra1a-referenties
+
+Alle drie NIST-startpunten uitgevoerd met een externe referentieoptimizer. De referentietoleranties zijn gehaald. Twee analytische fixtures voor een actieve bovengrens en rangverlies zijn voorbereid. Zie [T06-S03-PREFLIGHT](T06-S03-PREFLIGHT.md). De S03-bronpoort blijft open voor het definitieve fixturemanifest en de Toolbox-convergentie- en domeinspecificatie. Formele stand 112/189 en fase 9 3/45.

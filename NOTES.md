@@ -49,3 +49,6 @@ Opdrachtgever heeft ontwerp/herijking geautoriseerd. Ontwerpbranch feature/phase
 
 ## 5 december — hervatting fase 9
 F08 exacte eerder geteste kandidaat ecb40f4a6769b0f7ee2e6b83d706d79935c71055 blijft ter deelacceptatie; CI #34 success. Documentatie en synthetische T05-referenties voorbereid, geen runtime-effect. Zie docs/phase-9/PROGRESS.md en T05-PREFLIGHT.md. Geen handmatige volledige CI voor docs-only; eventuele automatische PR-run is nieuw bewijs voor die eigen commit, geen vervanging van F08-bewijs.
+
+## 5 december 2026 – S03-referentieproeven
+Onafhankelijke Misra1a-vergelijking voor de drie vooraf vastgelegde starts en analytische fixtures voor actieve begrenzing en rangverlies. Zie [de fase-9-voorbereiding](docs/phase-9/T06-S03-PREFLIGHT.md).

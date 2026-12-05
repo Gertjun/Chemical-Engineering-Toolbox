@@ -39,3 +39,23 @@ with localcontext() as ctx:
 De primaire LM-bron is [J. J. Moré, Argonne National Laboratory, 1977, §§2–3 en 6](https://digital.library.unt.edu/ark:/67531/metadc1448594/). Het [archiefexemplaar](https://digital.library.unt.edu/ark:/67531/metadc1448594/m2/1/high_res_d/7256021.pdf) heeft SHA-256 `5d72d5b8befc5d3a29c0b2061e32e208531d17b2e7d07e608c34be6ac19104b9`. §3 beschrijft het gestapelde gedempte kleinste-kwadratenprobleem en QR met kolompivotering; §6 behandelt de schaling. Dit levert geen geverifieerde strategie voor activering van parametergrenzen of KKT-aftekening.
 
 Een exacte synthetische referentie voor `y = a exp(b x)` gebruikt `x = (0, 1, 2, 3)`, `y = (3, 6, 12, 24)`, `a = 3`, `b = ln(2)` en wiskundige SSE nul. Neem voor de numerieke toets een expliciete absolute SSE-tolerantie op basis van de orde van grootte en de outputdimensie, zoals V9-09 vereist. Open vóór implementatie. Leg de strategie voor actieve parametergrenzen en de schalen voor KKT, stapgrootte en rang vast. Breid het fixturemanifest uit met numerieke afgeleidecontrole, actieve begrenzing, niet-convergentie en rangverlies. Beoordeel distributietoestemming afzonderlijk als de NIST-data later gebundeld worden.
+
+
+### Uitgevoerde Misra1a-referentieproef
+
+Uitgevoerd met Python 3.12.16, NumPy 2.3.5 en SciPy 1.17.0. De [controle](../../dev/phase-9/s03-reference-check.py) gebruikt de ongewijzigde NIST-download als invoer. Draai `python dev/phase-9/s03-reference-check.py /pad/naar/Misra1a.dat`. De onafhankelijke optimizer gebruikt trust-region reflective met een numerieke driepunts-Jacobiaan, zonder parametergrenzen voor deze referentieproef. De parameterschalen zijn max |y| en 1/max |x|.
+
+| Start (a, b) | a | b | SSE | Grootste relatieve fout tegen NIST |
+|---|---:|---:|---:|---:|
+| (500, 0.0001) | 238.94212920633 | 0.00055015643173209 | 0.12455138894440 | 1.42e-10 |
+| (250, 0.0005) | 238.94212917933 | 0.00055015643180466 | 0.12455138894440 | 3.54e-11 |
+| Gecertificeerde parameters | 238.94212917992 | 0.00055015643180320 | 0.12455138894440 | 3.54e-11 |
+
+Alle drie voldoen aan de referentietolerantie van V9-09 (1e-5 relatief). Vanaf de gecertificeerde start blijft de SSE binnen de toegestane relatieve verslechtering van 1e-10. SciPy beëindigde alle drie runs op stapgrootte. De resultaten leggen de vergelijkingswaarden vast. De volledige Toolbox-convergentietoets vereist ook KKT, stabiele doelfunctie en rangcontrole.
+
+### Analytische fixtures voor begrenzing en rangverlies
+
+- Actieve bovengrens. Gebruik y = a exp(b x), x = (0, 1, 2), y = (3, 6, 12), a ≥ 0 en b ≤ 0. Iedere toegelaten voorspelling is niet-stijgend. Voor een stijgende meetreeks kan een niet-stijgende fit de constante fit op het gemiddelde niet verbeteren: hun gecentreerde inproduct is hoogstens nul. Het optimum is a = 7, b = 0, SSE = 42. De ongeschaalde SSE-afgeleiden op dit punt zijn ∂SSE/∂a = 0 en ∂SSE/∂b = −126. De negatieve b-afgeleide is verenigbaar met de actieve bovengrens.
+- Rangverlies. Gebruik hetzelfde model met x = (1, 1, 1) en y = (6, 6, 6). Alle rijen van de Jacobiaan zijn identiek en iedere combinatie met a exp(b) = 6 heeft SSE nul. Verifieer dat de methode geen gevalideerde fit levert, ook bij exact nul residu.
+
+De schalen voor de Toolbox-convergentietoets, de begrensde zoekstrategie, de niet-convergentiefixture en het volledige fixturemanifest blijven open vóór productiecode.
