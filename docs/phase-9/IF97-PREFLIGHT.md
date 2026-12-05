@@ -59,3 +59,24 @@ De Python 3.13.5/mpmath 1.3.0 referentiegenerator gebruikt 60 decimale significa
 Bij 273.16, 300, 500, 600 en 623.15 K, p uit Eq.30, zijn de absolute R1/R2 Gibbsverschillen respectievelijk 3.68494, 5.90757, 3.06851, 0.39674 en 5.05425 J/kg, binnen de brongebonden Prague-grens 200 J/kg van §10.2 Tabel 44. Latente enthalpie en verschil in specifiek volume zijn positief bij alle vijf probes. Dit is alleen de delta-g-deelcontrole; de onafhankelijke Maxwell-vergelijking van delta-p_sat en delta-T_sat staat nog open. Niet afdwingen dat beide regio's exact dezelfde Gibbswaarde geven. R1/R3, R2/R3 en R2/R5 numerieke consistenties worden niet als gevalideerd aangemerkt omdat R3/R5 niet in scope zijn. Vijf extra high-precision grensnabije toestanden zijn door de generator afgedrukt als voorbereidende referenties; definitief fixturemanifest en expliciete negatieve classificatiefixtures moeten nog vastgelegd worden.
 
 Geen bronpoortsluiting, implementatie, methodestatuswijziging, nieuwe runtime-afhankelijkheid of acceptatie. mpmath is uitsluitend een lokaal ontwikkelhulpmiddel. Coëfficiëntenvergelijking, finale grensband, volledige §10.2-controle en definitief fixturemanifest blijven vereist.
+
+
+## Tweede tabeltranscriptie en Maxwell-review — 5 december 2026
+
+De officiële IAPWS PDF opnieuw visueel geraadpleegd, gedrukte pp. 6 (Tabel 1 forward), 7 (Tabel 2), 13 (Tabel 10), 14 (Tabel 11), 34 (Tabel 34) en 42–43 (Eq.35, Tabel 44). Een afzonderlijke transcriptie in bronwetenschappelijke notatie is exact decimaal vergeleken met de eerder vastgelegde Python-referentie, zonder afronding naar binary64 bij de coëfficiëntenvergelijking. 99/99 termen/coëfficiënten, 262/262 afzonderlijke velden (inclusief exponenten) overeenkomend. Dit is onafhankelijk van de beoogde productiecode en een afzonderlijke transcriptie door dezelfde AI-uitvoerder, geen menselijke wetenschappelijke review.
+
+[Reproduceerbaar controlescript](../../dev/phase-9/if97-table-maxwell-review.mjs), Node-compatible, uitgevoerde JS-controle bij deze wijziging. De Gibbsfuncties voor beide fasen worden gebruikt om met bisectie g_liquid=g_vapor op te lossen, bij vaste T en bij vaste Eq.30-verzadigingsdruk p. Uitsluitend voor de consistentieproef mogen de mathematische Gibbsfuncties net buiten hun stabiele domein worden geëvalueerd; absoluut geen toelating van zulke toestanden in de calculator. De Eq.30-druk dient als referentie, de temperatuur is de bijbehorende T (geen afzonderlijke Eq.31-implementatie). De absolute Gibbsresiduen van de gevonden wortels zijn <1e-6 J/kg. Officiële §10.2 Tabel 44 Prague-grenzen voor de toepasselijke sectie zijn 0.05% voor druk, 0.02% voor temperatuur, 200 J/kg voor Gibbs. De tabel meldt daarnaast werkelijk gemeten maxima 0.0069%, 0.0006%, 12 J/kg over veel meer punten; die zijn geen door deze steekproef bewezen globale maxima.
+
+| T (K) | p Eq.30 (Pa) | Maxwell Δp (%) | Maxwell ΔT (%) | g_l-g_v (J/kg) |
+|---:|---:|---:|---:|---:|
+| 273.16 | 611.6570000 | 0.002924617 | -0.000147344 | 3.684938879 |
+| 300 | 3536.5894130 | 0.004274323 | -0.000242379 | 5.907571504 |
+| 350 | 41681.8004093 | -0.005484877 | 0.000379169 | -8.781485224 |
+| 400 | 245753.1863041 | -0.003465466 | 0.000284542 | -6.210852227 |
+| 450 | 932041.0791359 | 0.003868004 | -0.000367982 | 7.452090353 |
+| 500 | 2638897.7562732 | 0.001559394 | -0.000167942 | 3.068514319 |
+| 550 | 6117055.6396594 | -0.001135441 | 0.000135315 | -2.114965694 |
+| 600 | 12344314.5783766 | -0.000263569 | 0.000033829 | -0.396743788 |
+| 623.15 | 16529164.2526045 | -0.004330182 | 0.000566150 | -5.054245229 |
+
+Alle 9/9 punten voldoen aan de drie officiële Prague-grenzen; 27/27 vergelijkingen. Geen algemene domeinclaim. Eq.31 blijft via de eerder uitgevoerde impliciete referentieproef en toekomstige productietest te controleren. Nog open vóór bronpoortsluiting: definitieve p-ondergrens en numerieke grensbanden, finale fixturemanifest met generatorversies en hashes, onafhankelijke hoogprecisie-proeven voor extra toestanden en controle van de exacte kandidaatcoëfficiënten. Geen productie-implementatie of methodeacceptatie.

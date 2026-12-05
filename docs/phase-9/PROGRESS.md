@@ -44,3 +44,8 @@ CI [#43](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47
 ### WP9.1a — dimensionele IF97-referentie
 
 [IF97-PREFLIGHT](IF97-PREFLIGHT.md) uitgebreid met controle van SI-dimensies, een visuele en tekstuele bronweergavecontrole van de coëfficiënten, 30/30 gepubliceerde eigenschapsreferenties (6 toestanden) via onafhankelijke hoogprecisie-Gibbsderivaten en vijf verzadigings-Gibbscontroles. De grensovergang bij 623.15 K en de numerieke afwijking op B23 bij 863.15 K zijn gekwantificeerd. Volledige onafhankelijke tweede transcriptie, definitieve domeinband, Maxwell-proeven en fixturemanifest nog open; geen productiemethode of PASS geclaimd. Formeel onveranderd 112/189 en 3/45.
+
+
+### WP9.1a — tweede brontranscriptie en Maxwell-consistentie
+
+CI [47510080414](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47510080414) completed success op voorafgaande HEAD d0bc918b633bb18ec5bc5fa72bf16fb562c04c7b. Nieuwe [bronreview](IF97-PREFLIGHT.md) vergelijkt 99 termen exact (262 velden) tegen afzonderlijke visuele transcriptie en controleert 9 verzadigingspunten met Eq.35 (27/27 Prague-vergelijkingen). Geen menselijke review, geen bronpoortsluiting, geen productiecode. Formeel 112/189 en 3/45.
