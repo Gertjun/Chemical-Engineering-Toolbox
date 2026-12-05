@@ -32,3 +32,5 @@ Fasen 0–8.5 zijn formeel 109/109, fase 9 is 3/45 en fase 10 is 0/35. Totaal 11
 ### WP9.4 · onafhankelijke Misra1a-referenties
 
 Alle drie NIST-startpunten uitgevoerd met een externe referentieoptimizer. De referentietoleranties zijn gehaald. Twee analytische fixtures voor een actieve bovengrens en rangverlies zijn voorbereid. Zie [T06-S03-PREFLIGHT](T06-S03-PREFLIGHT.md). De S03-bronpoort blijft open voor het definitieve fixturemanifest en de Toolbox-convergentie- en domeinspecificatie. Formele stand 112/189 en fase 9 3/45.
+
+WP9.4 – [numerieke specificatie en fixturemanifest](S03-SPEC.md) voorbereid, inclusief onafhankelijk uitgevoerde synthetische referentiecontroles. CI [#42](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47506735687) slaagde op de voorafgaande S03-referentiecommit. Begrensde zoekstrategie en ambiguïteitsfixture nog te beoordelen vóór productiecode.
