@@ -54,3 +54,8 @@ CI [47510080414](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions
 ### WP9.4 — geprojecteerde trust-region ontwerpproef
 
 [S03-SPEC](S03-SPEC.md) aangevuld met een haalbare Cauchy-referentiestap en QR-modelvergelijking, expliciete radius-/dempingsupdates en monotone verfijning. Lokale Python/SciPy-proeven: 3/3 NIST-starts binnen bestaande V9-09-grenzen (webtranscriptie, geen nieuwe bytehash), exact-model-fixture na verfijning binnen bestaande tolerantie, beide ambiguïteitsstarts, actieve grens en rang-/budget-/overloopdiagnoses. Nog uitsluitend ontwerpprototype; bronpoort en productie- en onafhankelijke validatie open. Formele 112/189 en 3/45.
+
+
+### WP9.1a — begrensde numerieke bronreviewkandidaat
+
+[T08-SPEC](T08-SPEC.md), vooraf gegenereerd V9-01 [fixturemanifest](../../dev/phase-9/fixtures/if97-fixtures.json) en lokale interval-/tripelpuntfoutbegrotingen. R4 1400 en B23 961 temperatuurcellen volledig afgedekt onder expliciete binary64-aannames; max fout/guard <0.000013. 53 vooraf vastgelegde positieve en negatieve fixturegevallen (35 positieve, 18 negatieve). Geen kandidaatberekening geslaagd verklaard; technisch brondossier voor onafhankelijke bronreview, bronpoort nog niet formeel gesloten. Geen implementatie, Core/schema/runtimewijziging. Formele 112/189 en 3/45.
