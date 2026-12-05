@@ -27,3 +27,7 @@ ET-D16–20 en WP9.0 geaccepteerd [PR #3](https://github.com/Gertjun/Chemical-En
 
 ## Hervatting 5 december 2026
 F08 afzonderlijke deelacceptatie open: ecb40f4a6769b0f7ee2e6b83d706d79935c71055 / tree 2896e5c88171907b20142ccb3323c1badbd59b14; [CI #34](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47403733256) success; [review en voorstel](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7424911209). Geen runtimeactivatie vóór acceptatie; parallel [T05 bron/fixturepreflight](docs/phase-9/T05-PREFLIGHT.md), nog geen bronpoort gesloten. 112/154 formeel (72,7%).
+
+## Actuele ontwikkelstatus
+
+De formele stand is 112/189 (59,3%), waarvan fase 9 3/45 en fase 10 0/35. F08 is als begrensde methode opgenomen in de ontwikkelkandidaat `0.10.0-dev.1`. De onafhankelijke menselijke wetenschappelijke beoordeling en volledige WP9.2b-acceptatie staan open. Zie het [fase-9-dossier](docs/phase-9/PROGRESS.md) en de [geaccepteerde standalone-randvoorwaarden](ROADMAP.md).

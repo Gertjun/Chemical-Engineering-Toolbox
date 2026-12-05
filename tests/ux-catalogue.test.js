@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {searchMethods,categories,recentCalculations,favoriteMethods} from '../js/ui/catalogue.js';
 import {listAvailableMethods} from '../js/engineering/registry.js';
 test('all accepted methods reachable via exact id and category; no duplicates',()=>{
- assert.equal(categories().length,7);assert.equal(searchMethods().length,69);
+ assert.equal(categories().length,7);assert.equal(searchMethods().length,70);
  for(const m of listAvailableMethods()){assert.ok(searchMethods(m.id).some(r=>r.id===m.id));assert.ok(searchMethods('',m.category).some(r=>r.id===m.id));}
- assert.equal(new Set(categories().flatMap(c=>searchMethods('',c.id).map(m=>m.id))).size,69);
+ assert.equal(new Set(categories().flatMap(c=>searchMethods('',c.id).map(m=>m.id))).size,70);
 });
 test('task, alias, symbol, whitespace and diacritics search; no unknown results',()=>{
  for(const [q,id] of [['drukval','F03'],['pressure drop','F03'],['npsh','F06-tank'],['LMTD','H02-duty'],['tankniveau','E01-horizontal'],['warmte','H01-flat'],['regressie','S02-linear'],['Cp/Cpk','S05'],['B07','B07'],['Antoine','T03'],['gasvolume','gas-volume-conversion'],['  DIÉP  ','']]){

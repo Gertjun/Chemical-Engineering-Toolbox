@@ -26,13 +26,22 @@ test('F08 adapter rejects relative pressure, difference temperature, missing pro
  }
  assert.equal(executeF08('unknown',raw).status,'unavailable');
 });
-test('F08 not accepted, not searchable and not capturable by unchanged released registry',()=>{
- assert.equal(F08_METHOD.status,'verified');assert.equal(F08_METHOD.acceptedCommit,null);
- assert.equal(findAvailableMethod(F08_METHOD.id),null);assert.equal(listAvailableMethods().length,69);assert.deepEqual(searchMethods('F08-nozzle'),[]);
- assert.throws(()=>capture(executeF08(F08_METHOD.id,raw),raw,{digits:4,decimal:',',rendered:[]},'0.9.2'),/geaccepteerde methoden/);
+test('F08 is available as a candidate and the snapshot records limited acceptance',()=>{
+ assert.equal(F08_METHOD.status,'candidate');
+ assert.equal(F08_METHOD.acceptedCommit,null);
+ assert.equal(findAvailableMethod(F08_METHOD.id),F08_METHOD);
+ assert.equal(listAvailableMethods().filter(m=>m.status==='accepted').length,69);
+ assert.deepEqual(searchMethods('nozzle choking').map(m=>m.id),[F08_METHOD.id]);
+ const snapshot=capture(executeF08(F08_METHOD.id,raw),raw,{digits:4,decimal:',',rendered:[]},'0.10.0-dev.1');
+ assert.equal(snapshot.methodStatus,'candidate');
+ assert.equal(snapshot.methodCommit,'ecb40f4a6769b0f7ee2e6b83d706d79935c71055');
+ assert.equal(snapshot.candidateAcceptance.scientificReview,'pending');
+ assert.deepEqual(snapshot.candidateAcceptance,F08_METHOD.candidateAcceptance);
 });
 
-test('Staged runtime adapter preserves isolated accepted calculation and metadata',()=>{
- assert.deepEqual({...F08_METHOD,calculate:null},{...isolated,calculate:null});
+test('Runtime adapter preserves isolated calculation and scientific metadata',()=>{
+ for(const key of ['id','version','sourceRefs','formula','assumptions','fields','outputs']){
+  assert.deepEqual(F08_METHOD[key],isolated[key]);
+ }
  for(const pb of [200,180,100,1])assert.deepEqual(executeF08(F08_METHOD.id,{...raw,pb:u(pb,'kPaa')}),isolatedExecute(isolated.id,{...raw,pb:u(pb,'kPaa')}));
 });

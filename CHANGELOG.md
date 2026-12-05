@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0-dev.1 — ontwikkelkandidaat
+- F08 is vindbaar en uitvoerbaar met begrensde kandidaatstatus. Versleutelde snapshots en exports bewaren de status en exacte herkomst. Onafhankelijke menselijke wetenschappelijke beoordeling staat open.
+
 ## 0.9.2 — UX ontwikkelkandidaat
 - Lege werkruimte zonder zinloze filter- en vergelijkingsbediening; vergelijking verschijnt bij minimaal twee snapshots. Favorietmutatie bij tijdelijke invoer vraagt bevestiging.
 - Extra filter-, bevestigings- en prestatieregressie; geen aanpassing wetenschappelijke, security- of prestatiecriteria.

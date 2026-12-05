@@ -1,0 +1,41 @@
+# Onafhankelijke referentievoorbereiding T06 en S03
+
+Peiling 5 december 2026. De onderstaande controles zijn uitgevoerd zonder Toolbox-rekenkern. De bronpoorten en de technische acceptatie blijven open.
+
+## WP9.3d · T06 — ideale damp-vloeistofverhouding
+
+[IUPAC Gold Book, Raoult’s law, editie 5 (2025)](https://doi.org/10.1351/goldbook.15349) bevestigt de relatie tussen vloeistofmolfractie, partiële dampdruk en druk van de zuivere stof bij ideaal fase-evenwicht. De bibliografische bron voor het flashprobleem is [Rachford & Rice (1952)](https://doi.org/10.2118/952327-G). [Chemicals 1.5.2, voorbeeld bij flash_inner_loop](https://chemicals.readthedocs.io/chemicals.rachford_rice.html#chemicals.rachford_rice.flash_inner_loop) biedt een onafhankelijk openbaar solvervoorbeeld. Alleen documentatie en numerieke referenties geraadpleegd.
+
+- **Synthetische binaire referentie.** Neem `p* = (180000, 60000) Pa`, `p = 100000 Pa abs` en toevoer `z = (7/15, 8/15)`. Uit Raoult en sluiting van de afzonderlijke fasen volgt `x = (1/3, 2/3)` en `y = (3/5, 2/5)`. Uit de hefboomregel volgt `beta = 1/2`. Voor een samenstelling gelijk aan `z` is de belpuntsdruk `116000 Pa` en de dauwpuntsdruk `2700000/31 Pa`. Boven de belpuntsdruk, bijvoorbeeld bij `120000 Pa`, ligt de vloeistofregio. Onder de dauwpuntsdruk, bijvoorbeeld bij `80000 Pa`, ligt de dampregio. Dit zijn rationale handwaarden voor een vaste temperatuur met synthetische verzadigingsdrukken.
+- **Onafhankelijke driecomponentenreferentie.** Voor de gepubliceerde solverinvoer `z = (0.5, 0.3, 0.2)` en `K = (1.685, 0.742, 0.532)` gaf de kwadratische oplossing hieronder de enige wortel in `(0, 1)`: `beta = 0.690730262773854314`. De berekende `x` en `y` wijken elk per component minder dan `3e-13` af van het afgedrukte voorbeeld. Deze referentie toetst de numerieke faseverdeling bij gegeven K-waarden. De toepasbaarheid op een echt mengsel vraagt afzonderlijke fysische brongegevens.
+
+Berekening in Python 3 met standaardbibliotheek `decimal`, 60 significante cijfers. Stel `d_i = K_i - 1`. Vermenigvuldig de sluitingsvergelijking met de drie noemers. De coëfficiënten van `A beta² + B beta + C` zijn `A = d_1 d_2 d_3`, `B = Σ z_i d_i Σ_{j≠i}d_j`, `C = Σ z_i d_i`. Kies de wortel in het fysieke interval en bereken `x_i = z_i / (1 + beta d_i)` en `y_i = K_i x_i`.
+
+Open vóór implementatie. Pin één passende T03-broncombinatie met geldige overlappende temperatuurintervallen en beoordeel de parameterrechten. Leg classificatie bij bel- en dauwpunt, numerieke degeneratiegrens, domein en volledig fixturemanifest voor V9-07 vast.
+
+## WP9.4 · S03 — niet-lineaire regressie
+
+De officiële [NIST Misra1a-referentiepagina](https://itl.nist.gov/div898/strd/nls/data/misra1a.shtml) en het originele [NIST ASCII-bestand](https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Misra1a.dat) zijn geraadpleegd. SHA-256 van de ongewijzigde bytes is `9d3194d537d9a6bbf92eb819504070923a1885d0191f40b6b3aaeedd130b98e2`. De 14 datarijen staan op regel 61–74 in volgorde **y, x**. De databron blijft extern. Fysische eenheden worden niet ingevuld met aannames.
+
+Het NIST-model is `y = a(1 − exp(−b x))`. De gepubliceerde starts zijn `(500, 0.0001)` en `(250, 0.0005)`. De derde start uit V9-09 gebruikt de gecertificeerde parameters `(238.94212918, 0.00055015643181)`. NIST rapporteert SSE `0.12455138894`. Onafhankelijke herberekening met deze afgeronde parameters geeft SSE `0.12455138894440552010`. Het relatieve verschil is `3.54e-11`, binnen de bestaande `1e-10` grens voor de gecertificeerde start. Dit bevestigt de interpretatie van bestand, kolommen en objectieffunctie. Een solverrun vanaf de drie startpunten blijft vereist.
+
+```python
+from decimal import Decimal as D, localcontext
+from hashlib import sha256
+from pathlib import Path
+
+raw = Path("Misra1a.dat").read_bytes()
+assert sha256(raw).hexdigest() == "9d3194d537d9a6bbf92eb819504070923a1885d0191f40b6b3aaeedd130b98e2"
+rows = [tuple(map(D, line.split())) for line in raw.decode("ascii").splitlines()[60:74]]
+assert len(rows) == 14
+with localcontext() as ctx:
+    ctx.prec = 60
+    a, b = D("238.94212918"), D("0.00055015643181")
+    sse = sum((a * (1 - (-b * x).exp()) - y)**2 for y, x in rows)
+    ref = D("0.12455138894")
+    assert abs(sse - ref) <= D("1e-10") * abs(ref)
+```
+
+De primaire LM-bron is [J. J. Moré, Argonne National Laboratory, 1977, §§2–3 en 6](https://digital.library.unt.edu/ark:/67531/metadc1448594/). Het [archiefexemplaar](https://digital.library.unt.edu/ark:/67531/metadc1448594/m2/1/high_res_d/7256021.pdf) heeft SHA-256 `5d72d5b8befc5d3a29c0b2061e32e208531d17b2e7d07e608c34be6ac19104b9`. §3 beschrijft het gestapelde gedempte kleinste-kwadratenprobleem en QR met kolompivotering; §6 behandelt de schaling. Dit levert geen geverifieerde strategie voor activering van parametergrenzen of KKT-aftekening.
+
+Een exacte synthetische referentie voor `y = a exp(b x)` gebruikt `x = (0, 1, 2, 3)`, `y = (3, 6, 12, 24)`, `a = 3`, `b = ln(2)` en wiskundige SSE nul. Neem voor de numerieke toets een expliciete absolute SSE-tolerantie op basis van de orde van grootte en de outputdimensie, zoals V9-09 vereist. Open vóór implementatie. Leg de strategie voor actieve parametergrenzen en de schalen voor KKT, stapgrootte en rang vast. Breid het fixturemanifest uit met numerieke afgeleidecontrole, actieve begrenzing, niet-convergentie en rangverlies. Beoordeel distributietoestemming afzonderlijk als de NIST-data later gebundeld worden.

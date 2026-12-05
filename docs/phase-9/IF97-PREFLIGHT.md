@@ -36,3 +36,11 @@ Per cell V9-01 tolerance remains half the last digit in the SI decimal string + 
 | 2 / 700 / 3500 | -4.300000e-3 | 1.017500e-2 |
 | 2 / 700 / 30000000 | -5.700000e-3 | 1.015000e-2 |
 All 6 satisfy this consistency check. It cannot prove transcription correctness for s,cp,w or numerical validity of production IF97. Before source gate: obtain exact PDF hash, double-transcribe coefficients with independent reviewer, validate all official cells and additional high-precision independent fixtures, prove boundary treatment, declare applicable outputs/limits and attribution. No new code, method admission, schema, runtime or test criterion changes. H07/T07 remain dependent and blocked.
+
+## Originele bron en onafhankelijke vergelijking — 5 december 2026
+
+De officiële IAPWS-download leverde de PDF van 49 pagina’s (406950 bytes). SHA-256 `c92f887e989cbf074af1fa982083dc54195d57691eab4fbc950ef6098d4cf1f4`. Publicatietoestemming met IAPWS-attributie staat op het titelblad; de PDF zelf wordt hier niet meegeleverd.
+
+Een afzonderlijke controle vergeleek alle 48 velden uit tabellen 5 en 15 (zes toestanden, inclusief invoer, SI-omrekening en afronding) en alle zes invoer/uitvoerparen uit tabellen 35 en 36 met het origineel. De vastgelegde waarden en halve laatste cijfers kwamen overeen. Een onafhankelijke Decimal-bisectie van impliciete vergelijking 29 met één transcriptie van tabel 34 reproduceerde bovendien alle zes verzadigingsreferenties binnen V9-01. Zie [controlescript](../../dev/phase-9/if97-source-check.py). De berekende eindpunten dienen als voorbereidende fixturewaarden; volledige grens- en domeinvalidate blijft open.
+
+T08 blijft in bronvoorbereiding. Onafhankelijke tweede coëfficiëntentranscriptie, dimensiecontrole, definitief fixturemanifest en regio-/domeinbewijs blijven vereist. H07 en T07 wachten op de toepasselijke T08-basis.

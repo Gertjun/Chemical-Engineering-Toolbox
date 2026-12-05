@@ -17,3 +17,14 @@ PR3 open/draft; F08 [CI 47403733256](https://github.com/Gertjun/Chemical-Enginee
 Owner partial acceptance recorded in PR #3 comment 7434707006. Pure calculation copied into runtime source directory with only import path and header adjusted; not imported or precached yet. No activation, release or full WP9.2b acceptance. Independent human scientific review remains open. Next: adapter, registry, candidate packaging and actual offline upgrade validation. Staging source is excluded from the existing release allowlist.
 
 F08 adapter staged with adjusted import paths, still verified/unregistered. Existing adapter tests now exercise staged runtime and compare metadata and results against isolated candidate. No test execution claimed; bundle with activation validation.
+
+## Actuele stand — ontwikkelkandidaat en 189-eenhedenbasis
+
+Fasen 0–8.5 zijn formeel 109/109, fase 9 is 3/45 en fase 10 is 0/35. Totaal 112/189 (59,3%). De oudere cijfers hierboven blijven historische momentopnamen. De [ROADMAP](../../ROADMAP.md) koppelt dit aan het geaccepteerde ontwerp ET-D21–25.
+
+- WP9.1a: officiële PDF-hash, onafhankelijke tabelcontrole en verzadigingsproef opgenomen in [IF97-PREFLIGHT](IF97-PREFLIGHT.md). Coëfficiënten- en domeinpoort open. WP9.1b en WP9.3e wachten op T08.
+- WP9.2a: rechtmatige volledige IEC-bron, fabrikantcases en validatie open.
+- WP9.2b: F08 opgenomen in de appkandidaat, binnen de beperkte deelacceptatie. Status, verpakking en upgradeproef staan in [F08-INTEGRATION](F08-INTEGRATION.md). Onafhankelijke menselijke wetenschappelijke beoordeling en volledige WP-aftekening open.
+- WP9.3a T02: primaire bron, onafhankelijke wortelreferenties en modelgrenzen open. WP9.3b T04: bronrechten en validatie van stofgegevens open. WP9.3c T05: voorbereidende [mengselfixtures](T05-PREFLIGHT.md), definitief domein en bronnen open.
+- WP9.3d T06 en WP9.4 S03: [nieuwe referentiecontroles](T06-S03-PREFLIGHT.md) voor ideaal fase-evenwicht en NIST Misra1a. De volledige bron- en fixturepoorten blijven open. WP9.5 wacht op de voorliggende acceptaties.
+- WP5b: overname afzonderlijk plannen na de F08-mijlpaal. Het geaccepteerde governancedossier blijft bevroren; actuele voorblobs en sectieharmonisatie zijn vereist.
