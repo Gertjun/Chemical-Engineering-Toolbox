@@ -34,3 +34,8 @@ Fasen 0–8.5 zijn formeel 109/109, fase 9 is 3/45 en fase 10 is 0/35. Totaal 11
 Alle drie NIST-startpunten uitgevoerd met een externe referentieoptimizer. De referentietoleranties zijn gehaald. Twee analytische fixtures voor een actieve bovengrens en rangverlies zijn voorbereid. Zie [T06-S03-PREFLIGHT](T06-S03-PREFLIGHT.md). De S03-bronpoort blijft open voor het definitieve fixturemanifest en de Toolbox-convergentie- en domeinspecificatie. Formele stand 112/189 en fase 9 3/45.
 
 WP9.4 – [numerieke specificatie en fixturemanifest](S03-SPEC.md) voorbereid, inclusief onafhankelijk uitgevoerde synthetische referentiecontroles. CI [#42](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47506735687) slaagde op de voorafgaande S03-referentiecommit. Begrensde zoekstrategie en ambiguïteitsfixture nog te beoordelen vóór productiecode.
+
+
+### Overname Chat — S03 grensreview
+
+CI [#43](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47507996968) completed success op de voorafgaande HEAD 80142ed2041d8b0c178df7c058eb0429a2ca9ad0, job 145636571768. Alle bestaande domein-, Core/precache-, offline-, upgrade-, UX- en F08-stappen success. Onafhankelijke [S03-review](S03-SPEC.md) levert S03-B01 (gekoppelde LM-stap kan op grens vastlopen) en S03-A01 (twee analytisch even goede minima met volle rang), lokaal gereproduceerd met externe Python/SciPy. De bronpoort blijft open voor definitieve safeguarded zoekstrategie, volledige bronreview en onafhankelijke kandidaatvalidatie. Geen versoepeling van V9-09, geen productiecode, geen nieuwe acceptatie. Formele 112/189 (59,3%), fase 9 3/45. Main en Core-pin ongewijzigd.

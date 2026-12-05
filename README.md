@@ -31,3 +31,7 @@ F08 afzonderlijke deelacceptatie open: ecb40f4a6769b0f7ee2e6b83d706d79935c71055 
 ## Actuele ontwikkelstatus
 
 De formele stand is 112/189 (59,3%), waarvan fase 9 3/45 en fase 10 0/35. F08 is als begrensde methode opgenomen in de ontwikkelkandidaat `0.10.0-dev.1`. De onafhankelijke menselijke wetenschappelijke beoordeling en volledige WP9.2b-acceptatie staan open. Zie het [fase-9-dossier](docs/phase-9/PROGRESS.md) en de [geaccepteerde standalone-randvoorwaarden](ROADMAP.md).
+
+
+## Overname fase 9 — 5 december 2026
+Laatste gecontroleerde voorafgaande Work-kandidaat 80142ed2041d8b0c178df7c058eb0429a2ca9ad0, [CI 47507996968](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47507996968) geslaagd. S03 bronreview levert een grensstagnatie-tegenvoorbeeld en onafhankelijke ambiguïteitsfixture; zie [specificatie](docs/phase-9/S03-SPEC.md) en [voortgang](docs/phase-9/PROGRESS.md). Bronpoort nog open. Geen runtimewijziging, nieuwe acceptatie, merge, release of publicatie. 112/189 formeel, fase 9 3/45.
