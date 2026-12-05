@@ -15,3 +15,5 @@ PR3 open/draft; F08 [CI 47403733256](https://github.com/Gertjun/Chemical-Enginee
 
 ### F08 integration staging
 Owner partial acceptance recorded in PR #3 comment 7434707006. Pure calculation copied into runtime source directory with only import path and header adjusted; not imported or precached yet. No activation, release or full WP9.2b acceptance. Independent human scientific review remains open. Next: adapter, registry, candidate packaging and actual offline upgrade validation. Staging source is excluded from the existing release allowlist.
+
+F08 adapter staged with adjusted import paths, still verified/unregistered. Existing adapter tests now exercise staged runtime and compare metadata and results against isolated candidate. No test execution claimed; bundle with activation validation.

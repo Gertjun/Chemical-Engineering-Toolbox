@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {F08_METHOD,executeF08} from '../dev/phase-9/f08-method.mjs';
+import {F08_METHOD,executeF08} from '../js/engineering/modules/flow/f08-method.js';
+import {F08_METHOD as isolated,executeF08 as isolatedExecute} from '../dev/phase-9/f08-method.mjs';
 import {displayValue} from '../js/engineering/method-adapter.js';
 import {findAvailableMethod,listAvailableMethods} from '../js/engineering/registry.js';
 import {searchMethods} from '../js/ui/catalogue.js';
@@ -29,4 +30,9 @@ test('F08 not accepted, not searchable and not capturable by unchanged released 
  assert.equal(F08_METHOD.status,'verified');assert.equal(F08_METHOD.acceptedCommit,null);
  assert.equal(findAvailableMethod(F08_METHOD.id),null);assert.equal(listAvailableMethods().length,69);assert.deepEqual(searchMethods('F08-nozzle'),[]);
  assert.throws(()=>capture(executeF08(F08_METHOD.id,raw),raw,{digits:4,decimal:',',rendered:[]},'0.9.2'),/geaccepteerde methoden/);
+});
+
+test('Staged runtime adapter preserves isolated accepted calculation and metadata',()=>{
+ assert.deepEqual({...F08_METHOD,calculate:null},{...isolated,calculate:null});
+ for(const pb of [200,180,100,1])assert.deepEqual(executeF08(F08_METHOD.id,{...raw,pb:u(pb,'kPaa')}),isolatedExecute(isolated.id,{...raw,pb:u(pb,'kPaa')}));
 });
