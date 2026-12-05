@@ -45,3 +45,7 @@ UX eerste implementatie v0.9.0: behoud Core/snapshots/registry; 72 runtimefiles,
 
 ## Fase 9 ontwerp
 Opdrachtgever heeft ontwerp/herijking geautoriseerd. Ontwerpbranch feature/phase-9-design vanaf exacte v0.9.2 release, uitsluitend documentatie; ET-D16–20 ter acceptatie. Zie docs/phase-9/PLAN.md. Geen runtime, schema, CI-policy of Corewijziging; geen merge/publicatie. Governancebranch blijft buiten scope.
+
+
+## 5 december — hervatting fase 9
+F08 exacte eerder geteste kandidaat ecb40f4a6769b0f7ee2e6b83d706d79935c71055 blijft ter deelacceptatie; CI #34 success. Documentatie en synthetische T05-referenties voorbereid, geen runtime-effect. Zie docs/phase-9/PROGRESS.md en T05-PREFLIGHT.md. Geen handmatige volledige CI voor docs-only; eventuele automatische PR-run is nieuw bewijs voor die eigen commit, geen vervanging van F08-bewijs.

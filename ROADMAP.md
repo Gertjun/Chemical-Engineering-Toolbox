@@ -22,3 +22,7 @@ ET-D14 formeel geaccepteerd op 4e5d9f3987cefaebade07cb0beee5931a6d97700, PR #2 c
 
 ## ET-D16 — herijking fase 9 (voorstel, 4 december 2026)
 Fase 8.5 formeel afgerond 109/115 onder ET-D15, v0.9.2 gepubliceerd (tag V0.9.2). Voorstel vervang 6 reserveringseenheden door 45; totaal 154; na ontwerpacceptatie WP9.0: 112/154=72,7%. Zie [fase9 plan](docs/phase-9/PLAN.md), methode-, bron-, validatie- en risicodossier. Oude baseline blijft tot akkoord. Geen uitvoering zonder expliciete ontwerpacceptatie.
+
+
+## ET-D16–20 formeel geaccepteerd — actuele baseline
+De voorafgaande ontwerpvoorstellen zijn geaccepteerd op d957739d68bd71da4828732515bb711ff6b49328 / tree 48d8be98b942bdcb875f87390072d171a05143cd; [PR #3 machtiging](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7419814888). De actuele 154-eenhedenbaseline en WP9.0–9.5 (45 eenheden fase9) staan in docs/phase-9/PLAN.md. 112/154 formeel; geen deelgewicht voor open WPs. Geen eerdere acceptatie herroepen. Geen merge/release/publicatie.

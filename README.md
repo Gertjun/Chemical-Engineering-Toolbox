@@ -23,3 +23,7 @@ Niet gecertificeerd voor veiligheidskritische dimensionering, wettelijke complia
 
 ## Fase 9 uitvoering
 ET-D16–20 en WP9.0 geaccepteerd [PR #3](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7419814888). Herijkte baseline 154, formeel 112/154 (72,7%). F08 pure kandidaat CI 47393900953 positief; integratieproeven in geïsoleerde fixture, geen nieuwe vrijgegeven methode. Actuele status [PROGRESS](docs/phase-9/PROGRESS.md). Geen merge/publicatie.
+
+
+## Hervatting 5 december 2026
+F08 afzonderlijke deelacceptatie open: ecb40f4a6769b0f7ee2e6b83d706d79935c71055 / tree 2896e5c88171907b20142ccb3323c1badbd59b14; [CI #34](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47403733256) success; [review en voorstel](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7424911209). Geen runtimeactivatie vóór acceptatie; parallel [T05 bron/fixturepreflight](docs/phase-9/T05-PREFLIGHT.md), nog geen bronpoort gesloten. 112/154 formeel (72,7%).
