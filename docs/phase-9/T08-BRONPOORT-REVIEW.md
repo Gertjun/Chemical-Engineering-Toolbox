@@ -31,3 +31,6 @@ V9-01 blijft letterlijk van kracht: officiële celtolerantie, onafhankelijke 1e-
 ## Besluit gevraagd na onafhankelijke beoordeling
 
 Beoordeel leesgericht de exacte kandidaatcommit, bron/attributie, transcripties, Eq.30/31-derivatie, T08-R03-conventies, interval- en afrondingsbewijs, statusgrenzen, V9-01 en per-output geldigheidscontract, onzekerheidsweergave en resourcebeleid. Verifieer exacte onafhankelijke CI en eventuele ontbrekende bronnen; classificeer bevindingen als blokkerend vóór implementatie of als expliciet ongewijzigde latere kandidaatacceptatiecontrole. Voorafgaand aan productierekenkern moeten alle werkelijke bronpoortblokkades zijn opgelost. Technische bronpoortacceptatie is uitsluitend toelating van de begrensde pure rekenkern op de ontwikkelbranch onder bestaande ET-D18; geen vrijgave van methode, H07/T07-afhankelijkheid, G1/WP9.1a, nieuwe scope, tolerantieversoepeling, schema/Core, merge, release of publicatie. Fysieke platform-, UI-/snapshot-, prestatie- en integrale kandidaatacceptatie blijven verplicht waar toepasselijk. Geen formele voortgang bij deze voorbereiding.
+
+## Aanvullend modelonzekerheidscontract
+Zie [IF97-UNCERTAINTY](IF97-UNCERTAINTY.md) voor de aanvullend te beoordelen per-output waarschuwingen op basis van §12 en AN1-03; geen nieuwe V9-01-tolerantie of sluiting van de review.

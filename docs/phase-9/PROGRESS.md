@@ -110,3 +110,7 @@ T04 [ADV-WATER-01](T04-PREFLIGHT.md): officiële IAPWS SR6-08(2011) met attribut
 ### WP9.1a — bronpoort-reviewkandidaat
 
 Uitgangspunt 15b3447fab966beab2a57a825ca326b4d24f5605 / CI 47645613477 success. Uitgebreide IF97-proef: 6 rho-vergelijkingen, 84 grens/statuschecks, 256 inverseproeven en 4 resource-negatieven; eerdere checks behouden. Max 24208 bewaakte floor/ceil-bewerkingen per aanroep, grootste bewaakte operand 1075 bits. [Bronpoort-reviewdossier](T08-BRONPOORT-REVIEW.md) bundelt directe Eq.31-voorkeur, bronbewijs, scope, T08-R03 en resterende beslispunten. Geen productiekern, scope-/criteriawijziging of bronpoortacceptatie. Onafhankelijke review en exacte nieuwe CI open; formeel 112/189 en fase9 3/45.
+
+### WP9.1a / WP9.3b — aanvullende bronreview en onafhankelijke rekenroute
+
+IF97-kandidaat 19b232d7c448c8f08b696ab886e5590779d00536 / CI 47653979626 success. [IF97-UNCERTAINTY](IF97-UNCERTAINTY.md) legt §12/AN1-03 en een voorgestelde per-output onzekerheidscommunicatie vast, met H07-verschilfout en toepasselijkheid afzonderlijk. Voor T04 tweede visuele transcriptie, exacte tiendewortelintervalroute, 3 bronreferenties, 181 afgeronde nodes en 180 midpoints; beide ontwikkelproeven opgenomen in bestaande CI. Geen runtimeasset. Originele PDF-download blijft geblokkeerd; onafhankelijke bron- en assetreview open. Formeel 112/189 en fase9 3/45.
