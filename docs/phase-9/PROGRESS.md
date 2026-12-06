@@ -92,3 +92,7 @@ Exact rationele [proef](../../dev/phase-9/t05-t06-interval-review.py) voor T05-R
 ### WP9.4 — S03 voorwaartse schaling
 
 [S03-R04](S03-SPEC.md): reproduceerbare JavaScript-proeven voor verlies van invoerwaarden/bounds, normale floating-point-botsing, reciproke tussenoverflow en SSE-accumulatie. In een synthetische losse SSE-proef geeft naïef kwadrateren nul terwijl de exacte oorspronkelijke SSE 14 is; een illustratieve normgeschaalde route reproduceert 14. Geen solver-PASS, prototype- of criteriawijziging. Definitieve schalings- en accumulatiefoutbegroting en bronpoort open. Formeel 112/189 en fase9 3/45.
+
+### WP9.1a — IF97 afgeronde uitkomsten en CI-ontwerpproeven
+
+Uitgebreide [IF97-proef](../../dev/phase-9/if97-property-interval-review.mjs) met exacte dyadische afrondingscelcontrole: 174/174 afgeronde referentievergelijkingen, 18/18 negatieve fixturegevallen, 40/40 unieke eigenschapsafrondingen op acht p,x-probes. Voorgaande 30+126 intervalvergelijkingen behouden. Resultaten uitgevoerd in JavaScript-werkcontext; aanvullend wordt de exacte Node-kandidaat via de bestaande Tests-workflow getoetst. De vier dev-only JavaScript-proeven worden als aparte laatste stap uitgevoerd; bestaande controles en beveiliging ongewijzigd. Geen productie- of bronpoortacceptatie, geen fysieke platformvalidatie. Formeel 112/189 en fase9 3/45.

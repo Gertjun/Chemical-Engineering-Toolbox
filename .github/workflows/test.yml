@@ -48,3 +48,10 @@ jobs:
 
       - name: Toets F08-kandidaat na echte upgrade vanaf v0.9.2
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/phase9-f08-browser.mjs
+
+      - name: Voer fase-9 ontwerpproeven uit (geen methodeacceptatie)
+        run: |
+          node dev/phase-9/if97-property-interval-review.mjs
+          node dev/phase-9/t02-pr-root-review.mjs
+          node dev/phase-9/t04-interpolation-review.mjs
+          node dev/phase-9/s03-scaling-review.mjs

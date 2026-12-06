@@ -20,7 +20,22 @@ function propertyReview(source, fixtures) {
   function sqrt(a){const l=isqrt(a[0]*S),u=isqrt(a[1]*S);return [l,u*u===a[1]*S?u:u+1n]}
   function logSeries(a){const z=div(sub(a,one),add(a,one));if(z[0]<0n||z[1]>dec("0.34")[0])throw Error("log series domain");let p=z,acc=zero,z2=mul(z,z);for(let k=1;k<=199;k+=2){acc=add(acc,div(p,dec(k)));p=mul(p,z2)}const b=mul(dec(2),acc);return [b[0],b[1]+1n]} // tail < 1e-94 for z<=0.34, scale 1e-70
   const ln2=logSeries(dec(2));
-  function log(a){if(a[0]<=0n)throw Error("log domain");let k=0;while(a[1]>2n*S){a=div(a,dec(2));k++;if(k>200)throw Error("log budget")}while(a[0]<S){a=mul(a,dec(2));k--;if(k< -200)throw Error("log budget")}return add(logSeries(a),mul(dec(k),ln2))}
+  // Evaluate monotone log at each bound independently; do not normalize an
+  // interval straddling a power of two as if it were one point.
+  function log(a){
+    if(a[0]<=0n)throw Error("log domain");
+    function bound(v){
+      let k=0;
+      // Exact integer ratio; choose k using exact comparisons, then enclose
+      // the normalized value in one interval operation.
+      let n=v,d=S;
+      while(n<d){n*=2n;k--;if(k< -200)throw Error("log budget")}
+      while(n>2n*d){d*=2n;k++;if(k>200)throw Error("log budget")}
+      const normalized=rat(n,d);
+      return add(logSeries(normalized),mul(dec(k),ln2));
+    }
+    return [bound(a[0])[0],bound(a[1])[1]];
+  }
   const R=dec("461.526");
   const raw=name=>source.match(new RegExp(name+" = '''([\\s\\S]*?)'''"))[1].trim().split("\n").map(row=>row.trim().split(/\s+/));
   const r1=raw("R1").map(([i,j,n])=>[+i,+j,dec(n)]),r2=raw("R2R").map(([i,j,n])=>[+i,+j,dec(n)]),r0=raw("R2O").map(([j,n])=>[0,+j,dec(n)]);
@@ -30,6 +45,63 @@ function propertyReview(source, fixtures) {
   function ps(t){const th=add(t,div(n9,sub(t,n10))),th2=pow(th,2),A=sum([th2,mul(n1,th),n2]),B=sum([mul(n3,th2),mul(n4,th),n5]),C=sum([mul(n6,th2),mul(n7,th),n8]);return mul(dec(1000000),pow(div(mul(dec(2),C),add(neg(B),sqrt(sub(pow(B,2),mul(dec(4),mul(A,C)))))),4))}
   function direct(p){const beta=sqrt(sqrt(div(p,dec(1000000)))),b2=pow(beta,2),E=sum([b2,mul(n3,beta),n6]),F=sum([mul(n1,b2),mul(n4,beta),n7]),G=sum([mul(n2,b2),mul(n5,beta),n8]),D=div(mul(dec(2),G),sub(neg(F),sqrt(sub(pow(F,2),mul(dec(4),mul(E,G)))))),A=add(n10,D),Q=add(n9,mul(n10,D));return div(sub(A,sqrt(sub(pow(A,2),mul(dec(4),Q)))),dec(2))}
   const Tlo=dec("273.16"),Thi=dec("623.15");
+  const bits=x=>{const b=new DataView(new ArrayBuffer(8));b.setFloat64(0,x);return b.getBigUint64(0)};
+  const fromBits=x=>{const b=new DataView(new ArrayBuffer(8));b.setBigUint64(0,x);return b.getFloat64(0)};
+  function neighbor(x,d){if(x===0)return d>0?Number.MIN_VALUE:-Number.MIN_VALUE;return fromBits(bits(x)+BigInt(x>0?d:-d))}
+  function dyadic(x){
+    if(!Number.isFinite(x))throw Error("nonfinite rounding neighbor");
+    const b=bits(x),e=Number((b>>52n)&2047n),m=(b&((1n<<52n)-1n))+(e?1n<<52n:0n),n=b>>63n?-m:m,k=(e||1)-1023-52;
+    return k>=0?[n<<BigInt(k),1n]:[n,1n<<BigInt(-k)];
+  }
+  function midpoint(x,y){const a=dyadic(x),b=dyadic(y);return [a[0]*b[1]+b[0]*a[1],2n*a[1]*b[1]]}
+  // Decimal parse is only a candidate. Certify the rounding cell using
+  // exact dyadic midpoint comparisons, including ties-to-even.
+  function roundInterval(a){
+    if(a[0]===0n&&a[1]===0n)return 0;
+    if(a[0]<=0n&&a[1]>=0n)return null;
+    const c=Number(a[0].toString()+"e-70"),d=Number(a[1].toString()+"e-70");
+    if(!Number.isFinite(c)||c!==d||Math.abs(c)<2**-1022)return null;
+    const prev=neighbor(c,-1),next=neighbor(c,1);
+    if(!Number.isFinite(prev)||!Number.isFinite(next))return null;
+    const lo=midpoint(prev,c),hi=midpoint(c,next),even=(bits(c)&1n)===0n;
+    const lc=a[0]*lo[1]-lo[0]*S,hc=a[1]*hi[1]-hi[0]*S;
+    if(lc<0n||hc>0n||(!even&&(lc===0n||hc===0n)))return null;
+    return c;
+  }
+  function rounded(a){
+    const c=roundInterval(a);
+    if(c===null)throw Error("unresolved output rounding");
+    return c;
+  }
+  function b23(t){return mul(dec(1000000),sum([dec("348.05185628969"),mul(dec("-1.1671859879975"),t),mul(dec(".0010192970039326"),pow(t,2))]))}
+  // Candidate domain/status logic, not the existing application router.
+  function canonicalT(t){
+    if(t===273.16)return Tlo;if(t===623.15)return Thi;
+    if(t===863.15)return dec("863.15");if(t===1073.15)return dec("1073.15");
+    return binary(t);
+  }
+  const guard=b=>[max([dec("1e-6")[0],mul(dec("1e-8"),b)[0]]),max([dec("1e-6")[1],mul(dec("1e-8"),b)[1]])];
+  function classify(p,t){
+    if(!Number.isFinite(p)||!Number.isFinite(t)||p<1||p>1e8||t<273.16||t>1073.15)return "domain";
+    const P=binary(p),T=canonicalT(t);
+    if(t<=623.15){const b=ps(T),g=guard(b),d=sub(P,b);return d[0]>g[1]?1:d[1]<-g[1]?2:"saturation_ambiguous"}
+    if(t<=863.15){const b=b23(T),g=guard(b),d=sub(P,b);return d[1]<-g[1]?2:"region_unsupported"}
+    return 2;
+  }
+  const PLO=611.6570000106667,PHI=16529164.252604626;
+  function qualityState(mode,value,x){
+    if(!Number.isFinite(value)||!Number.isFinite(x)||x<0||x>1)return {status:"domain"};
+    let p,t;
+    if(mode==="T"){
+      if(value<273.16||value>623.15)return {status:"domain"};
+      t=canonicalT(value);p=ps(t);
+    }else if(mode==="p"){
+      if(value<PLO||value>PHI)return {status:"domain"};
+      p=binary(value);t=value===PLO?Tlo:value===PHI?Thi:direct(p);
+      if(value>PLO&&value<PHI&&(t[0]<=Tlo[0]||t[1]>=Thi[1]))return {status:"internal-domain"};
+    }else return {status:"domain"};
+    return {status:x===0?"liquid-endpoint":x===1?"vapor-endpoint":"two-phase",p,t,properties:quality(p,t,binary(x))};
+  }
   function bracket(p){let lo=Tlo[0],hi=Thi[1];for(let i=0;i<100;i++){const mid=(lo+hi)/2n,pm=ps([mid,mid]);if(pm[1]<p[0])lo=mid;else if(pm[0]>p[1])hi=mid;else break}return [lo,hi]}
   function state(region,p,t,cp=true){
     const pi=div(p,dec(region===1?16530000:1000000)),tau=div(dec(region===1?1386:540),t),a=region===1?sub(dec("7.1"),pi):pi,b=sub(tau,dec(region===1?"1.222":"0.5"));
@@ -56,7 +128,66 @@ function propertyReview(source, fixtures) {
   // Binary64 inputs, no new tolerance or comparison-to-rounded input claim.
   const probes=[{p:611.6570000106668,x:0}, {p:16529164.252604624,x:1}, ...[5.6428828555370884e-14,5.642882855537089e-14,5.6428828555370897e-14,6.729326292400834e-9,6.729326292400835e-9,6.729326292400836e-9].map(x=>({p:611.6570000106668,x}))];
   const results=probes.map(({p,x})=>{const P=binary(p),X=binary(x),d=direct(P),b=bracket(P);if(d[0]<b[0]||d[1]>b[1])throw Error("inconsistent inverse bracket");const a=quality(P,d,X),c=quality(P,b,X);for(let i=0;i<5;i++)if(a[i][0]<c[i][0]||a[i][1]>c[i][1])throw Error("inconsistent property bounds");const sign=z=>z[0]>0n?"+":z[1]<0n?"-":"undecidable";return {p,x,u:approx((a[3][0]+a[3][1])/2n),s:approx((a[4][0]+a[4][1])/2n),uDirectWidth:approx(a[3][1]-a[3][0]),uBracketWidth:approx(c[3][1]-c[3][0]),sDirectWidth:approx(a[4][1]-a[4][0]),sBracketWidth:approx(c[4][1]-c[4][0]),uSign:sign(a[3]),sSign:sign(a[4]),bracketUSign:sign(c[3]),bracketSSign:sign(c[4])}});
-  return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results};
+  // Verify exact-to-binary64 output conversion, true binary64 input and
+  // domain/status separately. Frozen reference values and tolerances unchanged.
+  let roundedCount=0,roundedMaxRatio=0,uniqueCancellation=0,negativeCount=0;
+  function compareRounded(interval,ref,tol){
+    const value=rounded(interval),d=mag(sub(binary(value),dec(ref)));
+    if(d>tol[0])throw Error("rounded fixture mismatch "+ref+" "+approx(d));
+    roundedCount++;roundedMaxRatio=Math.max(roundedMaxRatio,Number(d)/Number(tol[0]));
+  }
+  for(const [region,t,p,...refs] of fixtures.publishedStates){
+    if(classify(Number(p),Number(t))!==region)throw Error("published region");
+    const out=state(region,binary(Number(p)),canonicalT(Number(t)));
+    if(out[5][0]<=0n)throw Error("nonpositive cp");
+    for(let i=0;i<5;i++)compareRounded(out[[0,2,3,4,5][i]],refs[i],publishedTol(refs[i]));
+  }
+  for(const [region,t,p,...refs] of fixtures.extraStates){
+    if(classify(Number(p),Number(t))!==region)throw Error("extra region "+t+" "+p);
+    const out=state(region,binary(Number(p)),canonicalT(Number(t)));
+    if(out[5][0]<=0n)throw Error("nonpositive cp");
+    for(let i=0;i<6;i++)compareRounded(out[i],refs[i],extraTol(refs[i]));
+  }
+  for(const [t,p] of fixtures.publishedSaturationPressure)compareRounded(ps(canonicalT(Number(t))),p,publishedTol(p));
+  for(const [p,t] of fixtures.publishedSaturationTemperature)compareRounded(direct(binary(Number(p))),t,publishedTol(t));
+  for(const [t,p,x,...refs] of fixtures.qualityByTemperature){
+    const q=qualityState("T",Number(t),Number(x));
+    if(!q.properties)throw Error("quality T");
+    compareRounded(q.p,p,extraTol(p));
+    for(let i=0;i<5;i++){const atol=t==="273.16"&&x==="0"?(i===2||i===3?"1e-7":i===4?"1e-9":"0"):"0";compareRounded(q.properties[i],refs[i],extraTol(refs[i],atol))}
+  }
+  for(const [p,t,x,...refs] of fixtures.qualityByPressure){
+    const q=qualityState("p",Number(p),Number(x));
+    if(!q.properties)throw Error("quality p");
+    compareRounded(q.t,t,extraTol(t));
+    for(let i=0;i<5;i++)compareRounded(q.properties[i],refs[i],extraTol(refs[i]));
+  }
+  for(const [t,p,expected] of fixtures.negativeStates){if(classify(Number(p),Number(t))!==expected)throw Error("negative state "+t+" "+p);negativeCount++}
+  for(const v of fixtures.negativeQuality){if(qualityState(v.T_K===undefined?"p":"T",Number(v.T_K??v.p_Pa),Number(v.quality)).status!=="domain")throw Error("negative quality");negativeCount++}
+  for(const [p,x] of probes.map(v=>[v.p,v.x])){
+    const q=qualityState("p",p,x);
+    if(!q.properties)throw Error("missing p,x");
+    for(const a of q.properties){rounded(a);uniqueCancellation++}
+  }
+  for(const [value,d] of [[PLO,1],[PHI,-1]]){
+    const end=qualityState("p",value,0);
+    if(end.status!=="liquid-endpoint")throw Error("canonical endpoint");
+    for(const a of end.properties)rounded(a);
+    if(!qualityState("p",neighbor(value,d),0.25).properties)throw Error("interior pressure neighbor");
+    if(qualityState("p",neighbor(value,-d),0.25).status!=="domain")throw Error("exterior pressure neighbor");
+  }
+  // Regression for log enclosure spanning an exact binary power of two.
+  for(const p of [dec("0.5"),dec("1"),dec("2")]){
+    const around=[p[0]-1n,p[1]+1n],a=log(around),b=log(p);
+    if(a[0]>b[0]||a[1]<b[1])throw Error("log enclosure");
+  }
+  // Rounding-cell test: exact midpoint of 1 and next float belongs to even 1;
+  // an interval crossing the midpoint must not assert a unique value.
+  const tie=add(one,rat(1n,1n<<53n));
+  if(roundInterval(tie)!==1||roundInterval([tie[0]-1n,tie[1]+1n])!==null)throw Error("rounding cell");
+  const negativeTie=neg(tie);
+  if(roundInterval(negativeTie)!==-1||roundInterval(zero)!==0||roundInterval([-1n,1n])!==null)throw Error("rounding signs");
+  return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results,roundedCount,roundedMaxRatio,negativeCount,uniqueCancellation,roundingCellTests:5,logBoundaryTests:3};
 }
 const src=readFileSync(new URL('./if97-gibbs-reference.py',import.meta.url),'utf8');
 const fixtures=JSON.parse(readFileSync(new URL('./fixtures/if97-fixtures.json',import.meta.url),'utf8'));
