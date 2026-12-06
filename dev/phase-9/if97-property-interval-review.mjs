@@ -1,7 +1,8 @@
 // Development-only IF97 property interval experiment; IAPWS R7-97(2012).
 // Reads previously verified source transcription and frozen independent fixtures.
 import {readFileSync} from 'node:fs';
-function propertyReview(source, fixtures) {
+import {pathToFileURL} from 'node:url';
+export function propertyReview({source, fixtures}) {
   // Fixed-point outward rounding. This is a design experiment, not runtime.
   const S=10n**70n, zero=[0n,0n], one=[S,S];
   const min=a=>a.reduce((x,y)=>x<y?x:y), max=a=>a.reduce((x,y)=>x>y?x:y);
@@ -189,6 +190,8 @@ function propertyReview(source, fixtures) {
   if(roundInterval(negativeTie)!==-1||roundInterval(zero)!==0||roundInterval([-1n,1n])!==null)throw Error("rounding signs");
   return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results,roundedCount,roundedMaxRatio,negativeCount,uniqueCancellation,roundingCellTests:5,logBoundaryTests:3};
 }
-const src=readFileSync(new URL('./if97-gibbs-reference.py',import.meta.url),'utf8');
-const fixtures=JSON.parse(readFileSync(new URL('./fixtures/if97-fixtures.json',import.meta.url),'utf8'));
-console.log(JSON.stringify(propertyReview(src,fixtures),null,2));
+if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
+  const source=readFileSync(new URL('./if97-gibbs-reference.py',import.meta.url),'utf8');
+  const fixtures=JSON.parse(readFileSync(new URL('./fixtures/if97-fixtures.json',import.meta.url),'utf8'));
+  console.log(JSON.stringify(propertyReview({source,fixtures}),null,2));
+}

@@ -1,10 +1,16 @@
 """S03 design-only numerical experiment; not the production solver."""
 import numpy as np
 from scipy.linalg import qr, solve_triangular
+from s03_numeric_preflight import NumericPreflightError, prepare, restored_sse
 
 def fit(x,y,start,lower,upper,model='exp',budget=200):
-    x=np.array(x,float);y=np.array(y,float);sx=max(abs(x));sy=max(abs(y));x=x/sx;y=y/sy;n=len(x)
-    q=np.array(start)*[1/sy,sx];l=np.array(lower)*[1/sy,sx];u=np.array(upper)*[1/sy,sx]
+    if type(budget) is not int or not 1 <= budget <= 200:
+        return 'budget',0,None,None
+    try:
+        x,y,q,l,u,sx,sy=prepare(x,y,start,lower,upper,model)
+    except NumericPreflightError as exc:
+        return str(exc),0,None,None
+    x,y,q,l,u=map(lambda v:np.array(v,float),(x,y,q,l,u));n=len(x)
     def evaluate(q):
         a,b=q
         if model=='exp':
@@ -71,7 +77,10 @@ def fit(x,y,start,lower,upper,model='exp',budget=200):
     for k in range(budget):
         r,J=evaluate(q)
         if not (np.all(np.isfinite(r)) and np.all(np.isfinite(J))):return 'nonfinite',k,None,None
-        g=J.T@r/n;f=r@r/(2*n)
+        with np.errstate(over='ignore',under='ignore',invalid='ignore'):
+            g=J.T@r/n;f=r@r/(2*n)
+        if not np.all(np.isfinite(g)) or not np.isfinite(f) or (np.any(r!=0) and f < np.finfo(float).tiny):
+            return 'objective-range',k,None,None
         active=((q==l)&(g>0))|((q==u)&(g<0));pg=np.where(active,0,g)
         c,pc=cauchy(q,g,J,delta)
         free=np.where(~active)[0];d=np.zeros(2)
@@ -101,8 +110,10 @@ def fit(x,y,start,lower,upper,model='exp',budget=200):
             # This prototype has no subnormal-output error budget yet.
             with np.errstate(over='ignore', under='ignore', invalid='ignore', divide='ignore'):
                 params = np.array([q[0]*sy, q[1]/sx])
-                scaled_sse = r@r
-                sse = scaled_sse*sy*sy
+            try:
+                sse = restored_sse(r,sy)
+            except NumericPreflightError as exc:
+                return str(exc),k,None,None
             tiny = np.finfo(float).tiny
             if (not np.all(np.isfinite(params)) or not np.isfinite(sse)
                     or np.any((q != 0) & (abs(params) < tiny))
@@ -170,6 +181,12 @@ def check_synthetic():
                            [7*scale,0],[scale,-1],[10*scale,1])
         assert status=='ok' and abs(sse/(6*scale*scale)-1)<=1e-12
     print('output overflow/underflow blocked; representable scaled SSE retained')
+    assert fit([1e-200,1,1e200],[1,2,3],[2,0],[1,-1],[3,1]) == ('representation',0,None,None)
+    assert fit([0.10000000000000003,0.10000000000000005,3],[1,2,3],[2,0],[1,-1],[3,1]) == ('scaled-collision',0,None,None)
+    assert fit([0,0,0],[1,2,3],[2,0],[1,-1],[3,1]) == ('scale',0,None,None)
+    assert fit([0,1,2],[1,2,3],[4,0],[1,-1],[3,1]) == ('bounds',0,None,None)
+    assert fit([0,1,1],[1e-200,.5,.5],[1,np.log(2)],[.5,0],[2,2],'sat') == ('objective-range',0,None,None)
+    print('structural input and objective-range failures return diagnosis without fit')
 
 
 if __name__=='__main__':

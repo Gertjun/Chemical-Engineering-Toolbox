@@ -55,3 +55,7 @@ jobs:
           node dev/phase-9/t02-pr-root-review.mjs
           node dev/phase-9/t04-interpolation-review.mjs
           node dev/phase-9/s03-scaling-review.mjs
+          python3 dev/phase-9/s03_numeric_preflight.py
+
+      - name: Toets IF97-ontwerpproef in geïsoleerde offline Chromium
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node dev/phase-9/if97-property-interval-browser.mjs
