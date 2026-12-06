@@ -6,18 +6,29 @@ export function propertyReview({source, fixtures}) {
   // Fixed-point outward rounding. This is a design experiment, not runtime.
   const S=10n**70n, zero=[0n,0n], one=[S,S];
   const min=a=>a.reduce((x,y)=>x<y?x:y), max=a=>a.reduce((x,y)=>x>y?x:y);
-  const floor=(a,b)=>{if(b<0n){a=-a;b=-b}if(b===0n)throw Error("zero divisor");let q=a/b;return a<0n&&a%b!==0n?q-1n:q};
+  // Exploratory deterministic resource bounds, not a platform time claim.
+  const OPERAND_LIMIT=1n<<4096n, DIVISION_LIMIT=100000;
+  let divisionCount=0,maxDivisions=0,largestOperandBits=0,depth=0,baseCount=0;
+  function bounded(fn){
+    const outer=depth===0;if(outer)baseCount=divisionCount;depth++;
+    try{return fn()}finally{depth--;if(outer)maxDivisions=Math.max(maxDivisions,divisionCount-baseCount)}
+  }
+  function operand(v){
+    if(v<=-OPERAND_LIMIT||v>=OPERAND_LIMIT)throw Error("operand budget");
+    largestOperandBits=Math.max(largestOperandBits,(v<0n?-v:v).toString(2).length);
+  }
+  const floor=(a,b)=>{operand(a);operand(b);divisionCount++;if(depth&&divisionCount-baseCount>DIVISION_LIMIT)throw Error("division budget");if(b<0n){a=-a;b=-b}if(b===0n)throw Error("zero divisor");let q=a/b;return a<0n&&a%b!==0n?q-1n:q};
   const ceil=(a,b)=>-floor(-a,b);
   const rat=(a,b)=>[floor(a*S,b),ceil(a*S,b)];
-  function dec(s){s=String(s);const m=/^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(s);if(!m||!(m[2]||m[3]))throw Error("bad decimal "+s);const n=BigInt((m[2]||"0")+(m[3]||""))*(m[1]==="-"?-1n:1n);const e=Number(m[4]||0)-(m[3]||"").length;return e>=0?rat(n*10n**BigInt(e),1n):rat(n,10n**BigInt(-e))}
+  function dec(s){s=String(s);if(s.length>160)throw Error("decimal length budget");const m=/^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(s);if(!m||!(m[2]||m[3]))throw Error("bad decimal "+s);const n=BigInt((m[2]||"0")+(m[3]||""))*(m[1]==="-"?-1n:1n);const e=Number(m[4]||0)-(m[3]||"").length;if(!Number.isSafeInteger(e)||Math.abs(e)>400)throw Error("decimal exponent budget");return e>=0?rat(n*10n**BigInt(e),1n):rat(n,10n**BigInt(-e))}
   function binary(x){if(!Number.isFinite(x))throw Error("nonfinite");const b=new DataView(new ArrayBuffer(8));b.setFloat64(0,x);const bits=b.getBigUint64(0),exp=Number((bits>>52n)&2047n),mant=(bits&((1n<<52n)-1n))+(exp?1n<<52n:0n);const n=bits>>63n?-mant:mant,e=(exp||1)-1023-52;return e>=0?rat(n<<BigInt(e),1n):rat(n,1n<<BigInt(-e))}
   const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],neg=a=>[-a[1],-a[0]],sub=(a,b)=>add(a,neg(b));
   const cross=(a,b,fn)=>[fn(a[0],b[0]),fn(a[0],b[1]),fn(a[1],b[0]),fn(a[1],b[1])];
   const mul=(a,b)=>[min(cross(a,b,(x,y)=>floor(x*y,S))),max(cross(a,b,(x,y)=>ceil(x*y,S)))];
   function div(a,b){if(b[0]<=0n&&b[1]>=0n)throw Error("zero in interval");return [min(cross(a,b,(x,y)=>floor(x*S,y))),max(cross(a,b,(x,y)=>ceil(x*S,y)))]}
   const sum=a=>a.reduce(add,zero);
-  function pow(a,n){if(n<0)return div(one,pow(a,-n));let result=one;while(n){if(n%2)result=mul(result,a);n=Math.floor(n/2);if(n)a=mul(a,a)}return result}
-  function isqrt(x){if(x<0n)throw Error("negative sqrt");if(x<2n)return x;let y=1n<<BigInt(Math.ceil(x.toString(2).length/2));for(let i=0;i<32;i++){const z=(y+x/y)/2n;if(z>=y)return y;y=z}throw Error("sqrt budget")}
+  function pow(a,n){if(!Number.isInteger(n)||Math.abs(n)>64)throw Error("power budget");if(n<0)return div(one,pow(a,-n));let result=one;while(n){if(n%2)result=mul(result,a);n=Math.floor(n/2);if(n)a=mul(a,a)}return result}
+  function isqrt(x){operand(x);if(x<0n)throw Error("negative sqrt");if(x<2n)return x;let y=1n<<BigInt(Math.ceil(x.toString(2).length/2));for(let i=0;i<32;i++){const z=(y+x/y)/2n;if(z>=y)return y;y=z}throw Error("sqrt budget")}
   function sqrt(a){const l=isqrt(a[0]*S),u=isqrt(a[1]*S);return [l,u*u===a[1]*S?u:u+1n]}
   function logSeries(a){const z=div(sub(a,one),add(a,one));if(z[0]<0n||z[1]>dec("0.34")[0])throw Error("log series domain");let p=z,acc=zero,z2=mul(z,z);for(let k=1;k<=199;k+=2){acc=add(acc,div(p,dec(k)));p=mul(p,z2)}const b=mul(dec(2),acc);return [b[0],b[1]+1n]} // tail < 1e-94 for z<=0.34, scale 1e-70
   const ln2=logSeries(dec(2));
@@ -82,7 +93,8 @@ export function propertyReview({source, fixtures}) {
     return binary(t);
   }
   const guard=b=>[max([dec("1e-6")[0],mul(dec("1e-8"),b)[0]]),max([dec("1e-6")[1],mul(dec("1e-8"),b)[1]])];
-  function classify(p,t){
+  function classify(p,t){return bounded(()=>classifyInternal(p,t))}
+  function classifyInternal(p,t){
     if(!Number.isFinite(p)||!Number.isFinite(t)||p<1||p>1e8||t<273.16||t>1073.15)return "domain";
     const P=binary(p),T=canonicalT(t);
     if(t<=623.15){const b=ps(T),g=guard(b),d=sub(P,b);return d[0]>g[1]?1:d[1]<-g[1]?2:"saturation_ambiguous"}
@@ -90,7 +102,21 @@ export function propertyReview({source, fixtures}) {
     return 2;
   }
   const PLO=611.6570000106667,PHI=16529164.252604626;
-  function qualityState(mode,value,x){
+  function verifiedInverse(p){return bounded(()=>verifiedInverseInternal(p))}
+  function verifiedInverseInternal(p){
+    const t=direct(p);
+    if(t[0]<=Tlo[0]||t[1]>=Thi[1])throw Error("internal inverse domain");
+    if(t[1]-t[0]>dec("1e-10")[0])throw Error("inverse width");
+    const residual=mag(sub(ps(t),p));
+    const tol=mul(dec("1e-10"),p)[0];
+    if(residual>tol)throw Error("inverse pressure residual");
+    // The returned rounded temperature is also subject to the residual
+    // criterion; it is not reused as the high-precision property state.
+    if(mag(sub(ps(canonicalT(rounded(t))),p))>tol)throw Error("rounded inverse pressure residual");
+    return t;
+  }
+  function qualityState(mode,value,x){return bounded(()=>qualityStateInternal(mode,value,x))}
+  function qualityStateInternal(mode,value,x){
     if(!Number.isFinite(value)||!Number.isFinite(x)||x<0||x>1)return {status:"domain"};
     let p,t;
     if(mode==="T"){
@@ -98,13 +124,14 @@ export function propertyReview({source, fixtures}) {
       t=canonicalT(value);p=ps(t);
     }else if(mode==="p"){
       if(value<PLO||value>PHI)return {status:"domain"};
-      p=binary(value);t=value===PLO?Tlo:value===PHI?Thi:direct(p);
+      p=binary(value);t=value===PLO?Tlo:value===PHI?Thi:verifiedInverse(p);
       if(value>PLO&&value<PHI&&(t[0]<=Tlo[0]||t[1]>=Thi[1]))return {status:"internal-domain"};
     }else return {status:"domain"};
     return {status:x===0?"liquid-endpoint":x===1?"vapor-endpoint":"two-phase",p,t,properties:quality(p,t,binary(x))};
   }
   function bracket(p){let lo=Tlo[0],hi=Thi[1];for(let i=0;i<100;i++){const mid=(lo+hi)/2n,pm=ps([mid,mid]);if(pm[1]<p[0])lo=mid;else if(pm[0]>p[1])hi=mid;else break}return [lo,hi]}
-  function state(region,p,t,cp=true){
+  function state(region,p,t,cp=true){return bounded(()=>stateInternal(region,p,t,cp))}
+  function stateInternal(region,p,t,cp=true){
     const pi=div(p,dec(region===1?16530000:1000000)),tau=div(dec(region===1?1386:540),t),a=region===1?sub(dec("7.1"),pi):pi,b=sub(tau,dec(region===1?"1.222":"0.5"));
     let g=zero,gp=zero,gt=zero,gtt=zero;
     const terms=(rows,A,B,sign)=>{for(const [i,j,n] of rows){g=add(g,mul(n,mul(pow(A,i),pow(B,j))));if(i)gp=add(gp,mul(mul(n,dec(sign*i)),mul(pow(A,i-1),pow(B,j))));if(j)gt=add(gt,mul(mul(n,dec(j)),mul(pow(A,i),pow(B,j-1))));if(cp&&j!==0&&j!==1)gtt=add(gtt,mul(mul(n,dec(j*(j-1))),mul(pow(A,i),pow(B,j-2))))}};
@@ -113,7 +140,8 @@ export function propertyReview({source, fixtures}) {
     if(v[0]<=0n)throw Error("nonpositive volume");
     return [v,div(one,v),h,u,s,...(cp?[neg(mul(R,mul(pow(tau,2),gtt)))]:[])];
   }
-  function quality(p,t,x){const a=state(1,p,t,false),b=state(2,p,t,false);const mix=i=>add(mul(sub(one,x),a[i]),mul(x,b[i]));const v=mix(0);if(v[0]<=0n)throw Error("nonpositive mixture volume");return [v,div(one,v),mix(2),mix(3),mix(4)]}
+  function quality(p,t,x){return bounded(()=>qualityInternal(p,t,x))}
+  function qualityInternal(p,t,x){const a=state(1,p,t,false),b=state(2,p,t,false);const mix=i=>add(mul(sub(one,x),a[i]),mul(x,b[i]));const v=mix(0);if(v[0]<=0n)throw Error("nonpositive mixture volume");return [v,div(one,v),mix(2),mix(3),mix(4)]}
   const mag=a=>max([a[0]<0n?-a[0]:a[0],a[1]<0n?-a[1]:a[1]]);
   const approx=x=>Number(x)/Number(S);
   let count=0,maxRatio=0;
@@ -188,7 +216,74 @@ export function propertyReview({source, fixtures}) {
   if(roundInterval(tie)!==1||roundInterval([tie[0]-1n,tie[1]+1n])!==null)throw Error("rounding cell");
   const negativeTie=neg(tie);
   if(roundInterval(negativeTie)!==-1||roundInterval(zero)!==0||roundInterval([-1n,1n])!==null)throw Error("rounding signs");
-  return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results,roundedCount,roundedMaxRatio,negativeCount,uniqueCancellation,roundingCellTests:5,logBoundaryTests:3};
+  // Independent published-v-derived density enclosure (V9-01).
+  let densityCount=0;
+  for(const [region,t,p,v] of fixtures.publishedStates){
+    const V=dec(v),tol=publishedTol(v);
+    const permitted=[div(one,[V[1]+tol[0],V[1]+tol[0]])[1],div(one,[V[0]-tol[0],V[0]-tol[0]])[0]];
+    const rho=binary(rounded(state(region,binary(Number(p)),canonicalT(Number(t)))[1]));
+    if(rho[0]<permitted[0]||rho[1]>permitted[1])throw Error("published density tolerance");
+    densityCount++;
+  }
+  let boundaryCount=0, inverseCount=0, qualityCount=0;
+  const check=(got,want,label)=>{if(got!==want)throw Error(label+": "+got+" != "+want);boundaryCount++};
+  for(const [p,t,expected] of [
+    [1,300,2],[neighbor(1,-1),300,"domain"],[neighbor(1,1),300,2],
+    [1e8,300,1],[neighbor(1e8,1),300,"domain"],[neighbor(1e8,-1),300,1],
+    [1,273.16,2],[1,neighbor(273.16,-1),"domain"],[1,neighbor(273.16,1),2],
+    [1e8,623.15,1],[1e8,neighbor(623.15,-1),1],[1e8,neighbor(623.15,1),"region_unsupported"],
+    [1e8,863.15,"region_unsupported"],[1e8,neighbor(863.15,-1),"region_unsupported"],[1e8,neighbor(863.15,1),2],
+    [1e8,1073.15,2],[1e8,neighbor(1073.15,-1),2],[1e8,neighbor(1073.15,1),"domain"],
+    ...[NaN,Infinity,-Infinity,null,"300",undefined].map(v=>[1,v,"domain"]),
+    ...[NaN,Infinity,-Infinity,null,"100000",undefined].map(v=>[v,300,"domain"])
+  ])check(classify(p,t),expected,"pT limit");
+  // For guard edges use the independent high-precision frozen saturation
+  // references and exact decimal B23 polynomial, not the classifier's ps.
+  const oraclePs=fixtures.qualityByTemperature.filter(row=>row[2]==="0").map(row=>[Number(row[0]),dec(row[1])]);
+  const oracleB23=[700,863.15].map(t=>[t, b23(canonicalT(t))]); // algebraic self-check, not independent source
+  function sideInputs(edge){
+    // Strict lower/upper binary64 neighbor of the narrow threshold interval.
+    const center=rounded(edge);
+    const low=binary(center)[1]<edge[0]?center:neighbor(center,-1);
+    const high=binary(center)[0]>edge[1]?center:neighbor(center,1);
+    if(!(binary(low)[1]<edge[0]&&binary(high)[0]>edge[1]))throw Error("guard oracle resolution");
+    return [low,high];
+  }
+  for(const [t,b] of oraclePs){
+    const g=guard(b),[lowL,highL]=sideInputs(sub(b,g)),[lowU,highU]=sideInputs(add(b,g));
+    check(classify(lowL,t),2,"lower guard exterior");
+    check(classify(highL,t),"saturation_ambiguous","lower guard interior");
+    check(classify(lowU,t),"saturation_ambiguous","upper guard interior");
+    check(classify(highU,t),1,"upper guard exterior");
+    check(classify(rounded(b),t),"saturation_ambiguous","saturation center");
+  }
+  for(const [t,b] of oracleB23){
+    const [lo,hi]=sideInputs(sub(b,guard(b)));
+    check(classify(lo,t),2,"B23 lower guard");
+    check(classify(hi,t),"region_unsupported","B23 upper guard");
+  }
+  for(const [mode,low,high] of [["p",PLO,PHI],["T",273.16,623.15]]){
+    for(const [value,want] of [[neighbor(low,-1),"domain"],[low,"two-phase"],[neighbor(low,1),"two-phase"],[neighbor(high,-1),"two-phase"],[high,"two-phase"],[neighbor(high,1),"domain"]]){
+      const q=qualityState(mode,value,.25);check(q.status,want,"quality bound");if(q.properties)for(const a of q.properties)rounded(a);
+    }
+    const value=mode==="p"?1e5:300;
+    for(const [x,want] of [[neighbor(0,-1),"domain"],[0,"liquid-endpoint"],[neighbor(0,1),"two-phase"],[neighbor(1,-1),"two-phase"],[1,"vapor-endpoint"],[neighbor(1,1),"domain"],[NaN,"domain"],[null,"domain"],["0.5","domain"]]){
+      const q=qualityState(mode,value,x);check(q.status,want,"quality x");
+      if(q.properties){if(q.properties.length!==5)throw Error("quality output count");for(const a of q.properties)rounded(a);qualityCount++}
+    }
+  }
+  // Sample the complete bounded inverse range and verify the original pressure
+  // residual and temperature width criteria on the internal interval.
+  for(let i=1;i<257;i++){
+    const p=PLO*(PHI/PLO)**(i/257),P=binary(p),t=verifiedInverse(P);
+    rounded(t);inverseCount++;
+  }
+  let resourceNegativeCount=0;
+  for(const [fn,message] of [[()=>dec("1e1000"),"decimal exponent budget"],[()=>dec("1".repeat(161)),"decimal length budget"],[()=>pow(one,65),"power budget"],[()=>floor(OPERAND_LIMIT,1n),"operand budget"]]){
+    try{fn();throw Error("missing resource rejection")}catch(e){if(e.message!==message)throw e;resourceNegativeCount++}
+  }
+  if(maxDivisions>=DIVISION_LIMIT)throw Error("observed division limit");
+  return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results,roundedCount,roundedMaxRatio,negativeCount,uniqueCancellation,roundingCellTests:5,logBoundaryTests:3,densityCount,boundaryCount,inverseCount,qualityCount,resourceNegativeCount,maxDivisions,largestOperandBits};
 }
 if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
   const source=readFileSync(new URL('./if97-gibbs-reference.py',import.meta.url),'utf8');

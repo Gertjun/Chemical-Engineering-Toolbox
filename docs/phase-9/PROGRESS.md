@@ -106,3 +106,7 @@ Voorgaande exacte kandidaat 3da9179531978ab45dc9d0805de8e64be800d02d / CI 476446
 Exacte kandidaat dec379a2b46c7b7c5a0e35e80fdcac6eff92ef62, CI 47645304868, job 146068750615: alle bestaande stappen en toegevoegde Node-, Python-standaardbibliotheek- en geïsoleerde offline Chromium-ontwerpproeven success. Geen fysieke platform- of wetenschappelijke methodeacceptatie.
 
 T04 [ADV-WATER-01](T04-PREFLIGHT.md): officiële IAPWS SR6-08(2011) met attributietoestemming, 3/3 gepubliceerde viscositeitsreferenties gereproduceerd, voorgestelde 181 nodes en analytische maximale interpolatiegrens 0.07118% van de bronfunctie. Originele PDF-bytehash, onafhankelijke bronreview en assetpoort open. Geen tabel gebundeld of productiecode. Formeel 112/189 en fase9 3/45.
+
+### WP9.1a — bronpoort-reviewkandidaat
+
+Uitgangspunt 15b3447fab966beab2a57a825ca326b4d24f5605 / CI 47645613477 success. Uitgebreide IF97-proef: 6 rho-vergelijkingen, 84 grens/statuschecks, 256 inverseproeven en 4 resource-negatieven; eerdere checks behouden. Max 24208 bewaakte floor/ceil-bewerkingen per aanroep, grootste bewaakte operand 1075 bits. [Bronpoort-reviewdossier](T08-BRONPOORT-REVIEW.md) bundelt directe Eq.31-voorkeur, bronbewijs, scope, T08-R03 en resterende beslispunten. Geen productiekern, scope-/criteriawijziging of bronpoortacceptatie. Onafhankelijke review en exacte nieuwe CI open; formeel 112/189 en fase9 3/45.

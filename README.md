@@ -46,3 +46,7 @@ De formele stand is 112/189 (59,3%), waarvan fase 9 3/45 en fase 10 0/35. F08 is
 
 ## Overname fase 9 — 5 december 2026
 Laatste gecontroleerde voorafgaande Work-kandidaat 80142ed2041d8b0c178df7c058eb0429a2ca9ad0, [CI 47507996968](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47507996968) geslaagd. S03 bronreview levert een grensstagnatie-tegenvoorbeeld en onafhankelijke ambiguïteitsfixture; zie [specificatie](docs/phase-9/S03-SPEC.md) en [voortgang](docs/phase-9/PROGRESS.md). Bronpoort nog open. Geen runtimewijziging, nieuwe acceptatie, merge, release of publicatie. 112/189 formeel, fase 9 3/45.
+
+## Actuele fase-9 bronpoortvoorbereiding — 6 december 2026
+
+De laatst volledig gecontroleerde basis voor deze wijziging is [15b3447f](https://github.com/Gertjun/Chemical-Engineering-Toolbox/commit/15b3447fab966beab2a57a825ca326b4d24f5605), [CI 47645613477](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47645613477) success. De [IF97-bronpoort-reviewkandidaat](docs/phase-9/T08-BRONPOORT-REVIEW.md) verzamelt het bron-, numerieke en platformbewijs en de resterende beoordelingspunten. Nieuwe exacte kandidaat-CI vereist. De oudere passages zijn historische momentopnamen; [actuele voortgang](docs/phase-9/PROGRESS.md) is leidend. Formeel 112/189; geen nieuwe vrijgegeven methode, merge, release of publicatie.
