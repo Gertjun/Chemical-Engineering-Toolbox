@@ -76,3 +76,7 @@ Nieuwe onafhankelijke Decimal-intervalproef voor directe Eq.31 op 1258 inwendige
 ### WP9.3c/d — T05/T06 onafhankelijke numerieke preflight
 
 Exact rationele [proef](../../dev/phase-9/t05-t06-interval-review.py) voor T05-R01 en T06-R01 lokaal geslaagd. T05 onderscheidt echte decimale niet-sluiting en binary64-representatie; een fixture-specifiek enthalpiefoutbudget is uitgesplitst. T06 begrenst faseclassificatie en dampfractie via extremale RR-curves: bij dezelfde synthetische K-onzekerheid is de beta-intervalbreedte circa 5e-13 respectievelijk 0.2 voor een goed en slecht geconditioneerd geval. Zie [T05](T05-PREFLIGHT.md) en [T06](T06-S03-PREFLIGHT.md). Geen bronpoort gesloten, geen nieuwe runtime of tolerantie. Formeel 112/189 en fase 9 3/45.
+
+### WP9.1a — IF97 eigenschapsintervalvergelijking
+
+[Reproduceerbare BigInt-ontwerpproef](../../dev/phase-9/if97-property-interval-review.mjs), 30/30 officiële en 126/126 aanvullende referentievergelijkingen; acht extra p,x-probes. Directe Eq.31 met intervalpropagatie door Gibbs/quality levert bij twee u-annuleringprobes een bepaalbaar teken waar de 100-staps foutbewaakte bracket nul omvat. Zie [T08-SPEC](T08-SPEC.md) voor de algoritmevoorkeur en beperkingen. Geen afgeronde productie-uitvoer, browserprestatie, volledige domein- of bronpoortvalidatie geclaimd. Formeel 112/189 en fase9 3/45.
