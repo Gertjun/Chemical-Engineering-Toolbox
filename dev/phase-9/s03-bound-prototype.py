@@ -13,6 +13,41 @@ def fit(x,y,start,lower,upper,model='exp',budget=200):
             v=-np.expm1(-b*x);J=np.column_stack((v,a*x*np.exp(-b*x)))
         r=a*v-y
         return r,J
+    def positive_critical_curvature(q, r, J, g):
+        """Prototype sufficient test on the two-dimensional critical cone."""
+        a, b = q
+        exponent = np.exp(b*x) if model == 'exp' else np.exp(-b*x)
+        mixed = x*exponent
+        second_b = a*x*mixed if model == 'exp' else -a*x*mixed
+        cross = r*mixed
+        diagonal = r*second_b
+        hessian = J.T@J/n
+        hessian[0, 1] += np.sum(cross)/n
+        hessian[1, 0] = hessian[0, 1]
+        hessian[1, 1] += np.sum(diagonal)/n
+        if not np.all(np.isfinite(hessian)):
+            return False
+
+        # A near-zero multiplier is treated as weakly active. This
+        # deliberately enlarges the cone when its sign is uncertain.
+        epsilon = 64*np.finfo(float).eps
+        gradient_margin = epsilon*np.sum(abs(J*r[:, None]), axis=0)/n
+        at_lower = q == l
+        at_upper = q == u
+        fixed = (at_lower & (g > gradient_margin)) | (at_upper & (g < -gradient_margin))
+        free = np.flatnonzero(~fixed)
+        if not len(free):
+            return True
+
+        curvature_margin = epsilon*(np.sum(J*J)+np.sum(abs(cross))+np.sum(abs(diagonal)))/n
+        if len(free) == 1:
+            i = free[0]
+            return hessian[i, i] > curvature_margin
+        sides = at_lower.astype(int)-at_upper.astype(int)
+        if np.all(sides) and sides[0]*sides[1]*hessian[0, 1] >= 0:
+            return np.min(np.diag(hessian)) > curvature_margin
+        return np.linalg.eigvalsh(hessian)[0] > curvature_margin
+
     def cauchy(q,g,J,delta):
         lo=np.maximum(l-q,-delta);hi=np.minimum(u-q,delta);w=-g
         lim=np.array([hi[i] if w[i]>0 else lo[i] for i in range(2)])
@@ -55,10 +90,13 @@ def fit(x,y,start,lower,upper,model='exp',budget=200):
         # convergence requires evaluated step, true stable objective and KKT; do not require actual improvement on tiny step.
         if np.max(abs(pg))<=1e-8 and np.max(abs(d))<=1e-8 and abs(act)<=1e-10*max(1,f):
             sv=np.linalg.svd(J,compute_uv=False)
-            if sv[-1]/sv[0]<=1e-8:return 'rank',k,None,None
+            if not np.all(np.isfinite(sv)) or sv[0] <= 0 or sv[-1]/sv[0] <= 1e-8:
+                return 'rank', k, None, None
             # Polish a still-improving feasible step before returning.
             if p>0 and act>0 and act/p>=.1 and np.any(d!=0):
                 q=nxt;lam=max(1e-16,lam*.25);continue
+            if not positive_critical_curvature(q, r, J, g):
+                return 'curvature', k, None, None
             return 'ok',k,q*[sy,1/sx],r@r*sy*sy
         if np.isfinite(act) and p>0 and act>0 and act/p>=.1:
             q=nxt
@@ -105,6 +143,12 @@ def check_synthetic():
     with np.errstate(over='ignore',invalid='ignore'):
         assert fit([0,1,2],[1,2,3],[1,400],[.5,399],[2,401])==('nonfinite',0,None,None)
     print('rank, near rank, overflow blocked')
+    assert fit([1,2,3],[1,2,3],[0,0],[0,-1],[2,1],'sat') == ('rank',0,None,None)
+    saddle_x = [-1., -.5, .5, 1.]
+    saddle_y = [1., -.5, -.5, 1.]
+    for lower_b in (-2, 0):
+        assert fit(saddle_x, saddle_y, [.25,0], [0,lower_b], [2,2]) == ('curvature',0,None,None)
+    print('zero rank, interior saddle and weakly active saddle blocked')
 
 
 if __name__=='__main__':

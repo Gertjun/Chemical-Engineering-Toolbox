@@ -59,3 +59,8 @@ CI [47510080414](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions
 ### WP9.1a — begrensde numerieke bronreviewkandidaat
 
 [T08-SPEC](T08-SPEC.md), vooraf gegenereerd V9-01 [fixturemanifest](../../dev/phase-9/fixtures/if97-fixtures.json) en lokale interval-/tripelpuntfoutbegrotingen. R4 1400 en B23 961 temperatuurcellen volledig afgedekt onder expliciete binary64-aannames; max fout/guard <0.000013. 53 vooraf vastgelegde positieve en negatieve fixturegevallen (35 positieve, 18 negatieve). Geen kandidaatberekening geslaagd verklaard; technisch brondossier voor onafhankelijke bronreview, bronpoort nog niet formeel gesloten. Geen implementatie, Core/schema/runtimewijziging. Formele 112/189 en 3/45.
+
+### WP5b en fase-9-reviewbevindingen
+WP5b is op de actieve branch geharmoniseerd in commit `74b7d3b9530866c4ba1b5ad6b82fc8066e4aedad`, tree `34ca7feb9862f99d45ec1378a76863f69bd0fac9`. Controle van volledige bomen bevestigt uitsluitend de twaalf toegestane Markdownpaden. Zie NOTES.md en de [bevestigde overdracht](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7454181427). Onafhankelijke WP5b-integratiereview staat open.
+
+S03-R01/R02 zijn verwerkt in het ontwikkelprototype. Lokale proeven met oorspronkelijke NIST-bytes en synthetische rang-, zadelpunt-, grens- en ambiguïteitsgevallen zijn geslaagd. De bronpoort en de productiefoutbegroting staan open. T08-G01 en T08-R01 zijn gereproduceerd met onafhankelijk opgebouwde temperatuur- en eigenschapsreferenties. Het ontwerp vereist eigenschapsbewaking bij inverseberekeningen voordat een methode wordt toegelaten. H07/T07 blijven afhankelijk. Formeel 112/189, fase 9 3/45, fase 10 0/35.
