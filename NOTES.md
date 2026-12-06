@@ -52,3 +52,7 @@ F08 exacte eerder geteste kandidaat ecb40f4a6769b0f7ee2e6b83d706d79935c71055 bli
 
 ## 5 december 2026 – S03-referentieproeven
 Onafhankelijke Misra1a-vergelijking voor de drie vooraf vastgelegde starts en analytische fixtures voor actieve begrenzing en rangverlies. Zie [de fase-9-voorbereiding](docs/phase-9/T06-S03-PREFLIGHT.md).
+
+## WP5b-overname · 6 december 2026
+
+Technisch geaccepteerde documentbron `d8c38da3241d85bf0f769d48b15dc14d1d6d5944`, tree `0d8d05f1c4779e1e1a7f67dd6c850047ca2fa73b`, opgenomen op basis `e41a3e39f0c4d4b75bcf835a390139fd77bd2d5e`. [Overdracht A-ET9/G-WP5](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7454181427). Acht Markdownbestanden volgen exact de docbron. AGENTS actualiseert de werkbasis en herstelt beide R04-regels; README, DECISIONS en NOTES behouden de actieve teksten en voegen actuele status of historisch bewijs toe. Uitsluitend documentatie. Geen nieuw runtime- of acceptatiebewijs uit de overname; fase- en releasebesluiten volgen hun oorspronkelijke autorisaties.

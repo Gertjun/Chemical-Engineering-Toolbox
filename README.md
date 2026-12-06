@@ -2,6 +2,12 @@
 
 Frameworkloze offline-first technische werkruimte voor chemische technologie. Basisrelease [v0.8.2](https://github.com/Gertjun/Chemical-Engineering-Toolbox/releases/tag/v0.8.2) gepubliceerd, Core v1.8.0. Fase 0–8 formeel geaccepteerd (94% oorspronkelijke baseline), inclusief ET-D12/13 beperkingen. [Definitief releasebewijs](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7414138697). 69 methoden geaccepteerd. Schema 2 met migratie lege schema 1. Zie [fase 8](docs/phase-8/PROGRESS.md) en [contract](docs/phase-8/WORKSPACE.md). Fase 7 CI 47337982516 groen op ee825afc159038fc1b7152e00c6b9cf308aced27.
 
+## Actuele stand
+
+[Gepubliceerd v0.9.2](https://github.com/Gertjun/Chemical-Engineering-Toolbox/releases/tag/V0.9.2), tag op `ba78eace4fe488ad3537d8947943110421de7215`. De exacte fase-8.5-kandidaat was `6281944d2db22f14873370d2a7285ea6bbfc2294`. ET-D14/15 brengen de historische stand bij faseafsluiting op 109/115; U85-01–08 blijven voor de niet uitgevoerde onderdelen NOT RUN/DEFERRED en restbewijs voor AC10/11/13/15 staat open. De verpakkingen van v0.8.2 en v0.9.2 tellen respectievelijk 71 en 72 runtimebestanden.
+
+Fase 9 loopt op `feature/phase-9-design`, ontwikkelversie 0.10.0-dev.1. Formeel 112/189 (59,3%), fase 9 3/45, fase 10 0/35. Zie [AGENTS.md](AGENTS.md), [fase-9-voortgang](docs/phase-9/PROGRESS.md) en de [historische WP5b-README](https://github.com/Gertjun/Chemical-Engineering-Toolbox/blob/d8c38da3241d85bf0f769d48b15dc14d1d6d5944/README.md).
+
 ## Documentatie
 - [Fase 0 ontwerp en architectuur](docs/phase-0/ARCHITECTURE.md), [modulecatalogus](docs/phase-0/MODULES.md), [validatiebeleid](docs/phase-0/VALIDATION.md), [acceptatie](docs/phase-0/PROGRESS.md)
 - [Fase 1 fundament en status](docs/phase-1/PROGRESS.md)

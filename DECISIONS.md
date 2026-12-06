@@ -82,3 +82,11 @@ ET-D14 en WP8.5.1 geaccepteerd op 4e5d9f3987cefaebade07cb0beee5931a6d97700. Impl
 
 ## Fase 8.5 afgesloten, fase 9 ontwerpvoorstellen
 ET-D15 formeel geaccepteerd [PR #2](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/2#issuecomment-7416138404). Releasecontrole [7416754223](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/2#issuecomment-7416754223); v0.9.2, tag V0.9.2, main ba78eace4fe488ad3537d8947943110421de7215. U85-01–08 restdelen uitgesteld, niet PASS. ET-D16–ET-D20 voorgesteld in [fase9 PLAN](docs/phase-9/PLAN.md), nog niet geaccepteerd: herijking, beperkte scope, bronpoorten, architectuur en gefaseerde uitvoering. Geen implementatie/merge/publicatie.
+
+## WP5b — historisch releasebewijs en opvolgende besluiten
+
+ET-D13: acceptatie op `1adbda1dc01745cdf6ca6c928680b67fe011b884`, main `9688264ba21b0af82a8d0689fb88a1050bbd0c79`, CI 47348641305, Pages 47349554018 en gebruikers-live-smoke 4/4. Fysieke restproeven, onafhankelijke HTTPS-bytecontrole en menselijke reviews hadden de beperkingen uit het [releasebewijs](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/1#issuecomment-7414138697). Zie ook de [WP5b-bron](https://github.com/Gertjun/Chemical-Engineering-Toolbox/blob/d8c38da3241d85bf0f769d48b15dc14d1d6d5944/DECISIONS.md).
+
+ET-D15 accepteert fase 8.5 op `6281944d2db22f14873370d2a7285ea6bbfc2294`, met U85-01–08 voor de resterende onderdelen uitgesteld en restbewijs voor AC10/11/13/15 open. Deze uitzondering geldt voor die releaseacceptatie. [Acceptatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/2#issuecomment-7416138404)
+
+ET-D16–20 en WP9.0 zijn geaccepteerd op `d957739d68bd71da4828732515bb711ff6b49328`; gefaseerde uitvoering volgens de bron- en acceptatiepoorten van [PR #3](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7419814888). F08 heeft een [begrensde deelacceptatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7434707006); menselijke wetenschappelijke beoordeling en volledige WP9.2b blijven open. ET-D21–25 en de offline Windows-randvoorwaarden zijn geaccepteerd op `5833d066d43738756b0711315a5c8209a8f011e4`, inclusief herijking naar 189 eenheden. [Acceptatie PR #4](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/4#issuecomment-7435664465)
