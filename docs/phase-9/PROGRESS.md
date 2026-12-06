@@ -68,3 +68,7 @@ S03-R01/R02 zijn verwerkt in het ontwikkelprototype. Lokale proeven met oorspron
 ### Overname Chat — WP5b-correctie en S03-R03
 
 Schrijfoverdracht [PR #3](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7455968451). WP5b-bronvergelijking bevestigt acht exacte bronblobs en behoud van actieve README/DECISIONS/NOTES-regels; aanvullende historische releasegegevens en leeswijzer gecorrigeerd op `0e9565c287c6aebec935f4f65cfc5c050165ccd9` / tree `a187cc0994862c51a9bfb86cb986e380e84fb42a`, uitsluitend vier Markdownpaden; onafhankelijke herbeoordeling van correctie open. S03-R03: lokaal byte-gecontroleerd oud prototype geeft ok/inf en ok/0 bij twee synthetische schalingen; nieuwe prototypeguard en vier regressieproeven geslaagd naast bestaande synthetische suite, zie [specificatie](S03-SPEC.md). Geen nieuwe NIST-byteproef, productierekenkern of wetenschappelijke aftekening. Formeel 112/189 en fase 9 3/45.
+
+### WP9.1a — T08-R03: grensrepresentatie
+
+Nieuwe onafhankelijke Decimal-intervalproef voor directe Eq.31 op 1258 inwendige drukken; negen impliciete hoogprecisiereferenties liggen in de intervallen. 20 onderste en 8 bovenste machineburen van de drukeindpunten hebben een strikt inwendige interne temperatuur die naar de weergegeven eindtemperatuur afrondt. [T08-SPEC](T08-SPEC.md) legt het noodzakelijke onderscheid tussen bronlimiet, interne toestand en afgeronde uitvoer vast als voorstel. Geen wijziging van de geldende criteria, geen productiecode of sluiting T08-R01/R03. Formele 112/189 en fase 9 3/45.
