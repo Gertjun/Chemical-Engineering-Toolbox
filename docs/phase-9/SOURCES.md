@@ -24,3 +24,7 @@ Zie [T02-PREFLIGHT](T02-PREFLIGHT.md) voor de vergelijking Penn State/NIST, de i
 ### ADV-IF97 — modelonzekerheidsadvies
 
 [IAPWS R7-97(2012)](https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf), §12 en Figs.3–6, opnieuw visueel gecontroleerd; [IAPWS AN1-03](https://iapws.org/technical-guidance/release/Advise1), PDF https://iapws.org/public/documents/x2LDq/Advise1.pdf, §3 en Figs.5–8 bekeken. Zie [IF97-UNCERTAINTY](IF97-UNCERTAINTY.md) voor de voorgestelde modelonzekerheidsweergave en H07-afhankelijkheid. Originele AN1-bytes/hash niet verkregen, geen onzekerheidstabel of grafiek gebundeld. Geen afgeleide universele percentages, nieuwe tolerantie of bronpoortacceptatie.
+
+### ADV-MIX — gepinde vergelijking
+
+INL MOOSE bronrevisie d3d517acaae5b3170ba5100ad7f4c850bc25c6ce, documentatie, mixture- en pure-gas-bronbestanden en LGPL-2.1/COPYRIGHT afzonderlijk gelezen; exacte Git-blob-identiteiten in [T05-PREFLIGHT](T05-PREFLIGHT.md). Geen code/data overgenomen of runtime-afhankelijkheid, geen entropy/transport-claim. Eigen uitgebreide massa-/mol-/enthalpie-/volume-afleidingen behouden. Onafhankelijke wetenschappelijke bron-/modelreview en definitief parser-/snapshotcontract open. NASA TR R-222 alleen aanvullende bibliografische bronidentificatie (PDF-screenshot niet beschikbaar); geen nieuwe bytehash of bronaftekening.

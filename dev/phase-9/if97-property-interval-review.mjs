@@ -138,10 +138,14 @@ export function propertyReview({source, fixtures}) {
     if(region===1)terms(r1,a,b,-1);else{g=log(pi);gp=div(one,pi);terms(r0,one,tau,1);terms(r2,a,b,1)}
     const rt=mul(R,t),v=div(mul(rt,gp),dec(region===1?16530000:1000000)),h=mul(rt,mul(tau,gt)),u=sub(h,mul(p,v)),s=mul(R,sub(mul(tau,gt),g));
     if(v[0]<=0n)throw Error("nonpositive volume");
-    return [v,div(one,v),h,u,s,...(cp?[neg(mul(R,mul(pow(tau,2),gtt)))]:[])];
+    const rho=div(one,v);
+    if(rho[0]<=0n)throw Error("nonpositive density");
+    const heatCapacity=cp?neg(mul(R,mul(pow(tau,2),gtt))):null;
+    if(cp&&heatCapacity[0]<=0n)throw Error("nonpositive heat capacity");
+    return [v,rho,h,u,s,...(cp?[heatCapacity]:[])];
   }
   function quality(p,t,x){return bounded(()=>qualityInternal(p,t,x))}
-  function qualityInternal(p,t,x){const a=state(1,p,t,false),b=state(2,p,t,false);const mix=i=>add(mul(sub(one,x),a[i]),mul(x,b[i]));const v=mix(0);if(v[0]<=0n)throw Error("nonpositive mixture volume");return [v,div(one,v),mix(2),mix(3),mix(4)]}
+  function qualityInternal(p,t,x){const a=state(1,p,t,false),b=state(2,p,t,false);const mix=i=>add(mul(sub(one,x),a[i]),mul(x,b[i]));const v=mix(0);if(v[0]<=0n)throw Error("nonpositive mixture volume");const rho=div(one,v);if(rho[0]<=0n)throw Error("nonpositive mixture density");return [v,rho,mix(2),mix(3),mix(4)]}
   const mag=a=>max([a[0]<0n?-a[0]:a[0],a[1]<0n?-a[1]:a[1]]);
   const approx=x=>Number(x)/Number(S);
   let count=0,maxRatio=0;

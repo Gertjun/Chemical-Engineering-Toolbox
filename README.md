@@ -50,3 +50,7 @@ Laatste gecontroleerde voorafgaande Work-kandidaat 80142ed2041d8b0c178df7c058eb0
 ## Actuele fase-9 bronpoortvoorbereiding — 6 december 2026
 
 De laatst volledig gecontroleerde basis voor deze wijziging is [15b3447f](https://github.com/Gertjun/Chemical-Engineering-Toolbox/commit/15b3447fab966beab2a57a825ca326b4d24f5605), [CI 47645613477](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47645613477) success. De [IF97-bronpoort-reviewkandidaat](docs/phase-9/T08-BRONPOORT-REVIEW.md) verzamelt het bron-, numerieke en platformbewijs en de resterende beoordelingspunten. Nieuwe exacte kandidaat-CI vereist. De oudere passages zijn historische momentopnamen; [actuele voortgang](docs/phase-9/PROGRESS.md) is leidend. Formeel 112/189; geen nieuwe vrijgegeven methode, merge, release of publicatie.
+
+## Actuele bronpoortreview — 6 december 2026
+
+Volledig gecontroleerde basis: [4a1137a0](https://github.com/Gertjun/Chemical-Engineering-Toolbox/commit/4a1137a0bea16e4efeab1d9a06f0a4404ecb6543), [CI 47654456155](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47654456155) success. De [IF97 technische herbeoordeling](docs/phase-9/T08-BRONPOORT-REVIEW.md) maakt resterende poortpunten expliciet; geen onafhankelijke menselijke aftekening. [T05](docs/phase-9/T05-PREFLIGHT.md) heeft aanvullende gepinde bronnen en exacte numerieke proef. Actueel [fase-9-dossier](docs/phase-9/PROGRESS.md); nieuwe kandidaat-CI nog aftekenen. Formeel 112/189; geen nieuwe methode, release of merge.

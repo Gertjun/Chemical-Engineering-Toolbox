@@ -52,6 +52,8 @@ jobs:
       - name: Voer fase-9 ontwerpproeven uit (geen methodeacceptatie)
         run: |
           node dev/phase-9/if97-property-interval-review.mjs
+          node dev/phase-9/if97-division-budget-review.mjs
+          node dev/phase-9/t05-rational-contract-review.mjs
           node dev/phase-9/t02-pr-root-review.mjs
           node dev/phase-9/t04-interpolation-review.mjs
           node dev/phase-9/s03-scaling-review.mjs

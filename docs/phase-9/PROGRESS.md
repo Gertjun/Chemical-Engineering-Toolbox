@@ -114,3 +114,9 @@ Uitgangspunt 15b3447fab966beab2a57a825ca326b4d24f5605 / CI 47645613477 success. 
 ### WP9.1a / WP9.3b — aanvullende bronreview en onafhankelijke rekenroute
 
 IF97-kandidaat 19b232d7c448c8f08b696ab886e5590779d00536 / CI 47653979626 success. [IF97-UNCERTAINTY](IF97-UNCERTAINTY.md) legt §12/AN1-03 en een voorgestelde per-output onzekerheidscommunicatie vast, met H07-verschilfout en toepasselijkheid afzonderlijk. Voor T04 tweede visuele transcriptie, exacte tiendewortelintervalroute, 3 bronreferenties, 181 afgeronde nodes en 180 midpoints; beide ontwikkelproeven opgenomen in bestaande CI. Geen runtimeasset. Originele PDF-download blijft geblokkeerd; onafhankelijke bron- en assetreview open. Formeel 112/189 en fase9 3/45.
+
+### WP9.1a / WP9.3c — technische zelfreview en T05 bron-/numerieke voorbereiding
+
+Basis 4a1137a0bea16e4efeab1d9a06f0a4404ecb6543 / CI 47654456155/job 146097572404 success. [T08-BRONPOORT-REVIEW](T08-BRONPOORT-REVIEW.md) bevat technische zelfreview, geen onafhankelijke menselijke aftekening. Volledige adaptieve domeinomhulling niet geslaagd: intervaloverdekking bij diepte22; tweede Taylor-poging time-out, geen PASS. Positieve rho/cp in ontwikkelfunctie zelf afgedwongen; alle bestaande proefresultaten behouden. Statische telling 24208 maximaal bewaakte floor/ceil-aanroepen per route (guard 100000), geen totale runtime-/memoryclaim. T08 bronpoort nog open, inclusief onafhankelijk oordeel over T08-R03 en outputcontract.
+
+[T05-PREFLIGHT](T05-PREFLIGHT.md): vaste MOOSE-bronrevisie en bronbestanden gepind voor vergelijking, geen codeovername. Exact-rationele proef op 5 frozen referenties, 1000 uitgebreide balansgevallen, 1000 permutaties, 31446 scalaire vergelijkingen en 13 negatieve proeven, exacte nul en near-zero. Beide nieuwe dev-only proeven toegevoegd aan CI; exacte headbewijs vereist. Fractiebeleid, unit-/metadata-/snapshotcontract en onafhankelijke bronreview open. Formeel 112/189 en fase9 3/45.

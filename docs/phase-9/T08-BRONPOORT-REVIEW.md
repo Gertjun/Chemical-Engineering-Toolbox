@@ -34,3 +34,21 @@ Beoordeel leesgericht de exacte kandidaatcommit, bron/attributie, transcripties,
 
 ## Aanvullend modelonzekerheidscontract
 Zie [IF97-UNCERTAINTY](IF97-UNCERTAINTY.md) voor de aanvullend te beoordelen per-output waarschuwingen op basis van §12 en AN1-03; geen nieuwe V9-01-tolerantie of sluiting van de review.
+
+## Technische herbeoordeling door dezelfde uitvoerder — 6 december 2026
+
+Beoordeelde basis: `4a1137a0bea16e4efeab1d9a06f0a4404ecb6543`, tree `15944fc1448f3c0be45d35ff7563f0cbfe68060b`, onafhankelijke CI 47654456155/job 146097572404 success. **Dit is een inhoudelijke zelfreview met onafhankelijke CI en eerder onafhankelijke rekenreferenties, geen onafhankelijke menselijke wetenschappelijke aftekening.** Geen bronpoortacceptatie.
+
+| Poortonderdeel | Uitkomst technische herbeoordeling | Resterende stap |
+|---|---|---|
+| Primaire IF97-bron, attributie, fixtureherkomst | Eerder vastgelegde bronhash, twee transcripties en frozen manifest consistent met dossier; geen nieuwe originele-bytecontrole | Onafhankelijke inhouds-/rechtenreview; vergelijking van toekomstige kandidaatcoëfficiënten |
+| Dimensies en formules | R1/R2 kettingregel, R4 Eq.30/31, v/rho/h/u/s/cp en massafractie-quality herleidbaar; bestaande bronreferenties slagen | Onafhankelijke bronreview; kandidaat op exact bevroren fixtures |
+| Inverse en eindpunten (T08-R03) | De bestaande eis dat de afgeronde temperatuur strikt inwendig blijft conflicteert met correcte afronding; directe route voldoet in uitgevoerde proeven aan interne domeingrens, breedte en forward residual | Expliciete aftekening van de interne-intervalconventie vóór productiekern; geen impliciete versoepeling van V9-01 of fysisch domein |
+| Uitvoerrange en stabiliteit | Per-uitkomst positieve omhulling van v/rho/cp, signed h/u/s en eindige bewezen afronding vereist. Nieuwe globale intervalpoging nog niet geslaagd | Definitieve per-output SI-envelope en onafhankelijke beoordeling; geen ongefundeerde minima/maxima uit steekproeven |
+| Modelonzekerheid | §12/AN1-03 voorstel scheidt rekenfout, model en meting | Aanvullende AN1-bytehash niet verkregen; onafhankelijke beoordeling van waarschuwingscontract en eventuele numerieke verwerking |
+| Rekenkosten | Statische floor/ceil-bovengrens voor specifieke ontwikkelroute onder bestaande guard, zie T08-SPEC | Volledige productie-/native CPU-, geheugen-, latentie- en resourcecontrole blijft open |
+| Applicatieacceptatie | Bestaande Node/Chromium-proeven slagen op beoordeelde basis | Pure rekenkern, unitcontract, offline UI, snapshot, native tests en G1-acceptatie pas na bronpoort |
+
+**Niet geslaagd domeinomhullingsonderzoek:** een eerste naar buiten gerichte rechthoekinterval-dekking met adaptieve T/p-splitsing, 70-decimale fixed-point arithmetic en monotone verzadigingsgrens als snoei, bereikte 1595 geslaagde deelcellen, 240 uitgesloten cellen en 1846 splitsingen, maar geen aftekenbaar positief v/cp-interval in een R1-deelcel bij T circa 563.679043–564.362617 K en p circa 7506870.59–7517879.18 Pa op diepte 22. Dit is intervaloverdekking/conditionering, geen bewijs van een negatieve werkelijke eigenschap. Een tweede poging met centraal Taylor-interval en begrensde tweede afgeleiden bereikte de uitvoeringslimiet; geen eindresultaat of volledige dekking. Beide exploraties alleen in de werkcontext, niet als gereproduceerde CI-proef. Geen domein, tolerantie of bronpoort versoepeld. De latere route kan doelgerichter worden beoordeeld: een aantoonbare voor alle toegelaten inputs geldige envelope, of een expliciet door de onafhankelijke bronreview geaccepteerd per-uitkomst bewijscontract dat de bestaande eisen volledig waarborgt. Een dergelijke acceptatie is hier niet geclaimd.
+
+**Uitkomst:** technische bronpoortkandidaat is inhoudelijk beter afgebakend, maar niet gereed voor onvoorwaardelijke toelating van productiecode. De noodzakelijke onafhankelijke beoordeling en het nog niet volledig onderbouwde outputcontract zijn werkelijke resterende poortpunten. H07/T07 blijven afhankelijk; geen nieuwe productie, methodeacceptatie of WP9.1a-aftekening.
