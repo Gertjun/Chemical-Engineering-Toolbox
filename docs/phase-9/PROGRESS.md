@@ -100,3 +100,9 @@ Uitgebreide [IF97-proef](../../dev/phase-9/if97-property-interval-review.mjs) me
 ### WP9.1a / WP9.4 — doelengine en geïntegreerd ontwikkelprototype
 
 Voorgaande exacte kandidaat 3da9179531978ab45dc9d0805de8e64be800d02d / CI 47644641924, job 146066643306, alle bestaande controles en nieuwe vier Node-ontwerpproeven success. Uitgebreid met geïsoleerde offline Chromium-vergelijking IF97. S03-R04-voorcontrole en exponentgeschaald SSE-herstel daadwerkelijk in Python-ontwikkelprototype geïntegreerd; alle oude synthetische en vijf extra solverproeven lokaal geslaagd, 1000 onafhankelijke SSE-vergelijkingen. NIST niet opnieuw uitgevoerd, SciPy-prototype niet in CI; alleen standaardbibliotheekroutine extra in CI. Geen runtime- of criteriawijziging, wetenschappelijke bronpoort open. Formeel 112/189 en fase9 3/45.
+
+### WP9.1a / WP9.3b — onafhankelijke CI en kandidaatbron
+
+Exacte kandidaat dec379a2b46c7b7c5a0e35e80fdcac6eff92ef62, CI 47645304868, job 146068750615: alle bestaande stappen en toegevoegde Node-, Python-standaardbibliotheek- en geïsoleerde offline Chromium-ontwerpproeven success. Geen fysieke platform- of wetenschappelijke methodeacceptatie.
+
+T04 [ADV-WATER-01](T04-PREFLIGHT.md): officiële IAPWS SR6-08(2011) met attributietoestemming, 3/3 gepubliceerde viscositeitsreferenties gereproduceerd, voorgestelde 181 nodes en analytische maximale interpolatiegrens 0.07118% van de bronfunctie. Originele PDF-bytehash, onafhankelijke bronreview en assetpoort open. Geen tabel gebundeld of productiecode. Formeel 112/189 en fase9 3/45.

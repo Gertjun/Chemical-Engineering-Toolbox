@@ -16,3 +16,7 @@ Bronnen zijn geen bewijs dat een specifieke gebruikersstof of installatie binnen
 ### ADV-PR — aanvullende bronreview 6 december 2026
 
 Zie [T02-PREFLIGHT](T02-PREFLIGHT.md) voor de vergelijking Penn State/NIST, de inhoudelijke discrepantie in IDAES v2.13.0 en de nog niet volledig verkregen primaire publicatie. Geen automatische bronvoorrang, licentieclaim of bronpoortsluiting.
+
+### ADV-WATER-01 — aanvullende kandidaatbron T04
+
+[IAPWS SR6-08(2011)](https://iapws.org/technical-guidance/release/LiquidWater), officiële PDF cover, Eq.7/Tabel 5 en Tabel 8 visueel bekeken 6 december 2026. Expliciete toestemming voor herpublicatie met IAPWS-attributie. Mogelijke afzonderlijke viscositeitstabel voor zuiver stabiel vloeibaar water bij 0.1 MPa, zie [T04-PREFLIGHT](T04-PREFLIGHT.md); geen hergebruik van SRD69-data. Bytehash, onafhankelijke bronreview, volledige asset-/foutbegroting en definitieve aftekening open. NIST [SRD-rechten](https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications) opnieuw geraadpleegd; geen algemene dataherverdelingsvrijgave. ACS [PR76](https://doi.org/10.1021/i160057a011) en IEC [COR1:2015](https://webstore.iec.ch/en/publication/22299) opnieuw geïdentificeerd; geen volledige rechtmatig verkregen primaire publicatie of normtekst in deze sessie, bronpoorten T02/F07 blijven open.
