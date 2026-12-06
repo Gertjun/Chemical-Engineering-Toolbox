@@ -72,3 +72,7 @@ Schrijfoverdracht [PR #3](https://github.com/Gertjun/Chemical-Engineering-Toolbo
 ### WP9.1a — T08-R03: grensrepresentatie
 
 Nieuwe onafhankelijke Decimal-intervalproef voor directe Eq.31 op 1258 inwendige drukken; negen impliciete hoogprecisiereferenties liggen in de intervallen. 20 onderste en 8 bovenste machineburen van de drukeindpunten hebben een strikt inwendige interne temperatuur die naar de weergegeven eindtemperatuur afrondt. [T08-SPEC](T08-SPEC.md) legt het noodzakelijke onderscheid tussen bronlimiet, interne toestand en afgeronde uitvoer vast als voorstel. Geen wijziging van de geldende criteria, geen productiecode of sluiting T08-R01/R03. Formele 112/189 en fase 9 3/45.
+
+### WP9.3c/d — T05/T06 onafhankelijke numerieke preflight
+
+Exact rationele [proef](../../dev/phase-9/t05-t06-interval-review.py) voor T05-R01 en T06-R01 lokaal geslaagd. T05 onderscheidt echte decimale niet-sluiting en binary64-representatie; een fixture-specifiek enthalpiefoutbudget is uitgesplitst. T06 begrenst faseclassificatie en dampfractie via extremale RR-curves: bij dezelfde synthetische K-onzekerheid is de beta-intervalbreedte circa 5e-13 respectievelijk 0.2 voor een goed en slecht geconditioneerd geval. Zie [T05](T05-PREFLIGHT.md) en [T06](T06-S03-PREFLIGHT.md). Geen bronpoort gesloten, geen nieuwe runtime of tolerantie. Formeel 112/189 en fase 9 3/45.

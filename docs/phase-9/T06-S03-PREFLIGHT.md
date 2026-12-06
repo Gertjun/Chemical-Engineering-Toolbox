@@ -59,3 +59,14 @@ Alle drie voldoen aan de referentietolerantie van V9-09 (1e-5 relatief). Vanaf d
 - Rangverlies. Gebruik hetzelfde model met x = (1, 1, 1) en y = (6, 6, 6). Alle rijen van de Jacobiaan zijn identiek en iedere combinatie met a exp(b) = 6 heeft SSE nul. Verifieer dat de methode geen gevalideerde fit levert, ook bij exact nul residu.
 
 De schalen voor de Toolbox-convergentietoets, de begrensde zoekstrategie, de niet-convergentiefixture en het volledige fixturemanifest blijven open vóór productiecode.
+
+### T06-R01 — exacte referentie voor conditionering van de dampfractie (6 december 2026)
+
+De [synthetische referentieproef](../../dev/phase-9/t05-t06-interval-review.py), Git-blob `c79c8f7385ca7b712e4164ce81aa43c3d967f8e5`, gebruikt exacte Fraction-aritmetiek, geen Toolbox-rekenkern of empirische stofgegevens. Voor vaste beta in [0,1] en exacte niet-negatieve z is d/dK van (K−1)/(1−beta+beta K) gelijk aan 1/(1−beta+beta K)^2 > 0. RR met componentgewijze onder-/bovengrenzen van K omvat daarom alle toegelaten RR-waarden. Bij strikt bewezen tekens RR_low(0)>0 en RR_high(1)<0 begrenzen de wortels van beide extremale monotoon dalende functies alle mogelijke dampfracties. De proef bisecteert de twee extremale curves in 80 gepaarde iteraties, vergelijkt de gecombineerde intervalbreedte en residubovengrens met de bestaande 1e-10-eisen en diagnosticeert onzekerheid in plaats van een valide resultaat af te geven.
+
+| Synthetische case | Halve breedte K-interval | Breedte beta-interval | Referentiediagnose |
+|---|---:|---:|---|
+| z=(0.5,0.5), K=(2,0.5) | 1e-13 | ca. 5e-13 | two-phase |
+| delta=1e-6, z=((1+delta/4)/2,(1−delta/4)/2), K=(1+delta,1−delta) | 1e-13 | ca. 0.2 | beta-uncertain |
+
+Zonder K-onzekerheid is de analytische wortel van de tweede case exact 0.25. De K-intervallen zijn illustratieve synthetische rekenonzekerheden, geen afgeleide T03-onzekerheidsbudgetten. De afzonderlijke liquid/vapor/bubble/dew/degenerate/phase-uncertain-fixtures en 10-componentenfixture met nulcomponenten slagen. Geen endpoint-nulband op basis van residutolerantie. Componentclosure is algebraïsch exact voor iedere beta met x_i=z_i/(1−beta+beta K_i), y_i=K_i x_i; bovendien sum(x)=1−beta RR, sum(y)=1+(1−beta)RR bij exact sluitende z. Numerieke afronding van x/y en onzekerheid in z, T03-p_sat, p, K en modeltoepasbaarheid vereisen afzonderlijke budgetten. De proef is een referentieoracle; de definitieve begrensde doelaritmetiek, bronrechten, domein en fixtures blijven open. V9-07 en maximum 100 iteraties blijven ongewijzigd. Geen productie-implementatie of bronpoortsluiting.
