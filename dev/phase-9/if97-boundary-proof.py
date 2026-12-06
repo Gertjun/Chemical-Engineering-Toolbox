@@ -80,6 +80,47 @@ def check(name,func,start,end):
         a=b;count+=1
     print(name,'cells',count,'max error Pa',maxerr,'max error/guard',worst,'min pressure bound Pa',minp)
 
+
+def saturation_slope(temperature):
+    """Enclose the analytic pressure derivative in Pa/K."""
+    delta = temperature - n10
+    theta = temperature + n9 / delta
+    theta2 = theta * theta
+    two = c('2')
+    a = (theta2 + n1 * theta) + n2
+    b = (n3 * theta2 + n4 * theta) + n5
+    cc = (n6 * theta2 + n7 * theta) + n8
+    sqrt_discriminant = (b * b - (c('4') * a) * cc).sqrt()
+    beta = (two * cc) / (-b + sqrt_discriminant)
+    beta2 = beta * beta
+
+    theta_prime = c('1') - n9 / (delta * delta)
+    a_prime = (two * theta + n1) * theta_prime
+    b_prime = (two * n3 * theta + n4) * theta_prime
+    c_prime = (two * n6 * theta + n7) * theta_prime
+    # The Eq. 30 root satisfies 2*A*beta+B = -sqrt(discriminant).
+    beta_prime = (a_prime * beta2 + b_prime * beta + c_prime) / sqrt_discriminant
+    return c('4000000') * beta2 * beta * beta_prime
+
+
+def check_saturation_monotonicity():
+    lower = D('273.16')
+    end = D('623.15')
+    minimum = D('Infinity')
+    maximum = D('-Infinity')
+    cells = 0
+    while lower < end:
+        upper = min(lower + D('0.25'), end)
+        slope = saturation_slope(Bound(lower, upper, D(0)))
+        assert slope.lo > 0, (lower, upper, slope)
+        minimum = min(minimum, slope.lo)
+        maximum = max(maximum, slope.hi)
+        lower = upper
+        cells += 1
+    print('R4 analytic slope Pa/K:', cells, 'cells, enclosed by', minimum, maximum)
+
+
 if __name__=='__main__':
     check('R4',saturation,'273.16','623.15')
     check('B23',boundary23,'623.15','863.15')
+    check_saturation_monotonicity()
