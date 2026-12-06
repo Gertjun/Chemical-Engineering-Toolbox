@@ -80,3 +80,7 @@ Exact rationele [proef](../../dev/phase-9/t05-t06-interval-review.py) voor T05-R
 ### WP9.1a — IF97 eigenschapsintervalvergelijking
 
 [Reproduceerbare BigInt-ontwerpproef](../../dev/phase-9/if97-property-interval-review.mjs), 30/30 officiële en 126/126 aanvullende referentievergelijkingen; acht extra p,x-probes. Directe Eq.31 met intervalpropagatie door Gibbs/quality levert bij twee u-annuleringprobes een bepaalbaar teken waar de 100-staps foutbewaakte bracket nul omvat. Zie [T08-SPEC](T08-SPEC.md) voor de algoritmevoorkeur en beperkingen. Geen afgeronde productie-uitvoer, browserprestatie, volledige domein- of bronpoortvalidatie geclaimd. Formeel 112/189 en fase9 3/45.
+
+### WP9.3a — T02 bronconflict en wortelpreflight
+
+[T02-PREFLIGHT](T02-PREFLIGHT.md): NIST/Penn State PR76-formules vergeleken; versiegebonden IDAES-documentatie vertoont een afwijkende alpha- en druknoemerweergave. Geen primaire PDF of softwarevalidatie geclaimd. Voldoende monotoniciteitsvoorwaarde analytisch afgeleid; 180/180 geselecteerde synthetische wortelproeven tegen exacte rationale drukbalans binnen V9-05 (36 uitgesloten, geen PASS). Stofdata/modelafwijking, definitieve domein- en bronpoort open. Geen productiekern. Formeel 112/189 en fase9 3/45.

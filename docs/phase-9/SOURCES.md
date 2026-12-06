@@ -12,3 +12,7 @@ Bronselectie tijdens ontwerp, geen geïmplementeerde coefficienten, datatabellen
 | ADV-STRD | NIST https://www.nist.gov/itl/sed/statistical-reference-datasets/strd-background-information/nonlinear-regression ; https://itl.nist.gov/div898/strd/nls/nls_main.shtml ; https://itl.nist.gov/div898/strd/nls/data/misra1a.shtml | certified nonlinear regression en drie startwaarden; criteria 4–5 digits als oriëntatie | precieze fixture en datarechten, hash, aanvullende primaire numerieke literatuur voor LM/QR en modelafhankelijke bounds/conditionering |
 | ADV-MIX | fase0/3 massa/molaire definities, ADV-AIR additieve enthalpie voor ideale gassen; eigen afleiding volume/massabalans | hypothesen expliciet, geen universele mixing law | rechtmatig primaire bron voor ideal additive volumes, data per context, expliciete afwijkingen |
 Bronnen zijn geen bewijs dat een specifieke gebruikersstof of installatie binnen het modelbereik valt. Geen runtime externe request of licentie-onzekere bundeling. Method gates blijven open tot volledige dossiercontrole.
+
+### ADV-PR — aanvullende bronreview 6 december 2026
+
+Zie [T02-PREFLIGHT](T02-PREFLIGHT.md) voor de vergelijking Penn State/NIST, de inhoudelijke discrepantie in IDAES v2.13.0 en de nog niet volledig verkregen primaire publicatie. Geen automatische bronvoorrang, licentieclaim of bronpoortsluiting.
