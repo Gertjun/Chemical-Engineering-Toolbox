@@ -97,7 +97,18 @@ def fit(x,y,start,lower,upper,model='exp',budget=200):
                 q=nxt;lam=max(1e-16,lam*.25);continue
             if not positive_critical_curvature(q, r, J, g):
                 return 'curvature', k, None, None
-            return 'ok',k,q*[sy,1/sx],r@r*sy*sy
+            # Reject output-range failures even after scaled convergence.
+            # This prototype has no subnormal-output error budget yet.
+            with np.errstate(over='ignore', under='ignore', invalid='ignore', divide='ignore'):
+                params = np.array([q[0]*sy, q[1]/sx])
+                scaled_sse = r@r
+                sse = scaled_sse*sy*sy
+            tiny = np.finfo(float).tiny
+            if (not np.all(np.isfinite(params)) or not np.isfinite(sse)
+                    or np.any((q != 0) & (abs(params) < tiny))
+                    or (np.any(r != 0) and sse < tiny)):
+                return 'output-range', k, None, None
+            return 'ok',k,params,sse
         if np.isfinite(act) and p>0 and act>0 and act/p>=.1:
             q=nxt
             if act/p>=.75:
@@ -149,6 +160,16 @@ def check_synthetic():
     for lower_b in (-2, 0):
         assert fit(saddle_x, saddle_y, [.25,0], [0,lower_b], [2,2]) == ('curvature',0,None,None)
     print('zero rank, interior saddle and weakly active saddle blocked')
+    # S03-R03: scaled stationary minimum, but SI SSE over/underflows.
+    for scale in (1e200, 1e-200):
+        status,k,q,sse=fit([0,1,2],[6*scale,9*scale,6*scale],
+                           [7*scale,0],[scale,-1],[10*scale,1])
+        assert (status,q,sse)==('output-range',None,None)
+    for scale in (1e150, 1e-150):
+        status,k,q,sse=fit([0,1,2],[6*scale,9*scale,6*scale],
+                           [7*scale,0],[scale,-1],[10*scale,1])
+        assert status=='ok' and abs(sse/(6*scale*scale)-1)<=1e-12
+    print('output overflow/underflow blocked; representable scaled SSE retained')
 
 
 if __name__=='__main__':
