@@ -88,3 +88,7 @@ Exact rationele [proef](../../dev/phase-9/t05-t06-interval-review.py) voor T05-R
 ### WP9.3b — T04 interpolatiepreflight
 
 [T04-PREFLIGHT](T04-PREFLIGHT.md): 1000/1000 reguliere synthetische referentieproeven binnen V9-06; exacte node-, range- en affine-eenheidsproeven. T04-R01 toont verlies van nodeonderscheid, foutieve exact-node-classificatie en signed-h-conditionering. Definitieve representatie, foutbudget, bron-/assetpoort open. Geen stofdata of productiecode; geen criteriawijziging. Formeel 112/189 en fase9 3/45.
+
+### WP9.4 — S03 voorwaartse schaling
+
+[S03-R04](S03-SPEC.md): reproduceerbare JavaScript-proeven voor verlies van invoerwaarden/bounds, normale floating-point-botsing, reciproke tussenoverflow en SSE-accumulatie. In een synthetische losse SSE-proef geeft naïef kwadrateren nul terwijl de exacte oorspronkelijke SSE 14 is; een illustratieve normgeschaalde route reproduceert 14. Geen solver-PASS, prototype- of criteriawijziging. Definitieve schalings- en accumulatiefoutbegroting en bronpoort open. Formeel 112/189 en fase9 3/45.
