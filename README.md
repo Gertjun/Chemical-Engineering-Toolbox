@@ -54,3 +54,8 @@ De laatst volledig gecontroleerde basis voor deze wijziging is [15b3447f](https:
 ## Actuele bronpoortreview — 6 december 2026
 
 Volledig gecontroleerde basis: [4a1137a0](https://github.com/Gertjun/Chemical-Engineering-Toolbox/commit/4a1137a0bea16e4efeab1d9a06f0a4404ecb6543), [CI 47654456155](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47654456155) success. De [IF97 technische herbeoordeling](docs/phase-9/T08-BRONPOORT-REVIEW.md) maakt resterende poortpunten expliciet; geen onafhankelijke menselijke aftekening. [T05](docs/phase-9/T05-PREFLIGHT.md) heeft aanvullende gepinde bronnen en exacte numerieke proef. Actueel [fase-9-dossier](docs/phase-9/PROGRESS.md); nieuwe kandidaat-CI nog aftekenen. Formeel 112/189; geen nieuwe methode, release of merge.
+
+
+## Fase 9 — voortzetting 8 december 2026
+
+[Schrijfoverdracht A-ET9-CHAT-20261208-01](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7517238092). Gecontroleerde voorafgaande kandidaat `807b92d1ea3d8f1353994945480b55e8f9fa7d18` / [CI 47660020574](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47660020574) success. T05 lexicale/SI- en schema-compatibiliteitsvoorbereiding en T06 exacte druk-/faseomhullingen als geïsoleerde ontwikkelproeven; zie [PROGRESS](docs/phase-9/PROGRESS.md). Nieuwe exacte CI vereist. Geen nieuwe productiecalculator of gesloten bronpoort. Governance ET-I01–06 lokaal gerapporteerd; geen nieuwe normaanwijzing. Formeel 112/189, fase9 3/45, fase10 0/35.
