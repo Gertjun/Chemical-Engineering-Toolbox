@@ -59,3 +59,6 @@ Volledig gecontroleerde basis: [4a1137a0](https://github.com/Gertjun/Chemical-En
 ## Fase 9 — voortzetting 8 december 2026
 
 [Schrijfoverdracht A-ET9-CHAT-20261208-01](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7517238092). Gecontroleerde voorafgaande kandidaat `807b92d1ea3d8f1353994945480b55e8f9fa7d18` / [CI 47660020574](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47660020574) success. T05 lexicale/SI- en schema-compatibiliteitsvoorbereiding en T06 exacte druk-/faseomhullingen als geïsoleerde ontwikkelproeven; zie [PROGRESS](docs/phase-9/PROGRESS.md). Nieuwe exacte CI vereist. Geen nieuwe productiecalculator of gesloten bronpoort. Governance ET-I01–06 lokaal gerapporteerd; geen nieuwe normaanwijzing. Formeel 112/189, fase9 3/45, fase10 0/35.
+
+
+De exacte kandidaat `09e04f9285d8e02dde628bd72034f4722ee250ce` / [CI 48063276071](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48063276071) success: T05 echte registry/parser en synthetische schema2-/exportchecks bevestigd; T06 exacte drukproeven bevestigd; 107/107 Node-regressies en alle bestaande stappen success. [S03-rangpreflight](docs/phase-9/S03-SPEC.md) voorbereid; exacte nieuwe CI vereist. Geen methodeacceptatie of productiecodewijziging.

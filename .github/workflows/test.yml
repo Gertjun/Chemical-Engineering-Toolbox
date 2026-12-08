@@ -59,6 +59,7 @@ jobs:
           node dev/phase-9/t02-pr-root-review.mjs
           node dev/phase-9/t04-interpolation-review.mjs
           node dev/phase-9/s03-scaling-review.mjs
+          node dev/phase-9/s03-rank-envelope-review.mjs
           python3 dev/phase-9/s03_numeric_preflight.py
           python3 dev/phase-9/t04-water-viscosity-source-review.py
           node dev/phase-9/t04-water-viscosity-interval-review.mjs
