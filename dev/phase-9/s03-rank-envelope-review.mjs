@@ -95,3 +95,6 @@ function rankReview(){
  return {analyticFixtures:fixture.length,intervalFixtures:3,generated:1000,full,loss,intervalUncertain:unc,cornerChecks:corners,naiveGramCases:200,naiveMismatch,stressRows:stress.length};
 }
 console.log(JSON.stringify(rankReview(),null,2));
+
+// Additional dev-only reference; retain all R05 checks above.
+await import('./s03-derivative-envelope-review.mjs');
