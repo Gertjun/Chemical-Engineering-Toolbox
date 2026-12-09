@@ -38,3 +38,6 @@ function prReview(){
  return{total,excluded,maxError,maxResidual,maxSteps,minZ,maxZ,maxQ,examples};
 }
 console.log(JSON.stringify(prReview(),null,2));
+
+// Additional bounded interval reference; retain R01 unchanged.
+await import('./t02-pr-interval-review.mjs');

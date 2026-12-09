@@ -70,3 +70,7 @@ De exacte kandidaat `09e04f9285d8e02dde628bd72034f4722ee250ce` / [CI 48063276071
 ### Aanvullende fase-9-voorbereiding — 9 december 2026
 
 Basis `f7882d6c32e889ec454054bb4d0129c636e62d22` / [CI #70](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48277563399) success. T05-R03 (metadata en expliciete fractie-edit) en T06-R04 (Antoine-bronbrug) als aanvullende ontwikkelproeven; zie [voortgang](docs/phase-9/PROGRESS.md). Exacte kandidaat-CI vereist. Geen nieuwe productiecalculator of gesloten bronpoort. Formeel 112/189.
+
+### Fase 9 — aanvullende T02- en S03-voorbereiding, 9 december 2026
+
+Basis `92028efbd01f19c25e9abe16688a3815cb530631` / [CI #71](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48292365543) success. T02-R02 begrensde PR-wortel-/uitvoerreferentie en S03-R07 conditionele kritieke-kegelreferentie lokaal geslaagd; exacte nieuwe CI vereist. Zie [fase-9-voortgang](docs/phase-9/PROGRESS.md). Bronpoorten en onafhankelijke inhoudsreview blijven open. Formeel 112/189, geen runtimewijziging.

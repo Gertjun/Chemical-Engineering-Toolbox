@@ -114,3 +114,6 @@ function review(){
   return {decimalReferenceCases:refs.length,decimalScalarChecks:referenceChecks,analyticKktCurvatureChecks:10,intervalBoxes:240,cornerScalarChecks:cornerChecks,negativeCases:negative,stressRows:2000,cancellationCounterexample:true};
 }
 console.log(JSON.stringify(review(),null,2));
+
+// Conditional critical-cone reference; retain all R06 checks.
+await import('./s03-critical-cone-review.mjs');
