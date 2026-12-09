@@ -86,3 +86,7 @@ Basis `4744bfb22eda9259af8ad08db4830485d0374ede` / [CI #72](https://github.com/G
 ### Fase 9 — gerichte T08-reviewcorrectie
 
 [Ontvangen onafhankelijke review](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7556901632) op 1583af18 / CI #73: 8 PASS, B07 FAIL T08-B07-F01, B01 NOT RUN. [Correctie](docs/phase-9/T08-B07-CORRECTION.md) beperkt tot de externe quality-ingang en gerichte tests, behoudt alle bevroren referenties en bestaande unitsemantiek. Lokale proef geslaagd; exacte CI en onafhankelijke gerichte herreview vereist. Geen productie- of bronpoortacceptatie, formeel 112/189.
+
+### Fase 9 — onafhankelijke T08-B07-F01 herbeoordeling geslaagd
+
+[Overgedragen onafhankelijk oordeel](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7560188714) op `1fb10388b4c660fd839bd0e85bb7ae4b8899c3f0` / [CI #75](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48342168923): B07-F01 PASS, historische FAIL afzonderlijk behouden. [Geconsolideerde reviewstatus](docs/phase-9/T08-BRONPOORT-REVIEW.md#geconsolideerde-technische-reviewstatus--9-december-2026): 9 PASS, 0 FAIL, 1 NOT RUN (B01 originele-bytehash). Menselijke wetenschappelijke beoordeling en formele bronpoort blijven open. Formeel 112/189 IE. Geen productie- of vrijgaveautorisatie.
