@@ -116,3 +116,6 @@ console.log(JSON.stringify(pressureReview(),null,2));
 
 // Additional dev-only reference; retain all R02 checks above.
 await import('./t06-rounded-output-review.mjs');
+
+// Additional isolated T06 Antoine reference with actual T03 comparison; retain R02/R03.
+await import('./t06-antoine-envelope-review.mjs');

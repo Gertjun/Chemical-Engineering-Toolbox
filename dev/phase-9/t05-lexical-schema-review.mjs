@@ -142,3 +142,6 @@ function review(api){
  return {...report,actualRegistryChecks:Object.keys(specs).length,actualParserChecks:conversions.length,schemaChecks:12,snapshotBytes:bytes(rec.snapshot),payloadBytes:bytes(payload)};
 }
 console.log(JSON.stringify(review({getUnit,parseNumber,validatePayload,initialData,bytes,LIMITS,equal,merge,exportJSON,exportCSV,availability}),null,2));
+
+// Additional isolated T05 metadata and explicit-edit experiment; retain R02.
+await import('./t05-metadata-correction-review.mjs');
