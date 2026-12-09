@@ -82,3 +82,7 @@ Basis `4744bfb22eda9259af8ad08db4830485d0374ede` / [CI #72](https://github.com/G
 ### Fase 9 — opdrachtgeversakkoord T08 en verdere voorbereiding
 
 [Akkoord](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7556356389) op `1583af188349dfd65d51a1082556624ba0677361` / [CI #73](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48320027602) success: T08-R03, twee nieuwe lokale quantity kinds als ontwerp en technisch domeinbewijs. [Onafhankelijke T08-bronpoortreview](docs/phase-9/T08-INDEPENDENT-REVIEW.md) voorbereid; geen T08-productie of methodeacceptatie. T05-R04 aanvullende state-/captureprobe, exacte nieuwe CI vereist. Formeel 112/189, fase10 bevroren.
+
+### Fase 9 — gerichte T08-reviewcorrectie
+
+[Ontvangen onafhankelijke review](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7556901632) op 1583af18 / CI #73: 8 PASS, B07 FAIL T08-B07-F01, B01 NOT RUN. [Correctie](docs/phase-9/T08-B07-CORRECTION.md) beperkt tot de externe quality-ingang en gerichte tests, behoudt alle bevroren referenties en bestaande unitsemantiek. Lokale proef geslaagd; exacte CI en onafhankelijke gerichte herreview vereist. Geen productie- of bronpoortacceptatie, formeel 112/189.

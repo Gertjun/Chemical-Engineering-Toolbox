@@ -20,13 +20,15 @@ try{
   assert.equal(result.negativeCount,18);
   assert.equal(result.uniqueCancellation,40);
   assert.equal(result.densityCount,6);
-  assert.equal(result.boundaryCount,84);
+  assert.equal(result.boundaryCount,102);
   assert.equal(result.inverseCount,256);
-  assert.equal(result.qualityCount,8);
+  assert.equal(result.qualityCount,12);
+  assert.equal(result.qualityInputStatuses.length,36);
+  assert.equal(result.qualityRejectedBeforeArithmetic,24);
   assert.equal(result.resourceNegativeCount,4);
   assert.deepEqual(result,expected);
   assert.deepEqual(external,[]);
   assert.deepEqual(errors,[]);
-  console.log('Offline Chromium IF97 development probe matches Node:',browser.version(),JSON.stringify({rounded:result.roundedCount,negative:result.negativeCount,unique:result.uniqueCancellation,roundingCells:result.roundingCellTests,logBoundaries:result.logBoundaryTests,density:result.densityCount,boundaries:result.boundaryCount,inverse:result.inverseCount,quality:result.qualityCount,resourceNegative:result.resourceNegativeCount,maxDivisions:result.maxDivisions,largestOperandBits:result.largestOperandBits}));
+  console.log('Offline Chromium IF97 development probe matches Node:',browser.version(),JSON.stringify({rounded:result.roundedCount,negative:result.negativeCount,unique:result.uniqueCancellation,roundingCells:result.roundingCellTests,logBoundaries:result.logBoundaryTests,density:result.densityCount,boundaries:result.boundaryCount,inverse:result.inverseCount,quality:result.qualityCount,qualityInputStatuses:result.qualityInputStatuses.length,qualityRejectedBeforeArithmetic:result.qualityRejectedBeforeArithmetic,resourceNegative:result.resourceNegativeCount,maxDivisions:result.maxDivisions,largestOperandBits:result.largestOperandBits}));
   await context.close();
 }finally{await browser.close();}

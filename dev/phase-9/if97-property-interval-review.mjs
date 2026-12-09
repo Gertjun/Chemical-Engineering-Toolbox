@@ -115,9 +115,14 @@ export function propertyReview({source, fixtures}) {
     if(mag(sub(ps(canonicalT(rounded(t))),p))>tol)throw Error("rounded inverse pressure residual");
     return t;
   }
+  // T08-B07-F01: mirror the unchanged massFraction input policy, not an
+  // internal-arithmetic restriction. Keep this function self-contained for
+  // isolated offline Chromium; the Node entry checks actual registry parity.
+  const normalMin=2**-1022;
+  const validQuality=x=>Number.isFinite(x)&&x>=0&&x<=1&&(x===0||x>=normalMin);
   function qualityState(mode,value,x){return bounded(()=>qualityStateInternal(mode,value,x))}
   function qualityStateInternal(mode,value,x){
-    if(!Number.isFinite(value)||!Number.isFinite(x)||x<0||x>1)return {status:"domain"};
+    if(!Number.isFinite(value)||!validQuality(x))return {status:"domain"};
     let p,t;
     if(mode==="T"){
       if(value<273.16||value>623.15)return {status:"domain"};
@@ -229,7 +234,8 @@ export function propertyReview({source, fixtures}) {
     if(rho[0]<permitted[0]||rho[1]>permitted[1])throw Error("published density tolerance");
     densityCount++;
   }
-  let boundaryCount=0, inverseCount=0, qualityCount=0;
+  let boundaryCount=0, inverseCount=0, qualityCount=0, qualityRejectedBeforeArithmetic=0;
+  const qualityInputStatuses=[];
   const check=(got,want,label)=>{if(got!==want)throw Error(label+": "+got+" != "+want);boundaryCount++};
   for(const [p,t,expected] of [
     [1,300,2],[neighbor(1,-1),300,"domain"],[neighbor(1,1),300,2],
@@ -271,9 +277,28 @@ export function propertyReview({source, fixtures}) {
       const q=qualityState(mode,value,.25);check(q.status,want,"quality bound");if(q.properties)for(const a of q.properties)rounded(a);
     }
     const value=mode==="p"?1e5:300;
-    for(const [x,want] of [[neighbor(0,-1),"domain"],[0,"liquid-endpoint"],[neighbor(0,1),"two-phase"],[neighbor(1,-1),"two-phase"],[1,"vapor-endpoint"],[neighbor(1,1),"domain"],[NaN,"domain"],[null,"domain"],["0.5","domain"]]){
-      const q=qualityState(mode,value,x);check(q.status,want,"quality x");
-      if(q.properties){if(q.properties.length!==5)throw Error("quality output count");for(const a of q.properties)rounded(a);qualityCount++}
+    // Keep every original boundary input. The reviewed MIN_VALUE expectation
+    // is corrected; add both sides of the normal/subnormal transition.
+    const cases=[
+      ["negative-min",neighbor(0,-1),"domain"],["zero",0,"liquid-endpoint"],
+      ["positive-min",neighbor(0,1),"domain"],["below-one",neighbor(1,-1),"two-phase"],
+      ["one",1,"vapor-endpoint"],["above-one",neighbor(1,1),"domain"],
+      ["nan",NaN,"domain"],["null",null,"domain"],["string","0.5","domain"],
+      ["negative-zero",-0,"liquid-endpoint"],["largest-subnormal",neighbor(normalMin,-1),"domain"],
+      ["half-normal",normalMin/2,"domain"],["min-normal",normalMin,"two-phase"],
+      ["next-normal",neighbor(normalMin,1),"two-phase"],["negative-normal",-normalMin,"domain"],
+      ["positive-infinity",Infinity,"domain"],["negative-infinity",-Infinity,"domain"],["boolean",true,"domain"]
+    ];
+    for(const [label,x,want] of cases){
+      const before=divisionCount,q=qualityState(mode,value,x);check(q.status,want,"quality x "+mode+" "+label);
+      qualityInputStatuses.push([mode,label,q.status]);
+      if(want==="domain"){
+        if(Object.keys(q).length!==1||divisionCount!==before)throw Error("invalid quality reached calculation");
+        qualityRejectedBeforeArithmetic++;
+      }else{
+        if(!q.properties||q.properties.length!==5)throw Error("quality output count");
+        for(const a of q.properties)rounded(a);qualityCount++;
+      }
     }
   }
   // Sample the complete bounded inverse range and verify the original pressure
@@ -287,10 +312,44 @@ export function propertyReview({source, fixtures}) {
     try{fn();throw Error("missing resource rejection")}catch(e){if(e.message!==message)throw e;resourceNegativeCount++}
   }
   if(maxDivisions>=DIVISION_LIMIT)throw Error("observed division limit");
-  return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results,roundedCount,roundedMaxRatio,negativeCount,uniqueCancellation,roundingCellTests:5,logBoundaryTests:3,densityCount,boundaryCount,inverseCount,qualityCount,resourceNegativeCount,maxDivisions,largestOperandBits};
+  return {publishedCount,publishedMaxRatio,extraCount,extraMaxRatio,results,roundedCount,roundedMaxRatio,negativeCount,uniqueCancellation,roundingCellTests:5,logBoundaryTests:3,densityCount,boundaryCount,inverseCount,qualityCount,qualityInputStatuses,qualityRejectedBeforeArithmetic,resourceNegativeCount,maxDivisions,largestOperandBits};
 }
 if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
   const source=readFileSync(new URL('./if97-gibbs-reference.py',import.meta.url),'utf8');
   const fixtures=JSON.parse(readFileSync(new URL('./fixtures/if97-fixtures.json',import.meta.url),'utf8'));
-  console.log(JSON.stringify(propertyReview({source,fixtures}),null,2));
+  const result=propertyReview({source,fixtures});
+  console.log(JSON.stringify(result,null,2));
+  // Independent parity with the real local unit modules, only in Node.
+  // Compute machine neighbors arithmetically rather than using the probe's
+  // bit-neighbor helper. No registry changes or mock validation.
+  const {validateValue,parseNumber,UnitError}=await import('../../js/engineering/units/quantities.js');
+  const {toSI}=await import('../../js/engineering/units/registry.js');
+  const n=2**-1022,d=Number.MIN_VALUE;
+  const inputs=new Map([
+    ["negative-min",-d],["zero",0],["positive-min",d],["below-one",1-2**-53],["one",1],["above-one",1+2**-52],
+    ["nan",NaN],["null",null],["string","0.5"],["negative-zero",-0],
+    ["largest-subnormal",n-d],["half-normal",n/2],["min-normal",n],["next-normal",n+d],["negative-normal",-n],
+    ["positive-infinity",Infinity],["negative-infinity",-Infinity],["boolean",true]
+  ]);
+  let registryChecks=0,conversionChecks=0,lexicalChecks=0;
+  function accepts(fn){try{fn();return true}catch(e){if(!(e instanceof UnitError))throw e;return false}}
+  for(const [mode,label,status] of result.qualityInputStatuses){
+    if(!inputs.has(label))throw Error("unknown quality parity label "+label);
+    const x=inputs.get(label),want=status!=="domain";
+    if(accepts(()=>validateValue("massFraction",x))!==want)throw Error("quality register parity "+mode+" "+label);
+    registryChecks++;
+    if(accepts(()=>toSI(x,"w"))!==want)throw Error("quality conversion parity "+mode+" "+label);
+    conversionChecks++;
+  }
+  for(const [raw,decimal,unit,want] of [
+    ["5e-324",".","w",false],["2.225073858507201e-308",".","w",false],
+    ["2,2250738585072014e-308",",","w",true],["0",".","w",true],
+    ["1e-400",".","w",false],["1e-307",".","pctw",false],
+    ["1e-303",".","ppmw",false],["1e-304",".","pctw",true]
+  ]){
+    if(accepts(()=>toSI(parseNumber(raw,decimal),unit))!==want)throw Error("quality lexical/unit parity "+raw+" "+unit);
+    lexicalChecks++;
+  }
+  if(registryChecks!==36||conversionChecks!==36||lexicalChecks!==8)throw Error("quality parity coverage");
+  console.log(JSON.stringify({qualityRegistryChecks:registryChecks,qualityConversionChecks:conversionChecks,qualityLexicalChecks:lexicalChecks},null,2));
 }
