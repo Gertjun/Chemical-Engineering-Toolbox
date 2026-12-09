@@ -28,3 +28,8 @@ function divisionBudget(source){
   return {budgets,logSeries:series,log,max:Math.max(...Object.values(budgets)),limit:100000};
 }
 console.log(JSON.stringify(divisionBudget(readFileSync(new URL('./if97-gibbs-reference.py',import.meta.url),'utf8')),null,2));
+
+// Additional proof of region boundary monotonicity and bounded SI output envelopes.
+// This is an offline development proof, not a production evaluator.
+await import('./if97-saturation-monotonic-review.mjs');
+await import('./if97-domain-envelope-review.mjs');

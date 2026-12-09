@@ -74,3 +74,7 @@ Basis `f7882d6c32e889ec454054bb4d0129c636e62d22` / [CI #70](https://github.com/G
 ### Fase 9 — aanvullende T02- en S03-voorbereiding, 9 december 2026
 
 Basis `92028efbd01f19c25e9abe16688a3815cb530631` / [CI #71](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48292365543) success. T02-R02 begrensde PR-wortel-/uitvoerreferentie en S03-R07 conditionele kritieke-kegelreferentie lokaal geslaagd; exacte nieuwe CI vereist. Zie [fase-9-voortgang](docs/phase-9/PROGRESS.md). Bronpoorten en onafhankelijke inhoudsreview blijven open. Formeel 112/189, geen runtimewijziging.
+
+### Fase 9 — T08 reviewmijlpaal, 9 december 2026
+
+Basis `4744bfb22eda9259af8ad08db4830485d0374ede` / [CI #72](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48316456648) success. Nieuwe [T08 globale domeinomhulling](docs/phase-9/T08-DOMAIN-ENVELOPE.md) en SI-uitvoercontractvoorstel, lokale proeven geslaagd; exacte kandidaat-CI en onafhankelijke inhouds-/ontwerpreview vereist. Geen productie- of methodeacceptatie. Formeel 112/189.
