@@ -115,3 +115,7 @@ De ontwikkelproef is op blob `28d283d90a63d22f5497a7d1f75179210e81d0fe` aangesch
 ### Aanvullende globale uitvoeromhulling — 9 december 2026
 
 [T08-DOMAIN-ENVELOPE](T08-DOMAIN-ENVELOPE.md) legt een mathematische SI-bovengrens/ondergrens voor de begrensde R1/R2-referentie vast, met aparte quality-enveloppe, bewijs van monotonie van de grenzen en precieze afhankelijkheden. Geen nieuwe fysische scope, ruimere tolerantie, algemene numerieke acceptatie of productiecode. Voorstel nieuwe lokale quantity kinds voor v/s vereist beoordeling; geen semantische gelijkstelling van cp en s. De eerdere directe Eq.31 en per-uitkomst interval-/afrondings- en residualpoorten blijven vereist, T08-R03 nog ter expliciete aftekening.
+
+### Opdrachtgeverbesluit — T08-R03 en quantity kinds
+
+[Akkoord](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7556356389) op kandidaat `1583af188349dfd65d51a1082556624ba0677361` met CI #73: voor inwendige canonieke drukgrens is een strikt inwendig bewezen intern T-interval vereist; correct afgeronde uitvoertemperatuur mag met de binary64-grens samenvallen, zonder wijziging status of hergebruik als intern modelargument. Exacte canonieke endpointconventie, intervalbreedte, forward-residu (ook na afronden) en V9-01 blijven. Afzonderlijke specificVolume/specificEntropy geaccepteerd als ontwerp, geen runtime-unitwijziging. Domeinbewijs technisch geaccepteerd, bronpoort en onafhankelijke inhoudsreview open. [Reviewopdracht](T08-INDEPENDENT-REVIEW.md).

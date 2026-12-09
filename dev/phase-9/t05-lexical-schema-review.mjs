@@ -145,3 +145,6 @@ console.log(JSON.stringify(review({getUnit,parseNumber,validatePayload,initialDa
 
 // Additional isolated T05 metadata and explicit-edit experiment; retain R02.
 await import('./t05-metadata-correction-review.mjs');
+
+// T05-R04 exact state/provenance and capture contract probes; retain R02/R03.
+await import('./t05-state-capture-review.mjs');

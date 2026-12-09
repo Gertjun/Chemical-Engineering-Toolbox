@@ -78,3 +78,7 @@ Basis `92028efbd01f19c25e9abe16688a3815cb530631` / [CI #71](https://github.com/G
 ### Fase 9 — T08 reviewmijlpaal, 9 december 2026
 
 Basis `4744bfb22eda9259af8ad08db4830485d0374ede` / [CI #72](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48316456648) success. Nieuwe [T08 globale domeinomhulling](docs/phase-9/T08-DOMAIN-ENVELOPE.md) en SI-uitvoercontractvoorstel, lokale proeven geslaagd; exacte kandidaat-CI en onafhankelijke inhouds-/ontwerpreview vereist. Geen productie- of methodeacceptatie. Formeel 112/189.
+
+### Fase 9 — opdrachtgeversakkoord T08 en verdere voorbereiding
+
+[Akkoord](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7556356389) op `1583af188349dfd65d51a1082556624ba0677361` / [CI #73](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48320027602) success: T08-R03, twee nieuwe lokale quantity kinds als ontwerp en technisch domeinbewijs. [Onafhankelijke T08-bronpoortreview](docs/phase-9/T08-INDEPENDENT-REVIEW.md) voorbereid; geen T08-productie of methodeacceptatie. T05-R04 aanvullende state-/captureprobe, exacte nieuwe CI vereist. Formeel 112/189, fase10 bevroren.
