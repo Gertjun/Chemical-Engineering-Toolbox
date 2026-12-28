@@ -41,3 +41,6 @@ Releasevoorbereiding: v0.8.2 runtime onveranderd; release-allowlist, packager, t
 ET-D14 ontwerpvoorbereiding op nieuwe feature/phase-8-5-ux vanaf gepubliceerde main. Broninspectie UI, Core-contract en Template-standaard, 12 bevindingen, 7 WPs/16 AC, eigen SVG-wires en beperkt HTML-prototype. Documentatie-only. Geen native browsermeting, runtime, nieuwe versie, merge, publicatie of fase 9.
 
 UX eerste implementatie v0.9.0: behoud Core/snapshots/registry; 72 runtimefiles, aangepaste browsernavigatie zonder oude wetenschappelijke assertions te schrappen, aanvullende catalogus/routeproeven. CI vereist. Native/upgrade/performance nog open; geen merge/publicatie.
+
+## Core v1.8.1 — 28 december 2026
+Distributie van de officiële onderhoudsuitgave v1.8.1 (a32877d4563116f61779fd02aac7e1b6ad1f16b3), app/cache 0.9.3, vanaf main ba78eac. Van de 21 Core-bestanden wijzigt alleen js/core/vault-factory.js; precache blijft 71 bestanden. Twee regressies met Toolbox-gegevens falen op v1.8.0 en slagen op v1.8.1. De handmatige Pages-workflow vraagt nu PUBLICEREN-0.9.3. Geen merge, publicatie, schemawijziging of productiegegevens.
