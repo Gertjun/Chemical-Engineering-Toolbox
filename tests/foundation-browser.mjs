@@ -268,7 +268,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.10.0-dev.1')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.10.0-dev.2')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();

@@ -46,7 +46,7 @@ jobs:
       - name: Vergelijk UX-prestaties, thema's en echte upgrade
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/ux-browser.mjs
 
-      - name: Toets F08-kandidaat na echte upgrade vanaf v0.9.2
+      - name: Toets F08-kandidaat na echte upgrade vanaf 0.9.3
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/pwa-browser/node_modules/playwright-core/index.mjs" node tests/phase9-f08-browser.mjs
 
       - name: Voer fase-9 ontwerpproeven uit (geen methodeacceptatie)

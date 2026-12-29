@@ -1,7 +1,15 @@
 # Changelog
 
+## 0.10.0-dev.2 — ontwikkelkandidaat
+- Neemt de gepubliceerde 0.9.3 over, met de wachtwoordreparatie uit de officiële PWA-Core v1.8.1. F08, rekenkern en schema zijn ongewijzigd.
+
 ## 0.10.0-dev.1 — ontwikkelkandidaat
 - F08 is vindbaar en uitvoerbaar met begrensde kandidaatstatus. Versleutelde snapshots en exports bewaren de status en exacte herkomst. Onafhankelijke menselijke wetenschappelijke beoordeling staat open.
+
+## 0.9.3 — Core v1.8.1, gepubliceerd op 28 december 2026
+- **Gegevensverlies hersteld.** Een wachtwoordwijziging tijdens een lopende opslag, of na een mislukte opslag, kon nieuwe gegevens met oude overschrijven. Hersteld door de officiële PWA-Core v1.8.1.
+- Vergrendelen of een back-up herstellen tijdens een wachtwoordwijziging breekt die wijziging nu af met een melding.
+- Geen wijziging van rekenkern, schema, kluisformaat of schermen. Upgradeproef vanaf de gepubliceerde 0.9.2 en regressies met Toolbox-gegevens toegevoegd.
 
 ## 0.9.2 — UX ontwikkelkandidaat
 - Lege werkruimte zonder zinloze filter- en vergelijkingsbediening; vergelijking verschijnt bij minimaal twee snapshots. Favorietmutatie bij tijdelijke invoer vraagt bevestiging.

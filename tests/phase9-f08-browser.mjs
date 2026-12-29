@@ -1,4 +1,4 @@
-// Exact allowlisted v0.9.2 to candidate upgrade at one local origin.
+// Exact allowlisted v0.9.3 to candidate upgrade at one local origin.
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -9,12 +9,12 @@ import {collect} from '../tools/package-pages.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
 const prefix='/f08-upgrade/';
 const mime={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
-const published=JSON.parse(await readFile('release/runtime-0.9.2.json','utf8'));
-const candidate=JSON.parse(await readFile('release/runtime-0.10.0-dev.1.json','utf8'));
+const published=JSON.parse(await readFile('release/runtime-0.9.3.json','utf8'));
+const candidate=JSON.parse(await readFile('release/runtime-0.10.0-dev.2.json','utf8'));
 const oldRoot=await mkdtemp(join(tmpdir(),'toolbox-f08-old-'));
 let runtime,nextRuntime;
 try{
- const archive=execFileSync('git',['archive','ba78eace4fe488ad3537d8947943110421de7215',...published.files.map(f=>f.path)],{maxBuffer:20_000_000});
+ const archive=execFileSync('git',['archive','cd83692bdaa84f0999a8d7e8ba3945e0fcacd507',...published.files.map(f=>f.path)],{maxBuffer:20_000_000});
  execFileSync('tar',['-xf','-','-C',oldRoot],{input:archive});
  runtime=await collect(oldRoot,published);
  nextRuntime=await collect(process.cwd(),candidate,{candidate:true});
@@ -45,7 +45,7 @@ try{
  const old=await page.evaluate(async()=>{
   const v=await import('./js/core/vault.js'),w=await import('./js/domain/workspace.js'),s=await import('./js/domain/snapshots.js');
   const raw={value:2,from:'kg',to:'g',kind:'mass'};
-  const snapshot=s.capture(s.unitResult('unit-conversion',raw,2000),raw,{digits:4,decimal:',',rendered:[{label:'Uitkomst',value:'2000 g'}]},'0.9.2');
+  const snapshot=s.capture(s.unitResult('unit-conversion',raw,2000),raw,{digits:4,decimal:',',rendered:[{label:'Uitkomst',value:'2000 g'}]},'0.9.3');
   const id=n=>'91000000-0000-4000-8000-'+String(n).padStart(12,'0');
   const calculation={label:'Synthetic old record',notes:'Fixture',projectId:null,revisionParentId:null,snapshot};
   let domain=w.insert(v.getData(),'calculations',calculation,{id:id(1),now:1001});
@@ -57,7 +57,7 @@ try{
  });
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
- assert.equal(await page.evaluate(async()=>(await import('./js/config.js')).APP.version),'0.9.2');
+ assert.equal(await page.evaluate(async()=>(await import('./js/config.js')).APP.version),'0.9.3');
  const before=await page.evaluate(async()=>{
   const v=await import('./js/core/vault.js');
   return {wrappedKey:v.getEnvelope().wrappedKey,settings:v.getDeviceSettings()};
@@ -115,6 +115,6 @@ try{
  await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
  assert.deepEqual((await data()).calculations.find(r=>r.id===saved.id),saved);assert.deepEqual((await data()).calculations.filter(r=>r.id!==saved.id),old);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- console.log('PASS: exact v0.9.2 upgrade, offline F08 calculation and encrypted reopen, real limited acceptance in JSON/CSV, old snapshot preservation and four widths');
+ console.log('PASS: exact v0.9.3 upgrade, offline F08 calculation and encrypted reopen, real limited acceptance in JSON/CSV, old snapshot preservation and four widths');
  await context.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

@@ -59,3 +59,9 @@ Technisch geaccepteerde documentbron `d8c38da3241d85bf0f769d48b15dc14d1d6d5944`,
 
 ## WP5b — onafhankelijke integratiecontrole en documentatiecorrectie
 Op basis `e670100dcbaf04b039a4e4a88796fb6db67feba3`: acht ongewijzigde WP5b-bronblobs exact vergeleken, beide R04-regels aanwezig, alle niet-lege actieve README/DECISIONS/NOTES-regels behouden. De centrale harmonisatiekaart vereiste echter expliciet historisch ET-D13-bewijs en een ondubbelzinnige leeswijzer. Hersteld in AGENTS, README en DECISIONS zonder eerdere besluiten te overschrijven. De eerdere WP5b-bron blijft bevroren. Alleen vier Markdownpaden; geen nieuw runtime- of acceptatiebewijs. Onafhankelijke herbeoordeling van deze correctie blijft open.
+
+## Core v1.8.1 — 28 december 2026
+Distributie van de officiële onderhoudsuitgave v1.8.1 (a32877d4563116f61779fd02aac7e1b6ad1f16b3), app/cache 0.9.3, vanaf main ba78eac. Van de 21 Core-bestanden wijzigt alleen js/core/vault-factory.js; precache blijft 71 bestanden. Twee regressies met Toolbox-gegevens falen op v1.8.0 en slagen op v1.8.1. De handmatige Pages-workflow vraagt nu PUBLICEREN-0.9.3. Geen merge, publicatie, schemawijziging of productiegegevens.
+
+## Core v1.8.1 in fase 9 — 29 december 2026
+Main cd83692bdaa84f0999a8d7e8ba3945e0fcacd507 (gepubliceerde 0.9.3) samengevoegd met fase-9-head c75971d511ae190faeb4ef15c2c1fa75324bea82. App/cache 0.10.0-dev.2, Core v1.8.1. De upgradeproeven starten nu vanaf de gepubliceerde 0.9.3. F08, fixtures, toleranties, schema en bronpoorten zijn ongewijzigd; T08 blijft 9 PASS, 1 NOT RUN. Formeel blijft 112/189. Geen merge naar main, publicatie of productiegegevens.

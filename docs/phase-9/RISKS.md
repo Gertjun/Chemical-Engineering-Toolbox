@@ -12,6 +12,6 @@ Scores kwalitatief kans×impact, geen empirische waarschijnlijkheden. Ontwerpram
 | R9-08 | 3/4 | iOS perf/lock race | caps, cancellation and synthetic browser/native evidence; no Core patch |
 | R9-09 | 3/4 | nieuwe UI/diagram misleading or inaccessible | phase8.5 gate retained, independent human review and native tests; prior deferrals open |
 | R9-10 | 3/4 | scope creep / competing governance changes | separate branch, exact base, no automatic integration or release, reassess at each gate |
-| R9-11 | 3/4 | obsolete Core or source versions | official v1.8.0 pinned; official v1.11.0 observed, separate upgrade assessment; confirm source version at per-method gate |
+| R9-11 | 3/4 | obsolete Core or source versions | official v1.8.1 pinned (password change repair); official v1.11.0 observed, separate upgrade assessment; confirm source version at per-method gate |
 | R9-12 | 2/4 | live site not independently checked, tag case mismatch | PR2 final release evidence, existing V0.9.2 tag retain pending owner decision, no claimed live PASS |
 Status: WP9.0 ontwerp kandidaat; 0/45 formeel voor fase9 tot acceptatie/herijking. 109/115 current, proposed 112/154 after ET-D16–20 and WP9.0 acceptance. WP9.1a–9.5 not started. F07 and bundled T04 data source gates blocked, others pending complete method-specific source and verification files. No runtime, fixtures, CI claims or release actions. Design docs only; inherited PR CI may automatically run, no manual full CI dispatch for docs-only. Review exact docs diff before requesting acceptance. 

@@ -6,7 +6,7 @@ Frameworkloze offline-first technische werkruimte voor chemische technologie. Ba
 
 [Gepubliceerd v0.9.2](https://github.com/Gertjun/Chemical-Engineering-Toolbox/releases/tag/V0.9.2), tag op `ba78eace4fe488ad3537d8947943110421de7215`. De exacte fase-8.5-kandidaat was `6281944d2db22f14873370d2a7285ea6bbfc2294`. ET-D14/15 brengen de historische stand bij faseafsluiting op 109/115; U85-01–08 blijven voor de niet uitgevoerde onderdelen NOT RUN/DEFERRED en restbewijs voor AC10/11/13/15 staat open. De verpakkingen van v0.8.2 en v0.9.2 tellen respectievelijk 71 en 72 runtimebestanden.
 
-Fase 9 loopt op `feature/phase-9-design`, ontwikkelversie 0.10.0-dev.1. Formeel 112/189 (59,3%), fase 9 3/45, fase 10 0/35. Zie [AGENTS.md](AGENTS.md), [fase-9-voortgang](docs/phase-9/PROGRESS.md) en de [historische WP5b-README](https://github.com/Gertjun/Chemical-Engineering-Toolbox/blob/d8c38da3241d85bf0f769d48b15dc14d1d6d5944/README.md).
+Fase 9 loopt op `feature/phase-9-design`, ontwikkelversie 0.10.0-dev.2. Formeel 112/189 (59,3%), fase 9 3/45, fase 10 0/35. Zie [AGENTS.md](AGENTS.md), [fase-9-voortgang](docs/phase-9/PROGRESS.md) en de [historische WP5b-README](https://github.com/Gertjun/Chemical-Engineering-Toolbox/blob/d8c38da3241d85bf0f769d48b15dc14d1d6d5944/README.md).
 
 De onderstaande oudere statuspassages zijn historische momentopnamen; de actuele stand hierboven en de fase-9-voortgang zijn leidend. De naamafwijking van tag `V0.9.2` blijft geregistreerd. De onafhankelijke directe HTTPS-bytecontrole en menselijke wetenschappelijke/juridische beoordelingen zijn niet als uitgevoerd aangemerkt. F08 is uitsluitend opgenomen binnen de begrensde deelacceptatie; volledige WP9.2b staat open. ET-D21–25 vereisen zelfstandige offline Windows-distributie zonder GitHub, internet of persoonlijke accounts; fase 10 is niet gestart.
 
@@ -90,3 +90,6 @@ Basis `4744bfb22eda9259af8ad08db4830485d0374ede` / [CI #72](https://github.com/G
 ### Fase 9 — onafhankelijke T08-B07-F01 herbeoordeling geslaagd
 
 [Overgedragen onafhankelijk oordeel](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7560188714) op `1fb10388b4c660fd839bd0e85bb7ae4b8899c3f0` / [CI #75](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/48342168923): B07-F01 PASS, historische FAIL afzonderlijk behouden. [Geconsolideerde reviewstatus](docs/phase-9/T08-BRONPOORT-REVIEW.md#geconsolideerde-technische-reviewstatus--9-december-2026): 9 PASS, 0 FAIL, 1 NOT RUN (B01 originele-bytehash). Menselijke wetenschappelijke beoordeling en formele bronpoort blijven open. Formeel 112/189 IE. Geen productie- of vrijgaveautorisatie.
+
+## Wachtwoordreparatie — 29 december 2026
+Gepubliceerd is 0.9.3 op main cd83692bdaa84f0999a8d7e8ba3945e0fcacd507, met de officiële [Core v1.8.1](https://github.com/Gertjun/PWA-Core/releases/tag/v1.8.1). Een wachtwoordwijziging tijdens het opslaan overschrijft daarmee geen nieuwe gegevens meer. Ontwikkelversie 0.10.0-dev.2 neemt dit over in fase 9; F08, schema en wetenschappelijke poorten zijn ongewijzigd. Proeven op iPad en Windows zijn niet uitgevoerd; op iPhone meldde de opdrachtgever dat wachtwoord wijzigen in 0.9.3 werkt.

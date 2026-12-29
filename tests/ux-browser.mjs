@@ -6,20 +6,26 @@ import {join,extname,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
-const baseline='9688264ba21b0af82a8d0689fb88a1050bbd0c79',candidateVersion='0.10.0-dev.1';
-const tmp=await mkdtemp(join(tmpdir(),'toolbox-ux-'));
+const baseline='9688264ba21b0af82a8d0689fb88a1050bbd0c79',candidateVersion='0.10.0-dev.2';
+// Published version that installed apps upgrade from.
+const published='cd83692bdaa84f0999a8d7e8ba3945e0fcacd507',publishedVersion='0.9.3';
+const tmp=await mkdtemp(join(tmpdir(),'toolbox-ux-')),publishedTmp=await mkdtemp(join(tmpdir(),'toolbox-published-'));
 const baselineManifest=JSON.parse(await readFile('release/runtime-0.8.2.json','utf8'));
-const candidateManifest=JSON.parse(await readFile('release/runtime-0.10.0-dev.1.json','utf8'));
+const candidateManifest=JSON.parse(await readFile('release/runtime-0.10.0-dev.2.json','utf8'));
+const publishedManifest=JSON.parse(await readFile('release/runtime-0.9.3.json','utf8'));
+const publishedPaths=new Set(publishedManifest.files.map(f=>f.path));
 const basePaths=new Set(baselineManifest.files.map(f=>f.path)),candidatePaths=new Set(candidateManifest.files.map(f=>f.path));
 const archive=execFileSync('git',['archive',baseline,...basePaths],{maxBuffer:20_000_000});
 execFileSync('tar',['-xf','-','-C',tmp],{input:archive});
+execFileSync('tar',['-xf','-','-C',publishedTmp],{input:execFileSync('git',['archive',published,...publishedPaths],{maxBuffer:20_000_000})});
 const mime={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
-let upgraded=false;
+const upgraded=new Set();
 const server=createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost'),[,scope,...parts]=url.pathname.split('/'),path=parts.join('/')||'index.html';
- const isBase=scope==='base'||scope==='upgrade'&&!upgraded;
- if(!['base','candidate','upgrade'].includes(scope)||!(isBase?basePaths:candidatePaths).has(path)){res.writeHead(404).end();return;}
- try{res.writeHead(200,{'Content-Type':mime[extname(path)],'Cache-Control':'no-store'}).end(await readFile(join(isBase?tmp:process.cwd(),path)));}catch{res.writeHead(404).end();}
+ const old=scope==='base'||scope==='upgrade'&&!upgraded.has(scope)?{dir:tmp,paths:basePaths}:scope==='update'&&!upgraded.has(scope)?{dir:publishedTmp,paths:publishedPaths}:null;
+ const source=old??{dir:process.cwd(),paths:candidatePaths};
+ if(!['base','candidate','upgrade','update'].includes(scope)||!source.paths.has(path)){res.writeHead(404).end();return;}
+ try{res.writeHead(200,{'Content-Type':mime[extname(path)],'Cache-Control':'no-store'}).end(await readFile(join(source.dir,path)));}catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port,pw='Synthetic-UX-test-password-42';
@@ -57,8 +63,8 @@ async function seed(page){
   return {domain,wrappedKey:v.getEnvelope().wrappedKey,settings:v.getDeviceSettings(),ledger:__pwaSync?.deletions??{}};
  });
 }
-async function reloadUnlocked(page){
- await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);await page.locator('#form-unlock [type=submit]').click();await page.locator('#screen-app').waitFor();
+async function reloadUnlocked(page,password=pw){
+ await page.reload();await page.locator('#form-unlock [name=password]').fill(password);await page.locator('#form-unlock [type=submit]').click();await page.locator('#screen-app').waitFor();
 }
 const median=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return (b[Math.floor((n-1)/2)]+b[Math.ceil((n-1)/2)])/2};
 const summary=a=>({median:median(a),min:Math.min(...a),max:Math.max(...a),n:a.length});
@@ -147,8 +153,9 @@ try{
  await assessThemes(c.page);
  await b.context.close();await c.context.close();
  // Real upgrade: old SW installed at identical scope; server changes only after old history is persisted.
- const u=await setup('upgrade'),before=await seed(u.page);assert.equal(before.domain.calculations.length,20);
- await reloadUnlocked(u.page);upgraded=true;
+ for(const [scope,oldVersion] of [['upgrade','0.8.2'],['update',publishedVersion]]){
+ const u=await setup(scope),before=await seed(u.page);assert.equal(before.domain.calculations.length,20);
+ await reloadUnlocked(u.page);upgraded.add(scope);
  await u.page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update();});
  await u.page.locator('#update-btn').waitFor();await u.page.locator('#update-btn').click();
  await u.page.locator('#form-unlock [name=password]').waitFor();await u.page.locator('#form-unlock [name=password]').fill(pw);await u.page.locator('#form-unlock [type=submit]').click();
@@ -156,10 +163,29 @@ try{
  const after=await u.page.evaluate(async()=>{const v=await import('./js/core/vault.js'),{APP}=await import('./js/config.js'),{__pwaSync,...domain}=v.getData();return {version:APP.version,domain,wrappedKey:v.getEnvelope().wrappedKey,settings:v.getDeviceSettings(),ledger:__pwaSync?.deletions??{},caches:await caches.keys()};});
  assert.equal(after.version,candidateVersion);assert.deepEqual(after.domain,before.domain);assert.deepEqual(after.wrappedKey,before.wrappedKey);assert.deepEqual(after.settings,before.settings);
  for(const [k,v] of Object.entries(before.ledger))assert.deepEqual(after.ledger[k],v);
- assert.ok(after.caches.includes('shell:/upgrade/:'+candidateVersion));assert.ok(!after.caches.includes('shell:/upgrade/:0.8.2'));
+ assert.ok(after.caches.includes('shell:/'+scope+'/:'+candidateVersion));assert.ok(!after.caches.includes('shell:/'+scope+'/:'+oldVersion));
  await u.context.setOffline(true);await reloadUnlocked(u.page);await u.page.getByRole('button',{name:'Nieuwe berekening',exact:true}).waitFor();
  const offlineDomain=await u.page.evaluate(async()=>{const v=await import('./js/core/vault.js'),{__pwaSync,...domain}=v.getData();return domain;});
  assert.deepEqual(offlineDomain,before.domain);
+ // Change the password through the settings form directly after an edit, then reopen offline.
+ const next='Synthetic-UX-changed-password-43';
+ await u.page.locator('.app-nav-btn[data-screen=settings]').click();await u.page.locator('[data-page=security]').click();
+ await u.page.getByText('Wachtwoord wijzigen',{exact:true}).first().click();
+ const form=u.page.locator('#form-password');
+ await form.locator('[name=current]').fill(pw);await form.locator('[name=next]').fill(next);await form.locator('[name=confirm]').fill(next);
+ const edited=await u.page.evaluate(async()=>{
+  const v=await import('./js/core/vault.js'),w=await import('./js/domain/workspace.js');
+  const saving=v.setData(w.insert(v.getData(),'projects',{label:'Saved during password change',notes:'Fixture'},{id:'90000000-0000-4000-8000-000000000099',now:3000}));
+  const {__pwaSync,...domain}=v.getData();
+  document.querySelector('#form-password').requestSubmit();
+  await saving;return domain;
+ });
+ await u.page.waitForFunction(()=>!document.querySelector('#form-password [name=next]').value);
+ assert.equal(await u.page.locator('#password-error').isVisible(),false);
+ await u.page.evaluate(async()=>{const v=await import('./js/core/vault.js');await v.flush();});
+ await reloadUnlocked(u.page,next);
+ assert.deepEqual(await u.page.evaluate(async()=>{const v=await import('./js/core/vault.js'),{__pwaSync,...domain}=v.getData();return domain;}),edited);
  await u.context.close();assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- console.log('PASS: genuine service-worker upgrade 0.8.2 to '+candidateVersion+', old snapshots/tombstones, password wrapping, settings and offline reopen');
-}finally{await browser?.close();await new Promise(r=>server.close(r));await rm(tmp,{recursive:true,force:true});}
+ console.log('PASS: genuine service-worker upgrade '+oldVersion+' to '+candidateVersion+', old snapshots/tombstones, password wrapping, settings, password change during an edit and offline reopen');
+ }
+}finally{await browser?.close();await new Promise(r=>server.close(r));await rm(tmp,{recursive:true,force:true});await rm(publishedTmp,{recursive:true,force:true});}
