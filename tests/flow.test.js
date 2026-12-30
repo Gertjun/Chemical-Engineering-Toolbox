@@ -74,7 +74,7 @@ test('F06 Bernoulli tank/flange equivalent, absolute pressure and no valid cavit
  bad(()=>f.npshTank({rho:1000,p:118066.5,pv:20000,elevation:-10,lossHead:0,confirmed:true}));
  bad(()=>f.npshFlange({rho:1000,p:1,pv:20000,v:2,elevation:0,confirmed:true}));
 });
-test('every flow method SI adapter and invalid results, no gauge pressure in NPSH',()=>{
+test('every accepted flow method SI adapter and invalid results, no gauge pressure in NPSH',()=>{
  const q=u(.2827433388230814,'m3h'),d=u(100,'mm'),rho=u(1000,'kgm3'),mu=u(10,'mPas'),length=u(10,'m'),roughness=u(0,'mm'),confirmed=true;
  const pipe={q,d,rho,mu,length,roughness,k:0,kSource:'n.v.t.',confirmed};
  const pump={q:u(36,'m3h'),rho,efficiency:80,confirmed};
@@ -90,7 +90,7 @@ test('every flow method SI adapter and invalid results, no gauge pressure in NPS
  ['F06-tank',{rho,p:u(118.0665,'kPaa'),pv:u(20,'kPaa'),elevation:2,lossHead:3,confirmed},'npsha',9],
  ['F06-flange',{rho,p:u(106.25985,'kPaa'),pv:u(20,'kPaa'),v:2,elevation:0,confirmed},'npsha',9]
  ];
- assert.deepEqual(cases.map(c=>c[0]).sort(),FLOW_METHODS.map(m=>m.id).sort());
+ assert.deepEqual(cases.map(c=>c[0]).sort(),FLOW_METHODS.filter(m=>m.status==='accepted').map(m=>m.id).sort());
  for(const [id,raw,key,expected] of cases){
   const r=executeFlow(id,raw);assert.ok(['valid','warning'].includes(r.status),id+JSON.stringify(r.diagnostics));close(r.valuesSI[key],expected,1e-8);
   assert.equal(r.methodVersion,'1.0.0');assert.ok(r.references.length);

@@ -18,3 +18,16 @@ Fase 9 gewicht is reservering, geen belofte dat alle complexe modules in 6% haal
 Oorspronkelijke 100 eenheden blijven historisch; 94 geaccepteerd (fase 0–8), v0.8.2 gepubliceerd. Voeg 15 eenheden toe (nieuwe noemer 115), [WP8.5.1–7 en criteria](docs/phase-8-5/PLAN.md). Fase 8.5 eerst, fase 9 nog voorwaardelijk en later herwegen. Na akkoord 94/115=81,7% oorspronkelijke geaccepteerde scope, ontwerpdeel WP8.5.1 na acceptatie +2/115. Geen wijziging formele baseline vóór ET-D14-acceptatie, geen herroeping bestaande acceptatie.
 
 ET-D14 formeel geaccepteerd op 4e5d9f3987cefaebade07cb0beee5931a6d97700, PR #2 commentaar 7414672318. Nieuwe baseline 115, 96 geaccepteerde eenheden (83,5%), fase 8.5 ontwerp 2/15. Fase 9 blijft voorwaardelijk.
+
+
+## ET-D16 — herijking fase 9 (voorstel, 4 december 2026)
+Fase 8.5 formeel afgerond 109/115 onder ET-D15, v0.9.2 gepubliceerd (tag V0.9.2). Voorstel vervang 6 reserveringseenheden door 45; totaal 154; na ontwerpacceptatie WP9.0: 112/154=72,7%. Zie [fase9 plan](docs/phase-9/PLAN.md), methode-, bron-, validatie- en risicodossier. Oude baseline blijft tot akkoord. Geen uitvoering zonder expliciete ontwerpacceptatie.
+
+
+## ET-D16–20 formeel geaccepteerd — actuele baseline
+De voorafgaande ontwerpvoorstellen zijn geaccepteerd op d957739d68bd71da4828732515bb711ff6b49328 / tree 48d8be98b942bdcb875f87390072d171a05143cd; [PR #3 machtiging](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7419814888). De actuele 154-eenhedenbaseline en WP9.0–9.5 (45 eenheden fase9) staan in docs/phase-9/PLAN.md. 112/154 formeel; geen deelgewicht voor open WPs. Geen eerdere acceptatie herroepen. Geen merge/release/publicatie.
+
+
+## ET-D21–25 formeel geaccepteerd — baseline 189 (5 december 2026)
+Opdrachtgever accepteert de voorbereidende [standalone-ontwerpdocumentatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/blob/5833d066d43738756b0711315a5c8209a8f011e4/docs/phase-10/STANDALONE-PROPOSAL.md) op commit 5833d066d43738756b0711315a5c8209a8f011e4, [PR #4 acceptatie](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/4#issuecomment-7435664465), CI 47504072686 success. Voeg 35 voorlopige inspanningseenheden toe, totaal 189; fase0–8.5 109/109 formeel, fase9 3/45, fase10 0/35 (voorbereidende ontwerpacceptatie, geen volledige WP10.1-aftekening). Totaal 112/189=59,3%, geen verlies van bestaande acceptaties. Dit vervangt uitsluitend de programmabasis 154, niet de methode- of validatiecriteria van fase9.
+Fase10 WP10.1–10.9 = 3+4+4+5+5+4+3+4+3=35; details en W10-01–12 in exact geaccepteerde ontwerpbron. Volledig onafhankelijk offline vanaf eerste start, geen GitHub/account/SyncData/telemetrie, dezelfde rekenkern en gevalideerde bronnen, gecontroleerde redistributierechten. Fase9 mag geen externe runtime-afhankelijkheid introduceren; bestaande ET-D19 en bronpoorten blijven gelden. Geen fase10-implementatie, definitieve techniek, nieuwe repository, merge, release of publicatie zonder expliciete toestemming. PR4 blijft afzonderlijk; dit is een documentatieregistratie, geen merge of integratie van de desktopuitvoering.

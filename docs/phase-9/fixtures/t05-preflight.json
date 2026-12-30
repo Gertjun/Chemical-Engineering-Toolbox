@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "method": "T05",
+  "status": "preflight-not-admitted",
+  "source": "Synthetic extensive balances, exact rational reference; no material data",
+  "R": "8.31446261815324",
+  "cases": [
+    {
+      "id": "gas-mole",
+      "basis": "mole",
+      "fractions": [
+        "0.4",
+        "0.6"
+      ],
+      "molarMassKgMol": [
+        "0.02",
+        "0.04"
+      ],
+      "pPa": "100000",
+      "TK": "300",
+      "cpJkgK": [
+        "1000",
+        "2000"
+      ],
+      "hJkg": [
+        "-200000",
+        "100000"
+      ],
+      "reference": {
+        "moles": [
+          "2",
+          "3"
+        ],
+        "massesKg": [
+          "0.04",
+          "0.12"
+        ],
+        "massFractions": [
+          "0.25",
+          "0.75"
+        ],
+        "molarMassKgMol": "0.032",
+        "densityKgM3Exact": "800000000000000/623584696361493",
+        "cpJkgK": "1750",
+        "hJkg": "25000"
+      }
+    },
+    {
+      "id": "gas-mass",
+      "basis": "mass",
+      "fractions": [
+        "0.25",
+        "0.75"
+      ],
+      "molarMassKgMol": [
+        "0.02",
+        "0.04"
+      ],
+      "pPa": "100000",
+      "TK": "300",
+      "cpJkgK": [
+        "1000",
+        "2000"
+      ],
+      "hJkg": [
+        "-200000",
+        "100000"
+      ],
+      "reference": {
+        "moleFractions": [
+          "0.4",
+          "0.6"
+        ],
+        "molarMassKgMol": "0.032",
+        "densityKgM3Exact": "800000000000000/623584696361493",
+        "cpJkgK": "1750",
+        "hJkg": "25000"
+      }
+    },
+    {
+      "id": "gas-zero-h",
+      "basis": "mole",
+      "fractions": [
+        "0.4",
+        "0.6"
+      ],
+      "molarMassKgMol": [
+        "0.02",
+        "0.04"
+      ],
+      "pPa": "100000",
+      "TK": "300",
+      "cpJkgK": [
+        "1000",
+        "2000"
+      ],
+      "hJkg": [
+        "-300000",
+        "100000"
+      ],
+      "reference": {
+        "hJkg": "0",
+        "exactCancellation": true
+      }
+    },
+    {
+      "id": "liquid-additive-volume",
+      "basis": "mass",
+      "fractions": [
+        "0.25",
+        "0.75"
+      ],
+      "molarMassKgMol": [
+        "0.02",
+        "0.04"
+      ],
+      "densityKgM3": [
+        "800",
+        "1200"
+      ],
+      "pPa": "100000",
+      "TK": "300",
+      "reference": {
+        "massesKg": [
+          "1",
+          "3"
+        ],
+        "volumeM3": "3/800",
+        "densityKgM3Exact": "3200/3",
+        "moleFractions": [
+          "0.4",
+          "0.6"
+        ],
+        "molarMassKgMol": "0.032"
+      }
+    },
+    {
+      "id": "pure-limit",
+      "basis": "mass",
+      "fractions": [
+        "1",
+        "0"
+      ],
+      "molarMassKgMol": [
+        "0.02",
+        "0.04"
+      ],
+      "densityKgM3": [
+        "800",
+        "1200"
+      ],
+      "pPa": "100000",
+      "TK": "300",
+      "reference": {
+        "densityKgM3Exact": "800",
+        "moleFractions": [
+          "1",
+          "0"
+        ],
+        "molarMassKgMol": "0.02"
+      }
+    }
+  ]
+}

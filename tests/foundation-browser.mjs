@@ -268,7 +268,7 @@ try{
   assert.ok(images.every(Boolean),'all installation icons decode at declared dimensions');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.9.3')}),true);
+  assert.equal(await page.evaluate(async()=>{const keys=await caches.keys();return keys.includes('shell:/toolbox/:0.10.0-dev.2')}),true);
   await context.setOffline(true);
   await page.reload();await page.locator('#form-unlock [name=password]').fill(pw);
   await page.locator('#form-unlock [type=submit]').click();await page.getByRole('button',{name:'Nieuwe berekening'}).waitFor();
@@ -444,7 +444,7 @@ try{
   console.log('PASS: multi-row template, favorites, statistical snapshot, deletion confirmation and preserved history');
   // Phase 8.5: every accepted route and exact default selection, offline.
   const registry=await page.evaluate(async()=>{const {listAvailableMethods}=await import('./js/engineering/registry.js');return listAvailableMethods().map(m=>({id:m.id,category:m.category}));});
-  assert.equal(registry.length,69);
+  assert.equal(registry.length,70);
   const oldData=await getData();
   for(const m of registry){
    await openMethod(m.id);
@@ -470,7 +470,7 @@ try{
   for(const [id,title] of [['unit-conversion','Omzetting via SI'],['B02-mix-mass','Mengen van ingaande stromen'],['F03','Drukverlies over een recht leidingdeel'],['T01','Ideale gaswet: één homogene gasfase'],['S01','Ligging en spreiding van waarnemingen']]){
    await openMethod(id);await page.getByRole('img',{name:title+'; schematisch, niet op schaal',exact:true}).waitFor();
   }
-  console.log('PASS: task-first dashboard, 69 exact method routes, cancellation, recent historical detail, read-only navigation, explanatory diagrams and responsive start');
+  console.log('PASS: task-first dashboard, 70 exact method routes, cancellation, recent historical detail, read-only navigation, explanatory diagrams and responsive start');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await context.close();
   console.log('PASS: toolbox shell, category search, app identity, encrypted vault and offline reopen');

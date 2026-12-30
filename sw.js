@@ -3,7 +3,7 @@
 // BIJ ELKE RELEASE: VERSION ophogen (gelijk aan js/config.js).
 // NIEUW BESTAND?    Toevoegen aan PRECACHE.
 
-const VERSION = '0.9.3';
+const VERSION = '0.10.0-dev.2';
 
 // De cache-naam bevat het pad van de app, zodat meerdere apps onder
 // <gebruiker>.github.io elkaars cache niet opruimen.
@@ -38,6 +38,8 @@ const PRECACHE = [
   './js/ui/method-form.js',
   './js/engineering/modules/flow/calculations.js',
   './js/engineering/modules/flow/methods.js',
+  './js/engineering/modules/flow/f08-method.js',
+  './js/engineering/modules/flow/f08.js',
   './js/ui/flow.js',
   './js/engineering/modules/heat/calculations.js',
   './js/engineering/modules/heat/methods.js',

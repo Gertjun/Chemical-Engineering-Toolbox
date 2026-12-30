@@ -42,5 +42,26 @@ ET-D14 ontwerpvoorbereiding op nieuwe feature/phase-8-5-ux vanaf gepubliceerde m
 
 UX eerste implementatie v0.9.0: behoud Core/snapshots/registry; 72 runtimefiles, aangepaste browsernavigatie zonder oude wetenschappelijke assertions te schrappen, aanvullende catalogus/routeproeven. CI vereist. Native/upgrade/performance nog open; geen merge/publicatie.
 
+
+## Fase 9 ontwerp
+Opdrachtgever heeft ontwerp/herijking geautoriseerd. Ontwerpbranch feature/phase-9-design vanaf exacte v0.9.2 release, uitsluitend documentatie; ET-D16–20 ter acceptatie. Zie docs/phase-9/PLAN.md. Geen runtime, schema, CI-policy of Corewijziging; geen merge/publicatie. Governancebranch blijft buiten scope.
+
+
+## 5 december — hervatting fase 9
+F08 exacte eerder geteste kandidaat ecb40f4a6769b0f7ee2e6b83d706d79935c71055 blijft ter deelacceptatie; CI #34 success. Documentatie en synthetische T05-referenties voorbereid, geen runtime-effect. Zie docs/phase-9/PROGRESS.md en T05-PREFLIGHT.md. Geen handmatige volledige CI voor docs-only; eventuele automatische PR-run is nieuw bewijs voor die eigen commit, geen vervanging van F08-bewijs.
+
+## 5 december 2026 – S03-referentieproeven
+Onafhankelijke Misra1a-vergelijking voor de drie vooraf vastgelegde starts en analytische fixtures voor actieve begrenzing en rangverlies. Zie [de fase-9-voorbereiding](docs/phase-9/T06-S03-PREFLIGHT.md).
+
+## WP5b-overname · 6 december 2026
+
+Technisch geaccepteerde documentbron `d8c38da3241d85bf0f769d48b15dc14d1d6d5944`, tree `0d8d05f1c4779e1e1a7f67dd6c850047ca2fa73b`, opgenomen op basis `e41a3e39f0c4d4b75bcf835a390139fd77bd2d5e`. [Overdracht A-ET9/G-WP5](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/3#issuecomment-7454181427). Acht Markdownbestanden volgen exact de docbron. AGENTS actualiseert de werkbasis en herstelt beide R04-regels; README, DECISIONS en NOTES behouden de actieve teksten en voegen actuele status of historisch bewijs toe. Uitsluitend documentatie. Geen nieuw runtime- of acceptatiebewijs uit de overname; fase- en releasebesluiten volgen hun oorspronkelijke autorisaties.
+
+## WP5b — onafhankelijke integratiecontrole en documentatiecorrectie
+Op basis `e670100dcbaf04b039a4e4a88796fb6db67feba3`: acht ongewijzigde WP5b-bronblobs exact vergeleken, beide R04-regels aanwezig, alle niet-lege actieve README/DECISIONS/NOTES-regels behouden. De centrale harmonisatiekaart vereiste echter expliciet historisch ET-D13-bewijs en een ondubbelzinnige leeswijzer. Hersteld in AGENTS, README en DECISIONS zonder eerdere besluiten te overschrijven. De eerdere WP5b-bron blijft bevroren. Alleen vier Markdownpaden; geen nieuw runtime- of acceptatiebewijs. Onafhankelijke herbeoordeling van deze correctie blijft open.
+
 ## Core v1.8.1 — 28 december 2026
 Distributie van de officiële onderhoudsuitgave v1.8.1 (a32877d4563116f61779fd02aac7e1b6ad1f16b3), app/cache 0.9.3, vanaf main ba78eac. Van de 21 Core-bestanden wijzigt alleen js/core/vault-factory.js; precache blijft 71 bestanden. Twee regressies met Toolbox-gegevens falen op v1.8.0 en slagen op v1.8.1. De handmatige Pages-workflow vraagt nu PUBLICEREN-0.9.3. Geen merge, publicatie, schemawijziging of productiegegevens.
+
+## Core v1.8.1 in fase 9 — 29 december 2026
+Main cd83692bdaa84f0999a8d7e8ba3945e0fcacd507 (gepubliceerde 0.9.3) samengevoegd met fase-9-head c75971d511ae190faeb4ef15c2c1fa75324bea82. App/cache 0.10.0-dev.2, Core v1.8.1. De upgradeproeven starten nu vanaf de gepubliceerde 0.9.3. F08, fixtures, toleranties, schema en bronpoorten zijn ongewijzigd; T08 blijft 9 PASS, 1 NOT RUN. Formeel blijft 112/189. Geen merge naar main, publicatie of productiegegevens.

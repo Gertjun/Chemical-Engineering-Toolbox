@@ -1,3 +1,4 @@
+import {F08_METHOD} from './f08-method.js';
 import * as c from './calculations.js';
 import {executeMethod} from '../../method-adapter.js';
 import {fail} from '../../units/quantities.js';
@@ -50,5 +51,5 @@ def('F06-tank','NPSHa vanaf tankoppervlak',['HI','BER','GN'],'NPSHa = (p_abs−p
 def('F06-flange','NPSHa op zuigflens',['HI','GN'],'NPSHa = (p_abs−p_v)/(ρg)+v²/(2g)+z','Absolute statische flensdruk bij bedrijfspunt; z = flens minus NPSH-datum; geen extra verlies tussen meetpunt en flens. α=1 geldig. Geen NPSHr of vrijgave.',[density,abs('p','Absolute statische flensdruk'),abs('pv','Absolute dampdruk'),raw('v','Zuigsnelheid (m/s)'),elevation,confirm],[out('npsha','Beschikbare NPSH',null,'m'),out('pressureHead','Druk boven dampdruk',null,'m'),out('velocityHead','Snelheidshoogte',null,'m'),out('elevation','Hoogtebijdrage',null,'m')],c.npshFlange)
 ];
 function freeze(value){if(value&&typeof value==='object'){for(const v of Object.values(value))freeze(v);Object.freeze(value);}return value;}
-export const FLOW_METHODS=freeze(entries);
+export const FLOW_METHODS=freeze([...entries,F08_METHOD]);
 export const executeFlow=(id,raw)=>executeMethod(FLOW_METHODS,id,raw,'flow-warning');

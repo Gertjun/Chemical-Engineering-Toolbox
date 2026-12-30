@@ -4,8 +4,13 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {parsePrecache} from './precache.mjs';
 export const gitBlob=buffer=>createHash('sha1').update('blob '+buffer.length+'\0').update(buffer).digest('hex');
-export function validateManifest(m){
- if(m.version!=='0.9.3'||m.runtimeCommit!=='36d1497174402043396069ac3fc92c633b0e21ac'||!Array.isArray(m.files)||m.files.length!==72)throw Error('Onverwachte runtimekandidaat.');
+const releaseCommit='36d1497174402043396069ac3fc92c633b0e21ac';
+const candidateVersion='0.10.0-dev.2';
+export function validateManifest(m,{candidate=false}={}){
+ const validVersion=candidate
+  ? m.version===candidateVersion&&/^[a-f0-9]{40}$/.test(m.runtimeCommit)
+  : m.version==='0.9.3'&&m.runtimeCommit===releaseCommit;
+ if(!validVersion||!Array.isArray(m.files)||m.files.length!==(candidate?74:72))throw Error('Onverwachte runtimekandidaat.');
  const paths=m.files.map(f=>{
   if(!/^(?:index\.html|sw\.js|manifest\.webmanifest|core-manifest\.json|pwa-core\.lock\.json|(?:css|js|icons|assets\/diagrams)\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\.(?:js|css|svg|png))$/.test(f.path)||!(/^[a-f0-9]{40}$/).test(f.blob))throw Error('Onveilig runtimepad of blob-ID: '+f.path);
   return f.path;
@@ -13,8 +18,8 @@ export function validateManifest(m){
  if(new Set(paths).size!==paths.length)throw Error('Dubbele paden.');
  return paths;
 }
-export async function collect(root,m){
- const paths=validateManifest(m),base=await realpath(root),data=new Map();
+export async function collect(root,m,options){
+ const paths=validateManifest(m,options),base=await realpath(root),data=new Map();
  for(const {path,blob} of m.files){
   const filename=resolve(base,path);
   if(!filename.startsWith(base+sep)||await realpath(filename)!==filename||!(await lstat(filename)).isFile())throw Error('Geen regulier runtimebestand: '+path);
@@ -23,11 +28,11 @@ export async function collect(root,m){
   data.set(path,bytes);
  }
  const precache=parsePrecache(data.get('sw.js').toString('utf8')).map(p=>p.replace(/^\.\//,''));
- if(precache.length!==71||[...precache,'sw.js'].sort().join('\n')!==[...paths].sort().join('\n'))throw Error('Precache en release-allowlist verschillen.');
+ if(precache.length!==paths.length-1||[...precache,'sw.js'].sort().join('\n')!==[...paths].sort().join('\n'))throw Error('Precache en release-allowlist verschillen.');
  return data;
 }
-export async function packagePages(root,out,manifest){
- const data=await collect(root,manifest),target=resolve(out),base=await realpath(root);
+export async function packagePages(root,out,manifest,options){
+ const data=await collect(root,manifest,options),target=resolve(out),base=await realpath(root);
  if(target===base||target.startsWith(base+sep))throw Error('Uitvoermap moet buiten de checkout liggen.');
  // Exclusive directory creation; never overwrite an existing artifact.
  await mkdir(target);

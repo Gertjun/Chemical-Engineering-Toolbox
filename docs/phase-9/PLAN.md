@@ -1,0 +1,27 @@
+# Fase 9 — ontwerp en herijking (ET-D16–ET-D20, voorstellen)
+2026-12-04. Opdrachtgever autoriseert uitsluitend ontwerp/herijking, geen runtime-implementatie, merge of publicatie. Uitgangspunt gepubliceerde v0.9.2, tag daadwerkelijk V0.9.2, main ba78eace4fe488ad3537d8947943110421de7215, tree 088e54eddf16b957426ab52a44e330a74fa6df3c. PR #2 [releaseafsluiting](https://github.com/Gertjun/Chemical-Engineering-Toolbox/pull/2#issuecomment-7416754223); [CI 47367324305](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47367324305), [deployment 47368242959](https://github.com/Gertjun/Chemical-Engineering-Toolbox/actions/runs/47368242959) success. 69 accepted methods, schema2, officiële Core-pin v1.8.0 commit 5feed396cb7c96a2afdd6268599d7e39b72c26d2. ET-D12/15 praktijkrestbewijs en live-bytecontrole niet afgetekend. AGENTS.md ontbreekt op main; CLAUDE.md en actuele besluiten leidend; governancebranch d8c38da3241d85bf0f769d48b15dc14d1d6d5944 niet integreren. Core latest officiële v1.11.0 geconstateerd, niet automatisch integreren; Template main README/standaard en pincontract gelezen/te volgen, geen Core of Template mutatie. 
+## Besluitvoorstellen
+- ET-D16: vervang 6 reserveringseenheden door 45 relatieve inspanningseenheden; nieuwe noemer 154 (=109+45), huidige formele 109/115=94,8% blijft tot akkoord, na herijking 109/154=70,8%; inclusief geaccepteerd ontwerp 112/154=72,7%. Geen verloren acceptatie. Gewichten schattingen, geen uren; per poort herijken met opdrachtgever.
+- ET-D17: begrensde wetenschappelijke methoden (METHODS.md). IF97 regio 1/2 en beperkte regio4, geen regio3/5 of metastabiele toestanden; PR uitsluitend conservatief enkelvoudig gas, VLE ideale mengsels, geen universele simulator. Uitgesloten functionaliteit expliciet backlog, niet als voltooid claimen.
+- ET-D18: bron- en numerieke toelatingspoort per methode vóór implementatie; onafhankelijke fixtures, unit/dimension checks en niet-convergentie fail-closed. Geen rechtenveronderstellingen, geen blind hergebruik externe code. F07, dataset T04 en alle niet-toegelaten bronpakketten geblokkeerd totdat rechten/volledige referenties zijn vastgelegd; geen omweg via beperkte ongefundeerde formule.
+- ET-D19: pure lokale methoden, centraal SI, geen nieuwe runtime dependencies; alleen geaccepteerde methodes zichtbaar. Geen schema/Core-wijziging voorzien; oude snapshots exact behouden. Nieuwe methodVersion, dataVersion en bronmetadata; wijziging snapshotcontract, Core, budget of schema afzonderlijke goedkeuring. Behoud UI 8.5 en beveiligingsgrenzen.
+- ET-D20: uitvoering in tranches, per module acceptatiepoort en eindintegratie; stop bij bron-/modelonzekerheid, grens-/solverfalen, security/datafout. Geen automatische uitstelbeslissing voor nieuwe fysieke proeven; ET-D15 blijft alleen bestaande releasebeperking.
+## Werkpakketten (oude roadmap 9.1–9.4 behouden als historische referentie)
+| WP | gewicht | scope | afhankelijkheid | poort |
+|---|---:|---|---|---|
+| 9.0 | 3 | ontwerp, scope/bronmatrix, herijking, risico | basis | opdrachtgever accepteert exacte docs-commit |
+| 9.1a | 7 | T08 IF97 (regio1/2/4) | 9.0, bronpoort | G1 afzonderlijk regio/validatie |
+| 9.1b | 3 | H07 stoom/condensaat | 9.1a | G1 energiebalans en UI |
+| 9.2a | 3 | F07 Kv/Cv, beperkt niet-choked vloeistof | 9.0, IEC bronpoort | G2, fabrikantcases, grenscontrole |
+| 9.2b | 3 | F08 ideaal isentropisch nozzle-model | 9.0 | G2, analoog en choked grens |
+| 9.3a | 4 | T02 PR enkelvoudige gasfase | 9.0, bronpoort | G3 model/wortelselectie |
+| 9.3b | 4 | T04 getraceerde 1D stofdatatabellen | 9.0, bron/assetpoort | G3 interpolatie/herkomst |
+| 9.3c | 3 | T05 expliciete ideale/additieve mengregels | 9.0, unitbasis, evt T04 | G3 pure limieten |
+| 9.3d | 4 | T06 ideale bubble/dew P, isotherme flash | 9.0, T03 bronbasis | G3 massabalans/fase |
+| 9.3e | 3 | T07 ideale vochtige lucht uitbreiding | 9.1a | G3 dauwpunt/enthalpie |
+| 9.4 | 4 | S03 beperkte niet-lineaire regressie | 9.0 | G4 StRD/conditionering |
+| 9.5 | 4 | integraal UX, offline, historisch behoud, release-eindbeoordeling | alle G1–G4 of expliciet scopebesluit | G5 afzonderlijke technische/formele acceptatie |
+| totaal | 45 |  |  | |
+9.1a/9.2b/9.3a–d/9.4 kunnen onafhankelijk parallel na eigen bronpoort; 9.2a pas na IEC-toegang, H07/T07 na T08. Deelacceptaties per WP; geen volgende tranche zonder geaccepteerde afhankelijkheden. Eén gebundelde CI per acceptatiekandidaat waar mogelijk, geen wijzigingen aan CI-policy. Voor source gates: definitieve vergelijking, per-output SI range, coefficientenhash, fixture manifest en tolerantie vastleggen vóór productiecode; formele toestemming bij scope/criteriawijziging. Ontwerpacceptatie alleen autoriseert uitvoering indien opdrachtgever dit ook expliciet geeft. Geen releaseversie gekozen; SemVer per toekomstige kandidaat, release pas na afzonderlijke toestemming. G5 niet aftekenen als een WP geblokkeerd blijft tenzij formele afzonderlijke herscoping.
+## Buitenscope
+IF97 regio3/5, ijs, metastabiel, transportcorrelaties; algemene leidingnetten, Fanno/Rayleigh, gasregelklepselectie, cavitatie-/geluidsberekening, PSV/ATEX/SIL/runaway; PR mengsels en non-ideal VLE/electrolyten, fase-stabiliteitsanalyse en distillatiesimulator; commerciële stofdatabase, vrije formule-editor, generieke optimalisatie/AI-fit; X03 pH en geleidbaarheid blijft backlog, X04 uitgesloten. Geen veiligheidskritische dimensionering of installatievrijgave. Iedere latere uitbreiding afzonderlijke bron- en scopeacceptatie.
