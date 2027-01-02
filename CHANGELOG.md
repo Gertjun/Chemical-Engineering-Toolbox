@@ -2,7 +2,7 @@
 
 ## 0.9.4 — Core v1.8.2, kandidaat (niet gepubliceerd)
 - **Gegevensverlies hersteld.** Was de opslag van een apparaat vol tijdens het ophalen van nieuwere gegevens en werd de app daarna opnieuw geopend, dan kon dat apparaat zijn oude stand over de nieuwere gegevens op GitHub zetten. Hersteld door de officiële PWA-Core v1.8.2.
-- **Let op, al getroffen apparaten.** Meldde een apparaat al een volle opslag en is de app daarna gesloten, dan helpt deze update daar niet. Synchroniseer dat apparaat niet. Open de app offline, maak zo nodig een back-up, wis de app op dat apparaat en koppel het opnieuw.
+- **Let op, al getroffen apparaten.** Meldde een apparaat "Lokale opslag niet bevestigd" en is de app daarna gesloten, dan helpt deze update daar niet. Zet op dat apparaat internet uit vóór je de app ontgrendelt, want daarna synchroniseert de app vanzelf. Maak zo nodig een back-up en kies "Dit apparaat wissen". Zet internet weer aan en koppel het apparaat opnieuw. Daarna kun je de back-up veilig toevoegen met "Back-up samenvoegen".
 - Blijft de opslag vol, dan blijft synchroniseren mislukken met een melding en verandert GitHub niet.
 - Geen wijziging van rekenkern, schema, kluisformaat of schermen. Regressies met Toolbox-gegevens en een upgradeproef vanaf de gepubliceerde 0.9.3 toegevoegd.
 
