@@ -6,13 +6,13 @@ import {join,extname,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
-const baseline='9688264ba21b0af82a8d0689fb88a1050bbd0c79',candidateVersion='0.9.3';
+const baseline='9688264ba21b0af82a8d0689fb88a1050bbd0c79',candidateVersion='0.9.4';
 // Published version that installed apps upgrade from.
-const published='ba78eace4fe488ad3537d8947943110421de7215',publishedVersion='0.9.2';
+const published='cd83692bdaa84f0999a8d7e8ba3945e0fcacd507',publishedVersion='0.9.3';
 const tmp=await mkdtemp(join(tmpdir(),'toolbox-ux-')),publishedTmp=await mkdtemp(join(tmpdir(),'toolbox-published-'));
 const baselineManifest=JSON.parse(await readFile('release/runtime-0.8.2.json','utf8'));
-const candidateManifest=JSON.parse(await readFile('release/runtime-0.9.3.json','utf8'));
-const publishedManifest=JSON.parse(await readFile('release/runtime-0.9.2.json','utf8'));
+const candidateManifest=JSON.parse(await readFile('release/runtime-0.9.4.json','utf8'));
+const publishedManifest=JSON.parse(await readFile('release/runtime-0.9.3.json','utf8'));
 const publishedPaths=new Set(publishedManifest.files.map(f=>f.path));
 const basePaths=new Set(baselineManifest.files.map(f=>f.path)),candidatePaths=new Set(candidateManifest.files.map(f=>f.path));
 const archive=execFileSync('git',['archive',baseline,...basePaths],{maxBuffer:20_000_000});
