@@ -7,7 +7,7 @@ const source=await readFile(new URL('../sw.js',import.meta.url),'utf8');
 
 function fixture(){
   const handlers={}, calls=[], scope='https://synthetic.github.io/template/';
-  const own='shell:/template/:0.9.3', older='shell:/template/:1.6.0';
+  const own='shell:/template/:0.9.4', older='shell:/template/:1.6.0';
   const sibling='shell:/other/:1.6.0';
   const response={ok:true,clone(){return this}};
   const cached={synthetic:'cached shell'};
