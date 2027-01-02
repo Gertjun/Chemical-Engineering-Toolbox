@@ -44,3 +44,6 @@ UX eerste implementatie v0.9.0: behoud Core/snapshots/registry; 72 runtimefiles,
 
 ## Core v1.8.1 — 28 december 2026
 Distributie van de officiële onderhoudsuitgave v1.8.1 (a32877d4563116f61779fd02aac7e1b6ad1f16b3), app/cache 0.9.3, vanaf main ba78eac. Van de 21 Core-bestanden wijzigt alleen js/core/vault-factory.js; precache blijft 71 bestanden. Twee regressies met Toolbox-gegevens falen op v1.8.0 en slagen op v1.8.1. De handmatige Pages-workflow vraagt nu PUBLICEREN-0.9.3. Geen merge, publicatie, schemawijziging of productiegegevens.
+
+## Core v1.8.2 — 2 januari 2027
+Distributie van de officiële onderhoudsuitgave v1.8.2 (52f727af61d56ec805cb270a4668ceee278e4397), app/cache 0.9.4, vanaf main cd83692. Van de 21 Core-bestanden wijzigt alleen js/core/vault-factory.js; precache blijft 71 bestanden. Drie regressies met Toolbox-gegevens falen op v1.8.1 en slagen op v1.8.2. De releaselijst verwijst naar runtimecommit e0457f94df14023da421803af3a98b8582684f5e; merge daarom alleen met een mergecommit. De handmatige Pages-workflow vraagt nu PUBLICEREN-0.9.4. Geen merge, publicatie, schemawijziging of productiegegevens.
